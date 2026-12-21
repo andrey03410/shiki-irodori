@@ -72,3 +72,8 @@
   .p-user_histories .b-user_history-line .date { grid-column: 2; grid-row: 2; }
   .p-user_histories .b-user_history-line .destroy { grid-column: 3; grid-row: 1 / span 2; }
 }
+.p-user_histories .history-interval::before { background: linear-gradient(var(--sk-sakura),var(--sk-lilac),transparent); }
+.p-user_histories .history-interval .b-user_history-line:first-child::before { background: var(--sk-sakura); box-shadow: 0 0 0 4px #c96f9c23; }
+.p-user_histories .b-user_history-line:hover::before { background: var(--sk-plum); }
+.p-user_histories .b-user_history-line .date { font-size: 12px; }
+.p-user_histories .history-page .mischeadline { color: var(--sk-plum-deep); }

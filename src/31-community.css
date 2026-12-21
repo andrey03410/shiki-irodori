@@ -188,3 +188,40 @@ body .b-clubs .b-club.detailed:hover { border-color: var(--sk-line-strong); back
   .b-topic-preview { padding: 12px; border-radius: var(--sk-r); }
   .b-comment { padding: 10px 12px; }
 }
+
+/* Discussions, editorial previews and club pages */
+.l-page .b-hot_topics-v2 { overflow-x: auto; scrollbar-width: thin; border-radius: 14px; padding: 6px; }
+.l-page .b-hot_topics-v2 > a { flex: 0 0 auto; max-width: 240px; height: 32px; background: var(--sk-mist); }
+.l-page .b-hot_topics-v2 > a:hover { background: var(--sk-tint-2); }
+.l-page .b-topic .body { overflow-wrap: anywhere; }
+.l-page .b-comment .body .b-quote, .l-page .b-topic .body .b-quote {
+  background: #f4ebf9c9;
+  border-inline-start: 3px solid var(--sk-lilac);
+  border-radius: 0 10px 10px 0;
+  color: var(--sk-ink-2);
+  padding: 10px 12px;
+}
+.l-page .b-topic-preview .inner > header .name-date a.name {
+  white-space: normal;
+  overflow-wrap: anywhere;
+  line-height: 1.4;
+  height: auto;
+}
+.l-page .b-topic-preview .inner > header .name-date { height: auto; }
+.l-page .b-topic-preview .inner > .body .body-inner { line-height: 1.75; }
+.l-page .b-topic-preview .inner > .body .body-inner h3 { line-height: 1.35; }
+.l-page .b-comment :is(.b-replies,.b-mention) { color: var(--sk-plum-deep); }
+.p-clubs-show .l-content > .logo { background: var(--sk-panel); padding: 16px; border-radius: var(--sk-r-l); }
+.p-clubs-show .l-content > .logo img { max-width: 100%; max-height: 280px; object-fit: contain; }
+.p-clubs-show .l-content > .block { overflow-wrap: anywhere; }
+.p-clubs-show .l-content > .block img { max-width: 100%; }
+.p-clubs-index .b-club:hover, #users_index .b-user:hover { box-shadow: var(--sk-shadow-2); }
+@media (max-width: 767px) {
+  .p-topics .b-topic.b-topic-preview, .l-page .b-topic-preview { padding: 13px; border-radius: 16px; }
+  .l-page .b-topic-preview .inner > .body:has(.critique-stars) { margin-left: 0 !important; clear: both; padding-top: 12px; }
+  .l-page .b-topic .b-comments .b-comment { padding: 10px; }
+  .l-page .b-topic .b-comments { margin-inline: 0; }
+  .l-page .b-comment .body { font-size: 14px; line-height: 1.65; }
+  .l-page .b-reviews_navigation { padding: 8px; }
+  .l-page .b-reviews_navigation .navigation-node { padding: 0 9px; min-height: 36px; }
+}

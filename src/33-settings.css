@@ -1,0 +1,33 @@
+/* Settings and static directories */
+.p-profiles-edit .l-page .block.is-own-profile > .b-options-floated {
+  display: flex;
+  flex-wrap: wrap;
+  position: static;
+  float: none;
+  gap: 6px;
+  padding: 6px;
+  margin-bottom: 20px;
+  border-radius: var(--sk-r);
+  background: var(--sk-panel);
+}
+.p-profiles-edit .b-options-floated > a { padding: 8px 12px; font-size: 13px; border-radius: 10px; }
+.p-profiles-edit .b-options-floated > a::after { display: none; }
+.p-profiles-edit .b-options-floated > a.selected { background: var(--sk-tint-2); }
+.p-profiles-edit .edit-page > .block:not(.cc-2), .p-profiles-edit .b-edit_styles > .c-column,
+:is(#pages_about,#moderations_show,#sitemap_index) .l-page > div > .block {
+  box-sizing: border-box;
+  padding: clamp(14px,2vw,24px);
+  border-radius: var(--sk-r-l);
+  border: 1px solid var(--sk-line);
+  background: var(--sk-panel);
+  box-shadow: var(--sk-shadow-1);
+}
+.p-profiles-edit .edit-page select { padding: 6px 10px; min-height: 36px; }
+.p-profiles-edit .edit-page .hint { color: var(--sk-ink-3); line-height: 1.6; }
+.p-profiles-edit .edit-page .b-input label { line-height: 1.55; }
+.p-profiles-edit .b-edit_styles textarea { box-sizing: border-box; max-width: 100%; font: 13px/1.6 ui-monospace, monospace; }
+:is(#pages_about,#moderations_show,#sitemap_index) .b-list li { line-height: 1.65; overflow-wrap: anywhere; }
+@media (max-width: 767px) {
+  .p-profiles-edit .b-edit_styles > .c-column { width: 100%; margin: 0 0 14px; }
+  .p-profiles-edit .b-options-floated > a { padding-inline: 8px; }
+}

@@ -20,3 +20,36 @@
   .p-achievements .b-achievement:hover .c-image img,
   .p-profiles-show .achievements .b-achievement:hover .c-image img { transform: none !important; }
 }
+
+/* Animate the interaction layer only. Keep page navigation and scrolling instant. */
+@keyframes sk-open {
+  from { opacity: 0; translate: 0 -6px; }
+  to { opacity: 1; translate: 0 0; }
+}
+@keyframes sk-reveal {
+  from { opacity: .35; scale: .98; }
+  to { opacity: 1; scale: 1; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .l-top_menu-v2 .active > .submenu, .c-ms-dropdown, .b-add_to_list .expanded-options,
+  .l-top_menu-v2 .global-search:focus-within .search-results { animation: sk-open .21s var(--sk-ease); }
+  .tooltip-inner, .l-page .b-list_switchers .switcher.selected { animation: sk-reveal .18s var(--sk-ease); }
+  .l-page :is(.progress .bar, .b-stats_bar .bar) { transition: width .48s var(--sk-ease); }
+  .l-page :is(.b-button,.toggler,.switcher,.profile-actions a,.reco-act):active { scale: .96; }
+}
+@media (prefers-reduced-motion: no-preference) and (hover:hover) and (pointer:fine) {
+  .l-page :is(.cc-entries,.cc-favourites:not(.sortable),.list-posters) .b-catalog_entry {
+    transition: translate .25s var(--sk-ease);
+  }
+  .l-page :is(.cc-entries,.cc-favourites:not(.sortable),.list-posters) .b-catalog_entry:has(.cover:is(:hover,:focus-visible)) {
+    translate: 0 -3px;
+  }
+  .l-page .b-list_switchers .switcher:hover { scale: 1.05; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .l-page :is(.b-button,.reco-act,.switcher,.profile-actions a) { transition-property: background-color, color, border-color, box-shadow, scale, filter; transition-duration: .18s; }
+  .l-page .b-achievement.is-badge { transition: box-shadow var(--sk-dur), translate var(--sk-dur) var(--sk-ease); }
+  .l-page .b-achievement.is-badge:hover { translate: 0 -2px; box-shadow: var(--sk-shadow-2); }
+  .l-page .b-rate .stars { transition: filter .16s; }
+  .l-page .b-rate .stars:hover { filter: saturate(1.25) drop-shadow(0 2px 6px #b2639a33); }
+}

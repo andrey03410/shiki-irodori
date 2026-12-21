@@ -412,3 +412,50 @@ body .b-link_button::before, body .b-link_button::after { color: inherit !import
 .b-entry-info.b-height_shortened { height: auto !important; overflow: visible !important; }
 .b-entry-info.b-height_shortened::after { content: none !important; }
 .b-entry-info.b-height_shortened + .b-height_shortener { display: none !important; }
+
+/* Keep the poster, rating and primary data together. */
+.b-db_entry .c-about > .cc > .c-info-left { background: var(--sk-panel); }
+.b-db_entry .c-about > .cc > .c-info-right { background: linear-gradient(165deg, #fffafeef, #f8f2fdef); }
+.b-db_entry .b-entry-info .line { padding-block: 1px; }
+.b-db_entry .c-description .b-text_with_paragraphs { line-height: 1.8; max-width: 82ch; }
+.b-db_entry .b-subposter-actions .b-subposter-action { height: 38px; }
+.b-db_entry .b-subposter-actions .b-subposter-action:hover { background: var(--sk-tint); }
+.b-db_entry .c-poster picture, .b-db_entry .c-poster picture img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: var(--sk-r-l);
+}
+.b-db_entry .c-poster picture { box-shadow: var(--sk-shadow-2); overflow: hidden; }
+.b-db_entry-variant-list_item { border-left: 3px solid #d5badf; }
+.b-db_entry-variant-list_item:hover { border-left-color: var(--sk-sakura); }
+:is(#animes_staff,#mangas_staff,#ranobe_staff) .l-content .block > div:has(> .b-db_entry-variant-list_item) {
+  display: grid;
+  gap: 10px;
+  grid-template-columns: repeat(auto-fit,minmax(min(345px,100%),1fr));
+}
+@media (min-width: 1600px) {
+  .b-db_entry { grid-template-columns: 264px minmax(0,1fr); gap: 26px 30px; }
+  .b-db_entry .c-about .b-entry-info .line { font-size: 15px; }
+  .b-db_entry .c-description .b-text_with_paragraphs { font-size: 16px; }
+}
+@media (max-width: 767px) {
+  .b-db_entry > .c-image:has(> .cc:only-child) { display: block; }
+  .b-db_entry > .c-image > .cc:only-child {
+    display: grid !important;
+    grid-template-columns: minmax(0,1fr) 46px;
+    align-items: start;
+    gap: 12px;
+    max-width: 260px;
+    margin: 0 auto;
+  }
+  .b-db_entry > .c-image > .cc:only-child .b-subposter-actions {
+    grid-auto-flow: row;
+    grid-template-columns: 1fr;
+    margin: 0;
+    gap: 8px;
+  }
+  .b-db_entry > .c-image > .cc:only-child .b-subposter-action { height: 44px; }
+  .b-db_entry .c-description :is(.c-characters,.c-works) { row-gap: 16px; }
+  .b-db_entry-variant-list_item .info .line .value { overflow-wrap: anywhere; }
+}

@@ -533,3 +533,39 @@ aside.l-menu .block .block { margin-bottom: 0; }
 aside.l-menu > .block:has(> .subheadline + .b-nothing_here:last-child),
 aside.l-menu > div:not(.block) > .block:has(> .subheadline + .b-nothing_here:last-child) { display: none; }
 .b-nothing_here { color: var(--sk-ink-4); }
+
+/* Petal marker, quieter dividers and stronger controls */
+.l-page :is(.headline,.midheadline,.subheadline)::before {
+  width: 10px;
+  height: 9px;
+  top: .32em;
+  border-radius: 90% 12% 90% 16%;
+  background: linear-gradient(145deg, #f5b5d3, var(--sk-sakura) 50%, var(--sk-plum));
+  box-shadow: -2px 3px 5px #c96f9c29;
+}
+.l-page :is(.headline,.midheadline,.subheadline) { letter-spacing: .075em; border-bottom-color: var(--sk-line); }
+.l-page :is(.headline,.subheadline) > a { text-decoration: none; }
+.l-page .b-form input[type=submit], .l-page .b-button:not(.cancel,.secondary) {
+  min-height: 36px;
+  padding-inline: 16px;
+  background: var(--sk-action);
+  color: white;
+  font-weight: 650;
+}
+.l-page :is(.b-link,a):focus-visible { outline-offset: 1px; }
+.l-page :is(input,textarea)::placeholder { opacity: 1; color: var(--sk-ink-3); }
+.l-page .b-catalog_entry .cover .title { transition: color var(--sk-fast); }
+.l-page .b-catalog_entry .cover:hover .title { text-decoration: none; }
+.l-page .b-catalog_entry .cover .misc { color: var(--sk-ink-3); }
+.l-page .b-list_switchers .switcher { transition: background-color .18s, box-shadow .18s; }
+.tooltip-inner .b-catalog_entry-tooltip .flexible-button .b-add_to_list { height: auto; min-height: 0; padding-bottom: 0 !important; max-width: calc(100% - 95px); }
+.l-page aside.l-menu .b-collection-filters > .block:has(.b-list) {
+  padding: 0;
+  border: none;
+  box-shadow: none;
+  background: none;
+}
+.l-menu .b-list a { overflow-wrap: anywhere; white-space: normal; }
+.l-page .b-collection-filters .c-ms-control { display: flex; align-items: center; }
+.l-page .b-collection-filters .c-ms-control:focus-within { box-shadow: var(--sk-ring); }
+.tooltip-inner .b-catalog_entry-tooltip .flexible-button .b-add_to_list form { margin: 0; }

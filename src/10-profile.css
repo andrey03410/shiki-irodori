@@ -460,3 +460,45 @@
   /* the filled dot already marks a reached milestone */
   .p-profiles-show .lifetime .times .time.checked::before { display: none; }
 }
+
+/* A single illustrated masthead. The soft veil keeps text legible. */
+.p-profiles-show .profile-head {
+  background:
+    linear-gradient(105deg, #fff4f9bd, #fffbfff7 38%, #f6f1ffed 75%, #ffeff8cf),
+    url({{ASSETS}}/sakura-bg.jpg) center 22% / cover;
+  border-color: #fff;
+  box-shadow: var(--sk-shadow-2), var(--sk-highlight);
+  border-radius: var(--sk-r-xl);
+}
+.p-profiles-show .profile-head .b-stats_bar {
+  background: #ffffffa6;
+  border-color: #ffffffde;
+  box-shadow: 0 3px 14px #4820580a;
+}
+.p-profiles-show .profile-head .b-stats_bar .stat_name { font-variant-numeric: tabular-nums; }
+.p-profiles-show .profile-head .c-history { background: #ffffffb8; border-color: #ffffffd9; }
+.p-profiles-show .profile-head .profile-actions a { transition: background-color .18s, translate .18s, box-shadow .2s; }
+.p-profiles-show .profile-head .c-brief header h1 { white-space: normal; overflow-wrap: anywhere; }
+.p-profiles-show .profile-content .lifetime { background: var(--sk-mist); }
+.p-profiles-show .profile-content .activity { background: var(--sk-panel); }
+.p-profiles-show .achievements .header .size { background: var(--sk-grad-soft); color: var(--sk-plum-deep); }
+@media (min-width: 1550px) {
+  .p-profiles-show .profile-head { grid-template-columns: 208px minmax(0,1fr) 30%; gap: 20px 34px; padding: 34px; }
+  .p-profiles-show .profile-head .c-brief .avatar > img { width: 208px; height: 208px; }
+  .p-profiles-show .profile-head .b-stats_bar a.title { font-size: 16px; }
+  .p-profiles-show .profile-head .b-stats_bar .stat_names { font-size: 14px; }
+  .p-profiles-show .profile-head .b-stats_bar .bar { height: 12px; }
+}
+@media (max-width: 767px) {
+  .p-profiles-show .profile-head { border-radius: 20px; padding: 14px; gap: 14px; }
+  .p-profiles-show .profile-head .profile-actions a { width: 32px; height: 34px; }
+  .p-profiles-show .profile-head .c-brief header h1 { font-size: clamp(19px, 6vw, 28px); }
+  .p-profiles-show .profile-head .b-stats_bar .stat_names { gap: 6px 12px; font-size: 12px; }
+  .p-profiles-show .achievements > .cc-2 > .c-column { padding: 12px; }
+  .p-profiles-show .achievements .cc-franchises { grid-template-columns: repeat(3,minmax(0,1fr)); gap: 7px; }
+}
+@media (max-width: 359px) {
+  .p-profiles-show .profile-head { padding: 12px; grid-template-columns: 84px minmax(0, 1fr); gap: 12px; }
+  .p-profiles-show .profile-head .c-brief .avatar > img { width: 84px; height: 84px; }
+  .p-profiles-show .profile-head .profile-actions a { width: 27px; }
+}

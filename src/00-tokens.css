@@ -6,8 +6,8 @@
   /* Ink */
   --sk-ink: #3d2c47;
   --sk-ink-2: #65516f;
-  --sk-ink-3: #94829f;
-  --sk-ink-4: #b9aac2;
+  --sk-ink-3: #74607e;
+  --sk-ink-4: #796781;
 
   /* Accent: plum → sakura */
   --sk-plum: #8a56a3;
@@ -65,4 +65,13 @@
   /* Type */
   --sk-font: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI Variable Text", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   --sk-gap: 20px;
+}
+
+/* Width follows the content. The header uses the same measure. */
+:root {
+  --sk-version: "{{VERSION}}";
+  --sk-measure: clamp(1320px, 82vw, 1640px);
+  --sk-panel: linear-gradient(135deg, rgba(255,255,255,.92), rgba(252,247,255,.76));
+  --sk-action: linear-gradient(110deg, #794691, #a34577);
+  --sk-mist: linear-gradient(110deg, #f8effc, #fff5fa 65%, #f0edfc);
 }

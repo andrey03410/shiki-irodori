@@ -124,3 +124,11 @@
 @media screen and (max-width: 380px) {
   #profiles_favorites .cc-favourites:not(.sortable) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
+@media (min-width: 1500px) {
+  #profiles_favorites .cc-favourites:not(.sortable) { grid-template-columns: repeat(auto-fill,minmax(184px,1fr)); }
+  #profiles_favorites .cc-favourites:not(.sortable):has(:is(.c-character,.c-person)) { grid-template-columns: repeat(auto-fill,minmax(154px,1fr)); }
+  #profiles_favorites .cc-favourites:not(.sortable) .title { font-size: 15px; }
+}
+@media (max-width: 420px) {
+  #profiles_favorites .cc-favourites:not(.sortable) { grid-template-columns: repeat(2,minmax(0,1fr)); }
+}

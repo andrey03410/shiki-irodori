@@ -374,3 +374,18 @@
 @media screen and (max-width: 767px) {
   .p-contests-index .contests li.contest { flex-direction: column; align-items: flex-start; gap: 6px; }
 }
+
+.p-contests .cc-result .c-winner .cover .title { white-space: normal; overflow-wrap: anywhere; height: auto; line-height: 1.4; }
+.p-contests .cc-result .c-rounds .match > a:last-child { white-space: normal; overflow-wrap: anywhere; }
+.p-contests-index .contests li.contest:hover { background: var(--sk-mist); }
+@media (max-width: 767px) {
+  .p-contests-index .contests > .block > .b-options-floated {
+    position: static;
+    float: none;
+    display: block;
+    text-align: right;
+    margin: 0 0 12px;
+  }
+  .p-contests-index .contests .b-options-floated a { display: inline-block; padding: 7px 10px; border-radius: 12px; background: var(--sk-tint); }
+  .p-contests .cc-result .c-winner > .b-catalog_entry { display: block; max-width: 160px !important; margin: 0 auto; }
+}

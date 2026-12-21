@@ -299,3 +299,24 @@
 @media screen and (max-width: 480px) {
   #user_rates_index .list-posters { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
+
+/* Light rows with a single selected edge and easy-to-scan scores. */
+#user_rates_index .list-lines .user_rate { box-shadow: none; }
+#user_rates_index .list-lines .user_rate:is(:hover,:focus-within) td { background: #fff7fc; }
+#user_rates_index .list-lines .user_rate:is(:hover,:focus-within) td.index { box-shadow: inset 3px 0 var(--sk-sakura); }
+#user_rates_index .list-lines .current-value[data-field="score"] { border-radius: 9px; background: var(--sk-grad-soft); padding: 4px 8px; }
+#user_rates_index .b-options-floated.mylist { background: var(--sk-panel); box-shadow: var(--sk-shadow-1); }
+#user_rates_index .b-options-floated.mylist a { transition: background-color .2s, color .2s, box-shadow .2s; }
+#user_rates_index .b-options-floated.mylist a:is(.selected,.active) { background: var(--sk-action); color: #fff !important; }
+@media (min-width: 1550px) {
+  #user_rates_index .menu-slide-inner { grid-template-columns: minmax(0, 1fr) 312px; gap: 32px; }
+  #user_rates_index .list-posters { grid-template-columns: repeat(auto-fill,minmax(166px,1fr)); }
+  #user_rates_index .list-lines, #user_rates_index .list-lines td.num { font-size: 15px; }
+}
+@media (max-width: 767px) {
+  #user_rates_index .b-options-floated.mylist { gap: 4px; padding: 5px; }
+  #user_rates_index .b-options-floated.mylist a { min-height: 38px; box-sizing: border-box; padding: 6px; gap: 4px; }
+  #user_rates_index .list-lines td.name { overflow-wrap: anywhere; white-space: normal; }
+  #user_rates_index .list-lines .user_rate { border-radius: 13px; padding-block: 10px; }
+  #user_rates_index .list-lines .user_rate:is(:hover,:focus-within) td { background: none; box-shadow: none; }
+}

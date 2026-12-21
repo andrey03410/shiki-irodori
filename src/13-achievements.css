@@ -179,3 +179,77 @@ body.p-achievements .l-page .b-achievement .c-about .title { grid-column: 1 / -1
   width: 100% !important; max-width: none !important; height: auto !important; aspect-ratio: 3 / 2;
   border-radius: var(--sk-r); box-shadow: var(--sk-shadow-1);
 }
+
+/* Let the site keep the complete library, including the artwork on earned GIFs.
+   ::after belongs to the personal stylesheet. Captions stay above it. */
+.p-achievements .b-achievement:not(.is-badge) { background: var(--sk-panel); }
+.p-achievements .b-achievement .progress { height: 8px; background: #e9ddf1; }
+.p-achievements .b-achievement .progress .bar { background: linear-gradient(95deg,var(--sk-plum),#c97aa6 80%,#e09aba); }
+.p-achievements .b-achievement .c-about .hint { color: var(--sk-ink-2); }
+.p-achievements .b-achievement.is-badge[data-progress="100"] { border-color: #cf95ba; box-shadow: 0 3px 14px #b6549421; }
+.p-achievements .b-achievement.is-badge[data-progress="100"]::after { background: var(--sk-action); }
+.p-achievements .b-badge[title][data-progress] { isolation: isolate; opacity: 1; }
+.p-achievements .b-badge[data-progress="100"] { box-shadow: 0 0 0 2px #dfaaca, 0 4px 14px #a95f9626; }
+.p-achievements .b-badge[title][data-progress]::before {
+  content: attr(data-progress) "% · " attr(title) !important;
+  display: block !important;
+  position: absolute;
+  inset: auto 0 0;
+  box-sizing: border-box;
+  width: 100%;
+  height: auto;
+  padding: 20px 8px 7px;
+  opacity: 1 !important;
+  visibility: visible;
+  background: linear-gradient(transparent, #291434d9 62%, #291434f0);
+  border-radius: 0;
+  color: #fff;
+  font: 600 12px/1.35 var(--sk-font);
+  text-align: left;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  pointer-events: none;
+}
+.p-achievements .b-achievement.is-badge::before { white-space: normal; overflow-wrap: anywhere; }
+.p-achievements .b-achievement.is-badge:not(.is-no_label) { padding-bottom: 48px; }
+.p-achievements-global > .b-entry-info { display: grid; gap: 6px; background: var(--sk-mist); }
+.p-achievements-global > .b-entry-info > .line:first-child { order: 1; font-size: 11px; color: var(--sk-ink-2); }
+.p-achievements-global > .b-entry-info > .line:has(.filters) { order: 2; min-width: 0; margin: 0; }
+.p-achievements-global .filters, .p-achievements-global .filters pre { max-width: 100%; box-sizing: border-box; }
+.p-achievements-global .filters pre { max-height: 112px; overflow: auto; border-radius: 12px; background: #392c47; font-size: 12px; }
+.p-achievements-global .statistics th { color: var(--sk-ink-2); }
+.p-achievements-global .statistics tbody tr:nth-child(even) { background: var(--sk-tint); }
+.p-achievements-global .statistics td { font-variant-numeric: tabular-nums; }
+.p-achievements-global .b-entry-info .value { overflow-wrap: anywhere; }
+@media (min-width: 1550px) {
+  .p-achievements .cc-achievements { grid-template-columns: repeat(4,minmax(0,1fr)); gap: 20px; }
+  .p-achievements-index .c-genres .cc-achievements { grid-template-columns: repeat(3,minmax(0,1fr)); }
+  .p-achievements-index .c-franchises .cc { grid-template-columns: repeat(5,minmax(0,1fr)); }
+  .p-achievements .cc-authors, .p-achievements-author .cc, .p-achievements-franchise .cc { grid-template-columns: repeat(auto-fill,minmax(186px,1fr)); }
+  .p-achievements-global { max-width: 1380px; margin-inline: auto; }
+}
+@media (max-width: 767px) {
+  .p-achievements-index .cc-achievements, .p-achievements-index .c-genres .cc-achievements {
+    display: grid;
+    grid-template-columns: none;
+    grid-auto-flow: column;
+    grid-auto-columns: min(86%,310px);
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    padding: 3px 3px 12px;
+  }
+  .p-achievements-index .cc-achievements .b-achievement { scroll-snap-align: start; }
+  .p-achievements-index .c-franchises .cc {
+    grid-template-columns: repeat(3,minmax(0,1fr));
+    max-height: min(62dvh,520px);
+    overflow-y: auto;
+    padding: 4px;
+    gap: 8px;
+  }
+  .p-achievements-index .c-franchises .b-badge { aspect-ratio: 1; }
+  .p-achievements .b-badge[title][data-progress]::before { font-size: 11px; padding: 16px 5px 5px; }
+  .p-achievements .b-achievement.is-badge::before { font-size: 11px; max-height: 3em; }
+  .p-achievements-global > :is(.block,.b-entry-info) { padding: 13px; border-radius: 16px; }
+  .p-achievements-global .statistics :is(td,th) { padding: 7px 4px; overflow-wrap: anywhere; }
+}
