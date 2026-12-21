@@ -558,7 +558,7 @@ aside.l-menu > div:not(.block) > .block:has(> .subheadline + .b-nothing_here:las
 .l-page .b-catalog_entry .cover:hover .title { text-decoration: none; }
 .l-page .b-catalog_entry .cover .misc { color: var(--sk-ink-3); }
 .l-page .b-list_switchers .switcher { transition: background-color .18s, box-shadow .18s; }
-.tooltip-inner .b-catalog_entry-tooltip .flexible-button .b-add_to_list { height: auto; min-height: 0; padding-bottom: 0 !important; max-width: calc(100% - 95px); }
+.tooltip-inner .b-catalog_entry-tooltip .flexible-button .b-add_to_list { height: auto; min-height: 0; padding-bottom: 0 !important; max-width: calc(100% - 65px); }
 .l-page aside.l-menu .b-collection-filters > .block:has(.b-list) {
   padding: 0;
   border: none;
@@ -569,3 +569,62 @@ aside.l-menu > div:not(.block) > .block:has(> .subheadline + .b-nothing_here:las
 .l-page .b-collection-filters .c-ms-control { display: flex; align-items: center; }
 .l-page .b-collection-filters .c-ms-control:focus-within { box-shadow: var(--sk-ring); }
 .tooltip-inner .b-catalog_entry-tooltip .flexible-button .b-add_to_list form { margin: 0; }
+
+/* Composer: let Shikimori switch preview / edit visibility. */
+.l-page .b-shiki_editor {
+  box-sizing: border-box;
+  background: var(--sk-panel);
+  box-shadow: var(--sk-shadow-1);
+  padding: clamp(10px,1.3vw,18px);
+}
+.l-page .b-shiki_editor .body .editor textarea {
+  box-sizing: border-box;
+  padding: 12px 14px;
+  min-height: 106px;
+  line-height: 1.65;
+  font-family: var(--sk-font);
+}
+.l-page .b-shiki_editor .body > .preview {
+  padding: 12px 14px;
+  background: var(--sk-mist);
+  border: 1px solid var(--sk-line);
+  border-radius: 12px;
+}
+.l-page .b-shiki_editor > footer {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 10px;
+  align-items: center;
+  height: auto;
+  padding-top: 2px;
+}
+.l-page .b-shiki_editor > footer::after { content: none; }
+.l-page .b-shiki_editor > footer > :is(input[type=submit],.preview,.unpreview,.hide,.about-bb_codes) {
+  box-sizing: border-box;
+  float: none;
+  margin: 0;
+  height: auto;
+  line-height: 20px;
+}
+.l-page .b-shiki_editor > footer > :is(input[type=submit],.b-button.preview,.unpreview) {
+  padding: 10px 18px;
+  font: 650 13px/20px var(--sk-font);
+  text-align: center;
+  border: 0;
+  border-radius: 12px;
+}
+.l-page .b-shiki_editor > footer > :is(.b-button.preview,.unpreview) {
+  color: var(--sk-plum-deep);
+  background: var(--sk-tint);
+  box-shadow: inset 0 0 0 1px var(--sk-line);
+}
+.l-page .b-shiki_editor > footer > :is(.b-button.preview,.unpreview):hover { background: var(--sk-tint-2); }
+.l-page .b-shiki_editor > footer > .about-bb_codes { margin-left: auto; }
+@media (max-width: 520px) {
+  .l-page .b-shiki_editor > footer > :is(input[type=submit],.b-button.preview,.unpreview) {
+    flex: 1 1 auto;
+    padding: 11px 8px;
+    font-size: 12px;
+  }
+  .l-page .b-shiki_editor .body .editor textarea { font-size: 16px; }
+}

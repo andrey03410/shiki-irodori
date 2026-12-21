@@ -1,0 +1,71 @@
+/* Native shiki tooltip. Keep the 300 / 480 px geometry used by its positioner.
+   Leave show/hide, event handling and list controls to Shikimori. */
+.tooltip .tooltip-inner:has(.b-catalog_entry-tooltip) {
+  padding: 14px;
+  max-width: calc(100vw - 20px);
+  border: 1px solid #d9c4e3;
+  border-radius: 18px;
+  background: linear-gradient(150deg,#fff 25%,#faf5ff 75%,#fff5fa);
+  box-shadow: 0 4px 10px #45245212, 0 18px 42px #43244830;
+  animation: none;
+  transition: none;
+}
+.tooltip .tooltip-inner .clearfix > [class^="dropshadow-"] { display: none; }
+.tooltip .tooltip-inner:has(.b-catalog_entry-tooltip) .close {
+  top: 8px;
+  right: 8px;
+  width: 23px;
+  height: 23px;
+  border-radius: 50%;
+  color: var(--sk-ink-2);
+  background: var(--sk-tint);
+  text-align: center;
+  line-height: 23px;
+}
+.tooltip .tooltip-inner .close:hover { background: var(--sk-tint-2); color: var(--sk-plum-deep); }
+.tooltip .b-catalog_entry-tooltip .entry-tooltip_container { gap: 14px; align-items: flex-start; }
+.tooltip .entry-tooltip_container > a:has(picture) { flex: 0 0 150px; border-radius: 12px; box-shadow: var(--sk-shadow-1); }
+.tooltip .entry-tooltip_container > a picture img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 0;
+  border-radius: 12px;
+}
+.tooltip .entry-tooltip_container > .inner { min-width: 0; overflow-wrap: anywhere; }
+.tooltip .entry-tooltip_container .inner > .line:first-child { padding-right: 22px; margin: 0 0 7px; line-height: 1.35; }
+.tooltip .entry-tooltip_container .inner .line a.data.name {
+  font: 730 15px/1.35 var(--sk-font);
+  color: var(--sk-plum-deep);
+  text-decoration: none;
+}
+.tooltip .entry-tooltip_container .inner .line a.data.name:hover { color: var(--sk-link-hover); }
+.tooltip .entry-tooltip_container .inner > .text {
+  margin-bottom: 8px;
+  color: var(--sk-ink-2);
+  font-size: 12.5px;
+  line-height: 1.55;
+}
+.tooltip .entry-tooltip_container .inner .line .key { color: var(--sk-ink-3); font-weight: 600; }
+.tooltip .entry-tooltip_container .additional-images { margin-left: 12px; }
+.tooltip .entry-tooltip_container .additional-images .link { margin-bottom: 8px; }
+.tooltip .entry-tooltip_container .additional-images .link:last-child { margin-bottom: 0; }
+.tooltip .entry-tooltip_container .additional-images .link .title {
+  font: 650 11px/20px var(--sk-font);
+  text-align: center;
+  color: var(--sk-plum-deep);
+}
+.tooltip .b-catalog_entry-tooltip .inner > .rating {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 55px;
+  height: 34px;
+  bottom: 0;
+  color: var(--sk-plum-deep);
+  font: 700 17px/19px var(--sk-font);
+}
+.tooltip .b-catalog_entry-tooltip .inner > .rating .text { padding: 0; margin: 0; color: var(--sk-ink-3); font: 500 10px/12px var(--sk-font); }
+.tooltip .b-catalog_entry-tooltip .b-add_to_list { margin-top: 12px; max-width: min(240px,calc(100% - 65px)); }
+.tooltip .b-catalog_entry-tooltip .b-add_to_list form { margin: 0; }

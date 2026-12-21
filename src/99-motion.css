@@ -33,17 +33,12 @@
 @media (prefers-reduced-motion: no-preference) {
   .l-top_menu-v2 .active > .submenu, .c-ms-dropdown, .b-add_to_list .expanded-options,
   .l-top_menu-v2 .global-search:focus-within .search-results { animation: sk-open .21s var(--sk-ease); }
-  .tooltip-inner, .l-page .b-list_switchers .switcher.selected { animation: sk-reveal .18s var(--sk-ease); }
+  .l-page .b-list_switchers .switcher.selected { animation: sk-reveal .18s var(--sk-ease); }
   .l-page :is(.progress .bar, .b-stats_bar .bar) { transition: width .48s var(--sk-ease); }
   .l-page :is(.b-button,.toggler,.switcher,.profile-actions a,.reco-act):active { scale: .96; }
 }
 @media (prefers-reduced-motion: no-preference) and (hover:hover) and (pointer:fine) {
-  .l-page :is(.cc-entries,.cc-favourites:not(.sortable),.list-posters) .b-catalog_entry {
-    transition: translate .25s var(--sk-ease);
-  }
-  .l-page :is(.cc-entries,.cc-favourites:not(.sortable),.list-posters) .b-catalog_entry:has(.cover:is(:hover,:focus-visible)) {
-    translate: 0 -3px;
-  }
+  /* Keep the hover target stationary while the image zooms inside it. */
   .l-page .b-list_switchers .switcher:hover { scale: 1.05; }
 }
 @media (prefers-reduced-motion: no-preference) {

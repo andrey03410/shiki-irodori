@@ -225,3 +225,66 @@ body .b-clubs .b-club.detailed:hover { border-color: var(--sk-line-strong); back
   .l-page .b-reviews_navigation { padding: 8px; }
   .l-page .b-reviews_navigation .navigation-node { padding: 0 9px; min-height: 36px; }
 }
+
+/* Marker text lives in an absolutely positioned pseudo-element. Reserve its
+   actual width, including padding, even when the marker is switched off. */
+.l-page :is(.b-message,.b-topic,.b-comment,.b-dialog) > .inner > .markers .b-new_marker {
+  width: 52px;
+  min-width: 52px;
+  margin: 0 0 2px 8px;
+}
+.l-page :is(.b-message,.b-topic,.b-comment,.b-dialog) > .inner > .markers .b-new_marker::before {
+  box-sizing: border-box;
+  width: 52px;
+  padding: 0 5px;
+  height: 19px;
+  line-height: 19px;
+  text-align: center;
+  font-size: 11px;
+}
+.l-page :is(.b-message,.b-comment):first-child { padding-top: 14px; }
+.l-page :is(.b-message,.b-comment,.b-topic) > .inner > .item-mobile {
+  border-radius: 9px;
+  color: var(--sk-ink-3);
+}
+.l-page :is(.b-message,.b-comment,.b-topic) > .inner > .item-mobile:is(:hover,:active) { background: var(--sk-tint); }
+.l-page .b-topic > .inner .body-inner > :is(h2,h3) {
+  color: var(--sk-ink);
+  line-height: 1.35;
+  font-weight: 680;
+  letter-spacing: -.02em;
+}
+.l-page .b-topic > .inner .body-inner > h2 { font-size: clamp(19px,1.5vw,25px); }
+.l-page .b-topic > .inner .body-inner > h3 { font-size: clamp(16px,1.25vw,21px); }
+#clubs_show .l-page .faq_button_block {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(min(158px,100%),1fr));
+  gap: 8px;
+  padding-block: 4px;
+}
+#clubs_show .l-page .faq_button_block .faq_button {
+  float: none;
+  width: auto;
+  height: auto;
+  margin: 0;
+  background: none;
+  padding: 0;
+}
+#clubs_show .l-page .faq_button_block .faq_button a.b-link {
+  display: flex;
+  box-sizing: border-box;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  min-height: 46px;
+  padding: 10px;
+  border: 1px solid var(--sk-line);
+  border-radius: 12px;
+  background: var(--sk-mist);
+  color: var(--sk-plum-deep);
+  font: 600 13px/1.45 var(--sk-font);
+  text-align: center;
+  text-transform: none;
+  text-decoration: none;
+}
+#clubs_show .l-page .faq_button_block .faq_button a.b-link:hover { background: var(--sk-tint-2); box-shadow: var(--sk-shadow-1); }

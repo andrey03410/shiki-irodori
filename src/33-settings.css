@@ -31,3 +31,29 @@
   .p-profiles-edit .b-edit_styles > .c-column { width: 100%; margin: 0 0 14px; }
   .p-profiles-edit .b-options-floated > a { padding-inline: 8px; }
 }
+
+#pages_about .l-page > div > :is(.cc-2a,.b-brief,.cc.block) {
+  box-sizing: border-box;
+  padding: clamp(14px,1.5vw,22px);
+  border: 1px solid var(--sk-line);
+  border-radius: 18px;
+  background: var(--sk-panel);
+  box-shadow: var(--sk-shadow-1);
+  margin-bottom: 18px;
+}
+#pages_about .l-page .cc-2a { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(200px,100%),1fr)); gap: 8px; }
+#pages_about .cc-2a::after, #pages_about .cc-2a .b-list li::before { display: none; }
+#pages_about .cc-2a > .c-column { width: auto; margin: 0; min-width: 0; }
+#pages_about .cc-2a .b-list { margin: 0; padding: 0; }
+#pages_about .cc.block .highcharts-container { max-width: 100%; }
+#pages_about .cc-2a .b-list li { list-style: none; margin: 0; }
+#pages_about .cc-2a .b-list a.entry { display: block; padding: 8px 12px; border-radius: 10px; font-weight: 600; }
+:is(#pages_about,#moderations_show) .b-list > li::marker { color: var(--sk-sakura); }
+#pages_about .cc-2a .b-list a.entry:hover { background: var(--sk-tint); }
+#moderations_show .b-list .offset { padding-left: 12px; border-left: 2px solid var(--sk-tint-2); }
+#profiles_edit .edit-page .b-input :is(input[type=text],input[type=email],input[type=password]) {
+  box-sizing: border-box;
+  min-height: 40px;
+  max-width: 100%;
+  padding: 8px 12px;
+}

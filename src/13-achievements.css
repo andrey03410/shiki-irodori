@@ -253,3 +253,31 @@ body.p-achievements .l-page .b-achievement .c-about .title { grid-column: 1 / -1
   .p-achievements-global > :is(.block,.b-entry-info) { padding: 13px; border-radius: 16px; }
   .p-achievements-global .statistics :is(td,th) { padding: 7px 4px; overflow-wrap: anywhere; }
 }
+
+/* The first column otherwise loses its inset to the site's table reset. */
+#achievements_show .l-page table.statistics {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  overflow: hidden;
+  border: 1px solid var(--sk-line);
+  border-radius: 13px;
+  background: #ffffffc9;
+  font-variant-numeric: tabular-nums;
+}
+#achievements_show .l-page table.statistics tr > :is(th,td) {
+  padding: 9px clamp(10px,1vw,16px);
+  border: 0;
+  color: var(--sk-ink-2);
+  line-height: 1.4;
+  text-align: right;
+}
+#achievements_show .l-page table.statistics tr > :first-child { text-align: left; }
+#achievements_show .l-page table.statistics tr > th { color: var(--sk-plum-deep); background: var(--sk-tint); font-weight: 650; }
+#achievements_show .l-page table.statistics tr:nth-child(even) { background: #fcf8fe; }
+#achievements_show .l-page table.statistics tr:hover td { background: var(--sk-plum-soft); }
+@media (max-width: 600px) {
+  #achievements_show .l-page table.statistics tr > :is(th,td) { padding: 8px 6px; overflow-wrap: anywhere; font-size: 11px; }
+  #achievements_show .l-page table.statistics tr > :first-child { padding-left: 10px; white-space: nowrap; }
+  #achievements_show .l-page table.statistics tr > :last-child { padding-right: 10px; }
+}

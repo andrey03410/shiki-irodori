@@ -320,3 +320,111 @@
   #user_rates_index .list-lines .user_rate { border-radius: 13px; padding-block: 10px; }
   #user_rates_index .list-lines .user_rate:is(:hover,:focus-within) td { background: none; box-shadow: none; }
 }
+
+/* Inline editor. Chapters and volumes are separate counters in the manga list. */
+#user_rates_index .list-lines tr.edit-form > td:only-child {
+  padding: 0;
+  border: none;
+  background: none;
+  white-space: normal;
+}
+#user_rates_index .list-lines tr.edit-form form.rate-edit {
+  display: grid;
+  grid-template-columns: minmax(0,1.25fr) minmax(0,.72fr) minmax(0,1.3fr) minmax(0,1fr);
+  align-items: end;
+  gap: 16px;
+  margin: 0 0 10px;
+  padding: clamp(14px,1.6vw,24px);
+  background: linear-gradient(155deg,#fff,#fbf6ff 67%,#fff5fb);
+  border-color: var(--sk-line-strong);
+  border-radius: 16px;
+  text-align: left;
+  box-sizing: border-box;
+}
+#user_rates_index .list-lines tr.edit-form form.rate-edit:where(:has(.user_rate_volumes)) {
+  grid-template-columns: minmax(0,1.2fr) repeat(2,minmax(0,.65fr)) minmax(0,1.3fr) minmax(0,1fr);
+}
+#user_rates_index .rate-edit::before, #user_rates_index .rate-edit::after { content: none; }
+#user_rates_index .rate-edit .b-input {
+  margin: 0;
+  min-width: 0;
+  width: 100%;
+  text-align: left;
+}
+#user_rates_index .rate-edit .b-input label {
+  display: block;
+  width: auto;
+  margin: 0 0 6px;
+  color: var(--sk-ink-2);
+  font: 600 12px/1.35 var(--sk-font);
+  white-space: normal;
+}
+#user_rates_index .rate-edit .b-input :is(select,input[type=number],textarea) {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  height: 40px;
+  margin: 0;
+  padding: 0 10px;
+  background-color: #fff;
+  color: var(--sk-ink);
+  font: 500 14px/1.45 var(--sk-font);
+}
+#user_rates_index .rate-edit .b-input select { cursor: pointer; }
+#user_rates_index .rate-edit .b-input textarea { min-height: 86px; height: auto; padding: 10px 12px; resize: vertical; }
+#user_rates_index .rate-edit .user_rate_text { grid-column: 1 / -1; }
+#user_rates_index .rate-edit .user-rate-note-limit { margin: 4px 2px 0; color: var(--sk-ink-3); font-size: 11px; text-align: right; }
+#user_rates_index .rate-edit > :is(.buttons,.remove.bottom) {
+  grid-area: 3 / 1 / 4 / -1;
+  float: none;
+  align-self: center;
+  margin: 0;
+  line-height: 20px;
+}
+#user_rates_index .rate-edit > .buttons {
+  justify-self: end;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+#user_rates_index .rate-edit > .remove.bottom {
+  justify-self: start;
+  border: 0;
+  border-radius: 9px;
+  color: var(--sk-coral-ink);
+  padding: 8px 10px;
+  font-size: 12px;
+}
+#user_rates_index .rate-edit > .remove.bottom:hover { background: var(--sk-coral-soft); }
+#user_rates_index .rate-edit .buttons > :is(input,.cancel) {
+  float: none;
+  box-sizing: border-box;
+  padding: 10px 16px;
+  margin: 0;
+  height: 40px;
+  text-align: center;
+  line-height: 20px;
+  border: 0;
+  border-radius: 11px;
+}
+#user_rates_index .rate-edit .buttons .cancel { background: var(--sk-tint); color: var(--sk-link); }
+#user_rates_index .rate-edit .buttons .cancel:hover { background: var(--sk-tint-2); }
+@media (max-width: 1199px) {
+  #user_rates_index .list-lines tr.edit-form form.rate-edit {
+    grid-template-columns: minmax(0,1.4fr) minmax(0,1fr);
+    gap: 12px;
+  }
+  #user_rates_index .rate-edit > :is(.buttons,.remove.bottom) { grid-row: 4; }
+  #user_rates_index .rate-edit:has(.user_rate_volumes) > :is(.buttons,.remove.bottom) { grid-row: 5; }
+}
+@media (max-width: 600px) {
+  #user_rates_index .list-lines tr.edit-form form.rate-edit { padding: 12px; gap: 12px 8px; }
+  #user_rates_index .rate-edit .b-input :is(select,input[type=number],textarea) { padding-inline: 5px; font-size: 16px; }
+  #user_rates_index .rate-edit :is(.user_rate_score,.user_rate_status,.user_rate_rewatches,.delete-button.top) { grid-column: 1 / -1; }
+  #user_rates_index .rate-edit .user_rate_episodes { grid-column: 1 / -1; }
+  #user_rates_index .list-lines .rate-edit > :is(.buttons,.remove.bottom) { grid-row: auto; }
+  #user_rates_index .rate-edit > .buttons { justify-self: stretch; }
+  #user_rates_index .rate-edit .buttons > :is(input,.cancel) { flex: 1; padding-inline: 6px; height: 42px; }
+  #user_rates_index .rate-edit > .remove.bottom { justify-self: center; }
+}

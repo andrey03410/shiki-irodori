@@ -1,5 +1,5 @@
 :root{--sk-ink: #3d2c47;--sk-ink-2: #65516f;--sk-ink-3: #74607e;--sk-ink-4: #796781;--sk-plum: #8a56a3;--sk-plum-deep: #6f4188;--sk-sakura: #c96f9c;--sk-lilac: #b59bd0;--sk-grad: linear-gradient(100deg, #9b68b6 0%, #c97aa6 100%);--sk-grad-soft: linear-gradient(100deg, rgba(196, 160, 222, .32), rgba(240, 186, 214, .30));--sk-link: #7b4d94;--sk-link-hover: #b0568a;--sk-page: rgba(255, 251, 255, .80);--sk-surface: rgba(255, 255, 255, .74);--sk-surface-strong: rgba(255, 255, 255, .94);--sk-surface-sunk: rgba(244, 236, 249, .72);--sk-tint: #f4ebf9;--sk-tint-2: #ecdff4;--sk-line: rgba(117, 74, 140, .13);--sk-line-strong: rgba(117, 74, 140, .24);--sk-highlight: inset 0 1px 0 rgba(255, 255, 255, .75);--sk-mint: #4aa596;      --sk-mint-soft: #e3f3ef;   --sk-mint-ink: #2b7a6d;--sk-sky: #6f93dc;       --sk-sky-soft: #e7eefb;    --sk-sky-ink: #3e62ad;--sk-honey: #d9a243;     --sk-honey-soft: #fbf1dd;  --sk-honey-ink: #94661a;--sk-coral: #df7891;     --sk-coral-soft: #fce9ee;  --sk-coral-ink: #b04563;--sk-plum-soft: #f1e7f8; --sk-plum-ink: #74479a;--sk-watching: var(--sk-mint);--sk-completed: #9064b6;--sk-planned: var(--sk-sky);--sk-on-hold: var(--sk-honey);--sk-dropped: var(--sk-coral);--sk-r-xs: 6px;--sk-r-s: 10px;--sk-r: 14px;--sk-r-l: 20px;--sk-r-xl: 28px;--sk-shadow-1: 0 1px 2px rgba(60, 28, 80, .04), 0 4px 14px rgba(60, 28, 80, .05);--sk-shadow-2: 0 2px 6px rgba(60, 28, 80, .06), 0 14px 34px rgba(60, 28, 80, .11);--sk-shadow-page: 0 30px 80px rgba(66, 33, 86, .16), 0 2px 10px rgba(66, 33, 86, .05);--sk-ring: 0 0 0 3px rgba(160, 108, 192, .22);--sk-ease: cubic-bezier(.22, .8, .24, 1);--sk-fast: .16s;--sk-dur: .24s;--sk-slow: .4s;--sk-font: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI Variable Text", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;--sk-gap: 20px}
-:root{--sk-version: "2.0.0";--sk-measure: clamp(1320px, 82vw, 1640px);--sk-panel: linear-gradient(135deg, rgba(255,255,255,.92), rgba(252,247,255,.76));--sk-action: linear-gradient(110deg, #794691, #a34577);--sk-mist: linear-gradient(110deg, #f8effc, #fff5fa 65%, #f0edfc)}
+:root{--sk-version: "2.1.0";--sk-measure: clamp(1320px, 82vw, 1640px);--sk-panel: linear-gradient(135deg, rgba(255,255,255,.92), rgba(252,247,255,.76));--sk-action: linear-gradient(110deg, #794691, #a34577);--sk-mist: linear-gradient(110deg, #f8effc, #fff5fa 65%, #f0edfc)}
 html[data-color-mode]:root, :root{--link-color: #7b4d94;--link-hover-color: #b0568a;--link-active-color: #8a3f74;--link-border-color: rgba(123, 77, 148, .3);--link-border-hover-color: rgba(176, 86, 138, .3);--link-border-active-color: rgba(138, 63, 116, .3);--icon-color: #8a7896;--headline-color: #65516f;--headline-background-color: transparent;--headline-border-color: rgba(117, 74, 140, .13)}
 html{background: #eadcf0;scroll-padding-top: calc(var(--top-menu-height, 46px) + 16px)}
 body{background: transparent !important;color: var(--sk-ink);font-family: var(--sk-font);-webkit-font-smoothing: antialiased;-moz-osx-font-smoothing: grayscale;text-rendering: optimizeLegibility}
@@ -7,7 +7,7 @@ body::before{content: "";position: fixed;inset: 0;z-index: -1;pointer-events: no
 radial-gradient(ellipse 60% 50% at 8% 12%, rgba(255, 214, 236, .38), transparent 70%),
 radial-gradient(ellipse 55% 45% at 92% 88%, rgba(200, 214, 255, .30), transparent 70%),
 linear-gradient(180deg, rgba(246, 234, 252, .18), rgba(233, 220, 245, .26)),
-url(https://raw.githubusercontent.com/andrey03410/shikimori-sakura/v2.0.0/assets/sakura-bg.jpg) center / cover no-repeat}
+url(https://raw.githubusercontent.com/andrey03410/shikimori-sakura/v2.1.0/assets/sakura-bg.jpg) center / cover no-repeat}
 a, .b-link{transition: color var(--sk-fast) ease, background-color var(--sk-fast) ease, border-color var(--sk-fast) ease, box-shadow var(--sk-fast) ease, opacity var(--sk-fast) ease}
 .b-link, .b-link:visited{color: var(--sk-link)}
 .b-link:hover{color: var(--sk-link-hover)}
@@ -122,6 +122,25 @@ html:has(.l-page.menu-expanded .menu-toggler){overflow: hidden}
 }
 .l-top_menu-v2 .search-results .inner .search-mode.active{background: var(--sk-mist) !important;border-color: var(--sk-lilac) !important}
 .l-top_menu-v2 .search-results .search-mode.active::before{background: var(--sk-plum) !important}
+.l-top_menu-v2 .menu-dropdown > .submenu{padding: 8px;border: 1px solid #ffffff24;border-top: 0;border-radius: 0 0 19px 19px;background: linear-gradient(150deg,#523861,#5f4069 54%,#704769) !important;scrollbar-color: #ebc7e680 transparent}
+.l-top_menu-v2 .menu-dropdown > .submenu > .legend{box-sizing: border-box;margin: 6px 6px 3px;height: auto;padding: 0 6px;font: 700 10px/22px var(--sk-font);color: #f4c9e6}
+.l-top_menu-v2 .menu-dropdown > .submenu > a + .legend{border-top: 1px solid #ffffff24; padding-top: 7px}
+.l-top_menu-v2 .menu-dropdown > .submenu > a{box-sizing: border-box;align-items: center;min-height: 37px;height: auto;border-radius: 10px;color: #fffbff;font-size: 14px;line-height: 1.35;padding-right: 10px}
+.l-top_menu-v2 .menu-dropdown > .submenu > a:not(.icon-top)::before{flex: 0 0 54px;width: 54px;margin: 0;line-height: 36px;color: #f5daee;text-align: center}
+.l-top_menu-v2 .menu-dropdown > .submenu > a.icon-top{padding-left: 54px}
+.l-top_menu-v2 .menu-dropdown > .submenu > a.icon-top::before{left: 21px}
+.l-top_menu-v2 .menu-dropdown > .submenu > a:is(.icon-anime,.icon-manga,.icon-ranobe)::before{font-size: 12px}
+.l-top_menu-v2 .menu-dropdown > .submenu > a:is(:hover,:focus-visible){box-shadow: inset 3px 0 #f6b8da;background: linear-gradient(100deg,#ffffff24,#ffffff10) !important;color: white}
+.l-top_menu-v2 .menu-dropdown.profile .submenu .icon-mail .text{display: flex;align-items: center;gap: 8px;flex-wrap: wrap;line-height: 1.4}
+.l-top_menu-v2 .submenu .icon-mail .text .unread{margin: 0;padding: 3px 8px;background: #fae4f51c;border-radius: 10px;color: #ffe3f4;font: 600 11px/1.4 var(--sk-font);font-variant-numeric: tabular-nums}
+@media (min-width: 768px){.l-top_menu-v2 .menu-dropdown > .submenu{min-width: 246px}
+.l-top_menu-v2 .menu-dropdown.profile > .submenu{right: 0; left: auto}
+}
+@media (max-width: 767px){.l-top_menu-v2 .menu-dropdown > .submenu > a{min-height: 44px; font-size: 15px}
+.l-top_menu-v2 .menu-dropdown > .submenu{padding-bottom: max(10px,env(safe-area-inset-bottom))}
+}
+@media (min-width: 768px) and (max-width: 1024px){.l-top_menu-v2 .menu-dropdown.profile > span{min-width: 205px}
+}
 .headline, .midheadline, .subheadline{position: relative;min-height: 0;padding: 0 0 10px 18px;margin-bottom: 14px;border: 0;border-bottom: 1px solid var(--sk-line);border-radius: 0;background: none;box-shadow: none;color: var(--sk-ink-2);font-size: 12px;font-weight: 750;line-height: 1.5;letter-spacing: .1em;text-transform: uppercase}
 .headline::before, .midheadline::before, .subheadline::before{content: "";position: absolute;left: 0;top: .5em;width: 10px;height: 3px;border-radius: 3px;background: var(--sk-grad)}
 .headline > a, .midheadline > a, .subheadline > a{color: var(--sk-ink-2); text-decoration: none}
@@ -312,12 +331,46 @@ aside.l-menu > div:not(.block) > .block:has(> .subheadline + .b-nothing_here:las
 .l-page .b-catalog_entry .cover:hover .title{text-decoration: none}
 .l-page .b-catalog_entry .cover .misc{color: var(--sk-ink-3)}
 .l-page .b-list_switchers .switcher{transition: background-color .18s, box-shadow .18s}
-.tooltip-inner .b-catalog_entry-tooltip .flexible-button .b-add_to_list{height: auto; min-height: 0; padding-bottom: 0 !important; max-width: calc(100% - 95px)}
+.tooltip-inner .b-catalog_entry-tooltip .flexible-button .b-add_to_list{height: auto; min-height: 0; padding-bottom: 0 !important; max-width: calc(100% - 65px)}
 .l-page aside.l-menu .b-collection-filters > .block:has(.b-list){padding: 0;border: none;box-shadow: none;background: none}
 .l-menu .b-list a{overflow-wrap: anywhere; white-space: normal}
 .l-page .b-collection-filters .c-ms-control{display: flex; align-items: center}
 .l-page .b-collection-filters .c-ms-control:focus-within{box-shadow: var(--sk-ring)}
 .tooltip-inner .b-catalog_entry-tooltip .flexible-button .b-add_to_list form{margin: 0}
+.l-page .b-shiki_editor{box-sizing: border-box;background: var(--sk-panel);box-shadow: var(--sk-shadow-1);padding: clamp(10px,1.3vw,18px)}
+.l-page .b-shiki_editor .body .editor textarea{box-sizing: border-box;padding: 12px 14px;min-height: 106px;line-height: 1.65;font-family: var(--sk-font)}
+.l-page .b-shiki_editor .body > .preview{padding: 12px 14px;background: var(--sk-mist);border: 1px solid var(--sk-line);border-radius: 12px}
+.l-page .b-shiki_editor > footer{display: flex;flex-wrap: wrap;gap: 8px 10px;align-items: center;height: auto;padding-top: 2px}
+.l-page .b-shiki_editor > footer::after{content: none}
+.l-page .b-shiki_editor > footer > :is(input[type=submit],.preview,.unpreview,.hide,.about-bb_codes){box-sizing: border-box;float: none;margin: 0;height: auto;line-height: 20px}
+.l-page .b-shiki_editor > footer > :is(input[type=submit],.b-button.preview,.unpreview){padding: 10px 18px;font: 650 13px/20px var(--sk-font);text-align: center;border: 0;border-radius: 12px}
+.l-page .b-shiki_editor > footer > :is(.b-button.preview,.unpreview){color: var(--sk-plum-deep);background: var(--sk-tint);box-shadow: inset 0 0 0 1px var(--sk-line)}
+.l-page .b-shiki_editor > footer > :is(.b-button.preview,.unpreview):hover{background: var(--sk-tint-2)}
+.l-page .b-shiki_editor > footer > .about-bb_codes{margin-left: auto}
+@media (max-width: 520px){.l-page .b-shiki_editor > footer > :is(input[type=submit],.b-button.preview,.unpreview){flex: 1 1 auto;padding: 11px 8px;font-size: 12px}
+.l-page .b-shiki_editor .body .editor textarea{font-size: 16px}
+}
+.tooltip .tooltip-inner:has(.b-catalog_entry-tooltip){padding: 14px;max-width: calc(100vw - 20px);border: 1px solid #d9c4e3;border-radius: 18px;background: linear-gradient(150deg,#fff 25%,#faf5ff 75%,#fff5fa);box-shadow: 0 4px 10px #45245212, 0 18px 42px #43244830;animation: none;transition: none}
+.tooltip .tooltip-inner .clearfix > [class^="dropshadow-"]{display: none}
+.tooltip .tooltip-inner:has(.b-catalog_entry-tooltip) .close{top: 8px;right: 8px;width: 23px;height: 23px;border-radius: 50%;color: var(--sk-ink-2);background: var(--sk-tint);text-align: center;line-height: 23px}
+.tooltip .tooltip-inner .close:hover{background: var(--sk-tint-2); color: var(--sk-plum-deep)}
+.tooltip .b-catalog_entry-tooltip .entry-tooltip_container{gap: 14px; align-items: flex-start}
+.tooltip .entry-tooltip_container > a:has(picture){flex: 0 0 150px; border-radius: 12px; box-shadow: var(--sk-shadow-1)}
+.tooltip .entry-tooltip_container > a picture img{display: block;width: 100%;height: auto;border: 0;border-radius: 12px}
+.tooltip .entry-tooltip_container > .inner{min-width: 0; overflow-wrap: anywhere}
+.tooltip .entry-tooltip_container .inner > .line:first-child{padding-right: 22px; margin: 0 0 7px; line-height: 1.35}
+.tooltip .entry-tooltip_container .inner .line a.data.name{font: 730 15px/1.35 var(--sk-font);color: var(--sk-plum-deep);text-decoration: none}
+.tooltip .entry-tooltip_container .inner .line a.data.name:hover{color: var(--sk-link-hover)}
+.tooltip .entry-tooltip_container .inner > .text{margin-bottom: 8px;color: var(--sk-ink-2);font-size: 12.5px;line-height: 1.55}
+.tooltip .entry-tooltip_container .inner .line .key{color: var(--sk-ink-3); font-weight: 600}
+.tooltip .entry-tooltip_container .additional-images{margin-left: 12px}
+.tooltip .entry-tooltip_container .additional-images .link{margin-bottom: 8px}
+.tooltip .entry-tooltip_container .additional-images .link:last-child{margin-bottom: 0}
+.tooltip .entry-tooltip_container .additional-images .link .title{font: 650 11px/20px var(--sk-font);text-align: center;color: var(--sk-plum-deep)}
+.tooltip .b-catalog_entry-tooltip .inner > .rating{display: flex;flex-direction: column;align-items: center;justify-content: center;width: 55px;height: 34px;bottom: 0;color: var(--sk-plum-deep);font: 700 17px/19px var(--sk-font)}
+.tooltip .b-catalog_entry-tooltip .inner > .rating .text{padding: 0; margin: 0; color: var(--sk-ink-3); font: 500 10px/12px var(--sk-font)}
+.tooltip .b-catalog_entry-tooltip .b-add_to_list{margin-top: 12px; max-width: min(240px,calc(100% - 65px))}
+.tooltip .b-catalog_entry-tooltip .b-add_to_list form{margin: 0}
 .p-profiles-show .profile-head,
 .p-profiles-show .profile-content .lifetime,
 .p-profiles-show .profile-content .activity,
@@ -510,7 +563,7 @@ var(--sk-surface-strong)}
 }
 .p-profiles-show .profile-head{background:
 linear-gradient(105deg, #fff4f9bd, #fffbfff7 38%, #f6f1ffed 75%, #ffeff8cf),
-url(https://raw.githubusercontent.com/andrey03410/shikimori-sakura/v2.0.0/assets/sakura-bg.jpg) center 22% / cover;border-color: #fff;box-shadow: var(--sk-shadow-2), var(--sk-highlight);border-radius: var(--sk-r-xl)}
+url(https://raw.githubusercontent.com/andrey03410/shikimori-sakura/v2.1.0/assets/sakura-bg.jpg) center 22% / cover;border-color: #fff;box-shadow: var(--sk-shadow-2), var(--sk-highlight);border-radius: var(--sk-r-xl)}
 .p-profiles-show .profile-head .b-stats_bar{background: #ffffffa6;border-color: #ffffffde;box-shadow: 0 3px 14px #4820580a}
 .p-profiles-show .profile-head .b-stats_bar .stat_name{font-variant-numeric: tabular-nums}
 .p-profiles-show .profile-head .c-history{background: #ffffffb8; border-color: #ffffffd9}
@@ -678,6 +731,37 @@ url(https://raw.githubusercontent.com/andrey03410/shikimori-sakura/v2.0.0/assets
 #user_rates_index .list-lines .user_rate{border-radius: 13px; padding-block: 10px}
 #user_rates_index .list-lines .user_rate:is(:hover,:focus-within) td{background: none; box-shadow: none}
 }
+#user_rates_index .list-lines tr.edit-form > td:only-child{padding: 0;border: none;background: none;white-space: normal}
+#user_rates_index .list-lines tr.edit-form form.rate-edit{display: grid;grid-template-columns: minmax(0,1.25fr) minmax(0,.72fr) minmax(0,1.3fr) minmax(0,1fr);align-items: end;gap: 16px;margin: 0 0 10px;padding: clamp(14px,1.6vw,24px);background: linear-gradient(155deg,#fff,#fbf6ff 67%,#fff5fb);border-color: var(--sk-line-strong);border-radius: 16px;text-align: left;box-sizing: border-box}
+#user_rates_index .list-lines tr.edit-form form.rate-edit:where(:has(.user_rate_volumes)){grid-template-columns: minmax(0,1.2fr) repeat(2,minmax(0,.65fr)) minmax(0,1.3fr) minmax(0,1fr)}
+#user_rates_index .rate-edit::before, #user_rates_index .rate-edit::after{content: none}
+#user_rates_index .rate-edit .b-input{margin: 0;min-width: 0;width: 100%;text-align: left}
+#user_rates_index .rate-edit .b-input label{display: block;width: auto;margin: 0 0 6px;color: var(--sk-ink-2);font: 600 12px/1.35 var(--sk-font);white-space: normal}
+#user_rates_index .rate-edit .b-input :is(select,input[type=number],textarea){box-sizing: border-box;width: 100%;max-width: 100%;min-width: 0;height: 40px;margin: 0;padding: 0 10px;background-color: #fff;color: var(--sk-ink);font: 500 14px/1.45 var(--sk-font)}
+#user_rates_index .rate-edit .b-input select{cursor: pointer}
+#user_rates_index .rate-edit .b-input textarea{min-height: 86px; height: auto; padding: 10px 12px; resize: vertical}
+#user_rates_index .rate-edit .user_rate_text{grid-column: 1 / -1}
+#user_rates_index .rate-edit .user-rate-note-limit{margin: 4px 2px 0; color: var(--sk-ink-3); font-size: 11px; text-align: right}
+#user_rates_index .rate-edit > :is(.buttons,.remove.bottom){grid-area: 3 / 1 / 4 / -1;float: none;align-self: center;margin: 0;line-height: 20px}
+#user_rates_index .rate-edit > .buttons{justify-self: end;display: flex;align-items: center;gap: 10px}
+#user_rates_index .rate-edit > .remove.bottom{justify-self: start;border: 0;border-radius: 9px;color: var(--sk-coral-ink);padding: 8px 10px;font-size: 12px}
+#user_rates_index .rate-edit > .remove.bottom:hover{background: var(--sk-coral-soft)}
+#user_rates_index .rate-edit .buttons > :is(input,.cancel){float: none;box-sizing: border-box;padding: 10px 16px;margin: 0;height: 40px;text-align: center;line-height: 20px;border: 0;border-radius: 11px}
+#user_rates_index .rate-edit .buttons .cancel{background: var(--sk-tint); color: var(--sk-link)}
+#user_rates_index .rate-edit .buttons .cancel:hover{background: var(--sk-tint-2)}
+@media (max-width: 1199px){#user_rates_index .list-lines tr.edit-form form.rate-edit{grid-template-columns: minmax(0,1.4fr) minmax(0,1fr);gap: 12px}
+#user_rates_index .rate-edit > :is(.buttons,.remove.bottom){grid-row: 4}
+#user_rates_index .rate-edit:has(.user_rate_volumes) > :is(.buttons,.remove.bottom){grid-row: 5}
+}
+@media (max-width: 600px){#user_rates_index .list-lines tr.edit-form form.rate-edit{padding: 12px; gap: 12px 8px}
+#user_rates_index .rate-edit .b-input :is(select,input[type=number],textarea){padding-inline: 5px; font-size: 16px}
+#user_rates_index .rate-edit :is(.user_rate_score,.user_rate_status,.user_rate_rewatches,.delete-button.top){grid-column: 1 / -1}
+#user_rates_index .rate-edit .user_rate_episodes{grid-column: 1 / -1}
+#user_rates_index .list-lines .rate-edit > :is(.buttons,.remove.bottom){grid-row: auto}
+#user_rates_index .rate-edit > .buttons{justify-self: stretch}
+#user_rates_index .rate-edit .buttons > :is(input,.cancel){flex: 1; padding-inline: 6px; height: 42px}
+#user_rates_index .rate-edit > .remove.bottom{justify-self: center}
+}
 #profiles_favorites .l-page > div > .block{margin-bottom: 8px}
 #profiles_favorites .subheadline{padding-right: 52px}
 #profiles_favorites .subheadline-buttons{position: relative; z-index: 2; float: right; margin: -6px 0 0}
@@ -830,6 +914,16 @@ body.p-achievements .l-page .b-achievement .c-about .title{grid-column: 1 / -1; 
 .p-achievements .b-achievement.is-badge::before{font-size: 11px; max-height: 3em}
 .p-achievements-global > :is(.block,.b-entry-info){padding: 13px; border-radius: 16px}
 .p-achievements-global .statistics :is(td,th){padding: 7px 4px; overflow-wrap: anywhere}
+}
+#achievements_show .l-page table.statistics{width: 100%;border-collapse: separate;border-spacing: 0;overflow: hidden;border: 1px solid var(--sk-line);border-radius: 13px;background: #ffffffc9;font-variant-numeric: tabular-nums}
+#achievements_show .l-page table.statistics tr > :is(th,td){padding: 9px clamp(10px,1vw,16px);border: 0;color: var(--sk-ink-2);line-height: 1.4;text-align: right}
+#achievements_show .l-page table.statistics tr > :first-child{text-align: left}
+#achievements_show .l-page table.statistics tr > th{color: var(--sk-plum-deep); background: var(--sk-tint); font-weight: 650}
+#achievements_show .l-page table.statistics tr:nth-child(even){background: #fcf8fe}
+#achievements_show .l-page table.statistics tr:hover td{background: var(--sk-plum-soft)}
+@media (max-width: 600px){#achievements_show .l-page table.statistics tr > :is(th,td){padding: 8px 6px; overflow-wrap: anywhere; font-size: 11px}
+#achievements_show .l-page table.statistics tr > :first-child{padding-left: 10px; white-space: nowrap}
+#achievements_show .l-page table.statistics tr > :last-child{padding-right: 10px}
 }
 .p-user_histories .history-page .mischeadline{margin: 24px 0 12px; color: var(--sk-ink-2); font-size: 12px; font-weight: 750; letter-spacing: .1em; text-transform: uppercase}
 .p-user_histories .history-interval{position: relative;display: flex;flex-direction: column;gap: 6px;padding-left: 18px}
@@ -1154,7 +1248,7 @@ body .b-link_button::before, body .b-link_button::after{color: inherit !importan
 #pages_ongoings .b-options-floated.for-headline{position: static; float: none; text-align: right}
 }
 .p-recommendations .reco{color: var(--sk-ink); max-width: 1080px}
-.p-recommendations .reco .reco-hero{background: linear-gradient(110deg, #552c79e8, #88426daf), url(https://raw.githubusercontent.com/andrey03410/shikimori-sakura/v2.0.0/assets/sakura-bg.jpg) center 22% / cover;border-radius: var(--sk-r-xl);box-shadow: var(--sk-shadow-2)}
+.p-recommendations .reco .reco-hero{background: linear-gradient(110deg, #552c79e8, #88426daf), url(https://raw.githubusercontent.com/andrey03410/shikimori-sakura/v2.1.0/assets/sakura-bg.jpg) center 22% / cover;border-radius: var(--sk-r-xl);box-shadow: var(--sk-shadow-2)}
 .p-recommendations .reco .reco-hero-sub{color: white; opacity: 1}
 .p-recommendations .reco :is(.reco-chip,.reco-shake,.reco-legend-item){background: var(--sk-surface-strong);border: 1px solid var(--sk-line);color: var(--sk-ink-2);box-shadow: var(--sk-shadow-1)}
 .p-recommendations .reco .reco-chip.is-active, .p-recommendations .reco .reco-badge.is-model{background: var(--sk-action);box-shadow: 0 4px 10px #833d7024;color: #fff}
@@ -1415,6 +1509,18 @@ body .b-clubs .b-club.detailed:hover{border-color: var(--sk-line-strong); backgr
 .l-page .b-reviews_navigation{padding: 8px}
 .l-page .b-reviews_navigation .navigation-node{padding: 0 9px; min-height: 36px}
 }
+.l-page :is(.b-message,.b-topic,.b-comment,.b-dialog) > .inner > .markers .b-new_marker{width: 52px;min-width: 52px;margin: 0 0 2px 8px}
+.l-page :is(.b-message,.b-topic,.b-comment,.b-dialog) > .inner > .markers .b-new_marker::before{box-sizing: border-box;width: 52px;padding: 0 5px;height: 19px;line-height: 19px;text-align: center;font-size: 11px}
+.l-page :is(.b-message,.b-comment):first-child{padding-top: 14px}
+.l-page :is(.b-message,.b-comment,.b-topic) > .inner > .item-mobile{border-radius: 9px;color: var(--sk-ink-3)}
+.l-page :is(.b-message,.b-comment,.b-topic) > .inner > .item-mobile:is(:hover,:active){background: var(--sk-tint)}
+.l-page .b-topic > .inner .body-inner > :is(h2,h3){color: var(--sk-ink);line-height: 1.35;font-weight: 680;letter-spacing: -.02em}
+.l-page .b-topic > .inner .body-inner > h2{font-size: clamp(19px,1.5vw,25px)}
+.l-page .b-topic > .inner .body-inner > h3{font-size: clamp(16px,1.25vw,21px)}
+#clubs_show .l-page .faq_button_block{display: grid;grid-template-columns: repeat(auto-fit,minmax(min(158px,100%),1fr));gap: 8px;padding-block: 4px}
+#clubs_show .l-page .faq_button_block .faq_button{float: none;width: auto;height: auto;margin: 0;background: none;padding: 0}
+#clubs_show .l-page .faq_button_block .faq_button a.b-link{display: flex;box-sizing: border-box;align-items: center;justify-content: center;height: 100%;min-height: 46px;padding: 10px;border: 1px solid var(--sk-line);border-radius: 12px;background: var(--sk-mist);color: var(--sk-plum-deep);font: 600 13px/1.45 var(--sk-font);text-align: center;text-transform: none;text-decoration: none}
+#clubs_show .l-page .faq_button_block .faq_button a.b-link:hover{background: var(--sk-tint-2); box-shadow: var(--sk-shadow-1)}
 .l-page .tl-wrap .tl-board, .l-page .tl-wrap .tl-pool{background: var(--sk-tint-2);border: 1px solid var(--sk-line);border-radius: var(--sk-r-l);padding: 6px;gap: 6px;box-sizing: border-box}
 .l-page .tl-board .tl-row{background: var(--sk-surface-strong); border-radius: 13px; gap: 6px}
 .l-page .tl-row .tl-label{flex-basis: 110px; border-radius: 12px; padding: 10px}
@@ -1444,6 +1550,51 @@ body .b-clubs .b-club.detailed:hover{border-color: var(--sk-line-strong); backgr
 @media (max-width: 767px){.p-profiles-edit .b-edit_styles > .c-column{width: 100%; margin: 0 0 14px}
 .p-profiles-edit .b-options-floated > a{padding-inline: 8px}
 }
+#pages_about .l-page > div > :is(.cc-2a,.b-brief,.cc.block){box-sizing: border-box;padding: clamp(14px,1.5vw,22px);border: 1px solid var(--sk-line);border-radius: 18px;background: var(--sk-panel);box-shadow: var(--sk-shadow-1);margin-bottom: 18px}
+#pages_about .l-page .cc-2a{display: grid; grid-template-columns: repeat(auto-fit,minmax(min(200px,100%),1fr)); gap: 8px}
+#pages_about .cc-2a::after, #pages_about .cc-2a .b-list li::before{display: none}
+#pages_about .cc-2a > .c-column{width: auto; margin: 0; min-width: 0}
+#pages_about .cc-2a .b-list{margin: 0; padding: 0}
+#pages_about .cc.block .highcharts-container{max-width: 100%}
+#pages_about .cc-2a .b-list li{list-style: none; margin: 0}
+#pages_about .cc-2a .b-list a.entry{display: block; padding: 8px 12px; border-radius: 10px; font-weight: 600}
+:is(#pages_about,#moderations_show) .b-list > li::marker{color: var(--sk-sakura)}
+#pages_about .cc-2a .b-list a.entry:hover{background: var(--sk-tint)}
+#moderations_show .b-list .offset{padding-left: 12px; border-left: 2px solid var(--sk-tint-2)}
+#profiles_edit .edit-page .b-input :is(input[type=text],input[type=email],input[type=password]){box-sizing: border-box;min-height: 40px;max-width: 100%;padding: 8px 12px}
+#messages_index .l-page .mass-actions{display: flex;align-items: center;justify-content: flex-end;flex-wrap: wrap;gap: 12px;float: none;margin: 0 0 10px}
+#messages_index .mass-actions .action{margin: 0}
+#messages_index .mass-actions .action::after{display: none}
+#messages_index .mass-actions .action a{font-size: 12px; color: var(--sk-ink-2)}
+#messages_index .mass-actions .action:last-child a{color: var(--sk-coral-ink)}
+#messages_index .l-page .block.is-own-profile > .b-options-floated{float: none;position: static;display: flex;flex-wrap: wrap;gap: 5px;margin: 0 0 16px;padding: 5px;background: var(--sk-panel);border-radius: 15px;border: 1px solid var(--sk-line)}
+#messages_index .l-page .b-options-floated > a{margin: 0;font: 600 13px/1.45 var(--sk-font);color: var(--sk-ink-2);padding: 9px 14px;border-radius: 10px}
+#messages_index .l-page .b-options-floated > a::after{display: none}
+#messages_index .l-page .b-options-floated > a:hover{background: var(--sk-tint)}
+#messages_index .l-page .b-options-floated > a.selected{background: var(--sk-action); color: white !important}
+#messages_index .b-options-floated > a .brackets{color: inherit; margin-left: 4px; font-size: 11px}
+#messages_index .l-page .b-message{min-width: 0;padding: 16px;margin-bottom: 12px;border-radius: 17px;background: var(--sk-panel);box-shadow: var(--sk-shadow-1)}
+#messages_index .l-page .b-message > .inner > header{margin-bottom: 10px; height: auto}
+#messages_index .b-message .name-date a.name{font-size: 14px; line-height: 1.45; color: var(--sk-plum-deep)}
+#messages_index .b-message .name-date .time{color: var(--sk-ink-3); font-size: 11px}
+#messages_index .b-message .b-catalog-entry-embedded .b-catalog_entry.cc{width: 100%;max-width: none;display: grid;grid-template-columns: 115px minmax(0,1fr);align-items: start;gap: 16px;margin-bottom: 0}
+#messages_index .b-message .b-catalog_entry.cc::after{content: none}
+#messages_index .b-message .b-catalog_entry.cc > :is(.cover,.content){width: 100%;max-width: none;min-width: 0;margin: 0;padding: 0;float: none}
+#messages_index .b-message .b-catalog_entry.cc > .cover :is(.image-decor,.image-cutter,picture,img){display: block;width: 100%;height: auto}
+#messages_index .b-message .entry-tooltip_container .inner{min-width: 0}
+#messages_index .b-message .b-catalog_entry-tooltip .line{line-height: 1.6; overflow-wrap: anywhere}
+#messages_index .b-message .b-add_to_list{max-width: min(260px,100%)}
+@media (min-width: 1120px){#messages_index .b-comments:has(> .b-generated_news){display: grid;grid-template-columns: repeat(2,minmax(0,1fr));gap: 16px}
+#messages_index .b-comments:has(> .b-generated_news) > :not(.b-generated_news){grid-column: 1 / -1}
+#messages_index .b-comments:has(> .b-generated_news)::after{content: none}
+#messages_index .l-page .b-comments .b-message.b-generated_news{margin: 0}
+}
+@media (max-width: 600px){#messages_index .l-page .b-message{padding: 13px 11px}
+#messages_index .l-page .b-options-floated > a{flex: 1 0 auto; padding: 9px 5px; font-size: 12px; text-align: center}
+#messages_index .b-message .b-catalog-entry-embedded .b-catalog_entry.cc{grid-template-columns: 26% minmax(0,1fr); gap: 10px}
+#messages_index .b-message .name-date{padding-right: 0; height: auto}
+#messages_index .b-message .name-date a.name{font-size: 13px; white-space: normal; overflow-wrap: anywhere}
+}
 #profiles_show .l-page,
 #profiles_show .profile-head,
 #profiles_show .profile-content > .cc-2,
@@ -1461,13 +1612,11 @@ to{opacity: 1; scale: 1}
 }
 @media (prefers-reduced-motion: no-preference){.l-top_menu-v2 .active > .submenu, .c-ms-dropdown, .b-add_to_list .expanded-options,
 .l-top_menu-v2 .global-search:focus-within .search-results{animation: sk-open .21s var(--sk-ease)}
-.tooltip-inner, .l-page .b-list_switchers .switcher.selected{animation: sk-reveal .18s var(--sk-ease)}
+.l-page .b-list_switchers .switcher.selected{animation: sk-reveal .18s var(--sk-ease)}
 .l-page :is(.progress .bar, .b-stats_bar .bar){transition: width .48s var(--sk-ease)}
 .l-page :is(.b-button,.toggler,.switcher,.profile-actions a,.reco-act):active{scale: .96}
 }
-@media (prefers-reduced-motion: no-preference) and (hover:hover) and (pointer:fine){.l-page :is(.cc-entries,.cc-favourites:not(.sortable),.list-posters) .b-catalog_entry{transition: translate .25s var(--sk-ease)}
-.l-page :is(.cc-entries,.cc-favourites:not(.sortable),.list-posters) .b-catalog_entry:has(.cover:is(:hover,:focus-visible)){translate: 0 -3px}
-.l-page .b-list_switchers .switcher:hover{scale: 1.05}
+@media (prefers-reduced-motion: no-preference) and (hover:hover) and (pointer:fine){.l-page .b-list_switchers .switcher:hover{scale: 1.05}
 }
 @media (prefers-reduced-motion: no-preference){.l-page :is(.b-button,.reco-act,.switcher,.profile-actions a){transition-property: background-color, color, border-color, box-shadow, scale, filter; transition-duration: .18s}
 .l-page .b-achievement.is-badge{transition: box-shadow var(--sk-dur), translate var(--sk-dur) var(--sk-ease)}
