@@ -431,6 +431,7 @@ body:is(.p-topics, .p-articles, .p-reviews, .p-profiles-edit, .p-user_histories)
   .l-top_menu-v2 .menu-dropdown > .submenu { padding-bottom: max(10px,env(safe-area-inset-bottom)); }
 }
 @media (min-width: 768px) and (max-width: 1023px) {
+  .l-top_menu-v2 .menu-logo > :is(.logo-container,.menu-dropdown.main) { margin-right: 12px; }
   .l-top_menu-v2 .menu-dropdown.profile > span { min-width: 205px; }
   .l-top_menu-v2 .menu-dropdown.main > .submenu-triangle {
     box-sizing: border-box;
