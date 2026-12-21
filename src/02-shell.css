@@ -1,6 +1,6 @@
 /* ==========================================================================
    Shell: top bar, page card, page header, footer.
-   One container for every page, so nothing jumps when you navigate.
+   The toolbar has a single measure independent of the page below it.
    ========================================================================== */
 
 /* --- Top bar ------------------------------------------------------------ */
@@ -155,7 +155,7 @@
   box-shadow: var(--sk-shadow-1);
 }
 
-/* Center the controls, keep the translucent bar edge to edge. */
+/* Only the content width varies by section. */
 body:is(.p-animes_collection, .p-mangas_collection, .p-ranobe_collection, .p-achievements,
   #profiles_favorites, #people_index, #studios_index, #pages_ongoings) {
   --sk-measure: clamp(1320px, 88vw, 2020px);
@@ -172,9 +172,66 @@ body:is(.p-topics, .p-articles, .p-reviews, .p-profiles-edit, .p-user_histories)
   background: linear-gradient(105deg, rgba(74,47,94,.94), rgba(105,71,125,.91) 52%, rgba(113,64,100,.94)) !important;
   box-shadow: 0 4px 24px #45205526;
 }
-@media (min-width: 1280px) {
-  .x1200 .l-top_menu-v2 { box-sizing: border-box; padding-inline: max(14px, (100% - var(--sk-measure)) / 2); }
-  .l-top_menu-v2 .global-search { max-width: 760px; margin-inline: auto; }
+/* Stable hit targets on both frontends. Only search takes the remaining space.
+   Reserve the desktop scrollbar even on short pages. */
+@media (min-width: 1024px) {
+  html { scrollbar-gutter: stable; }
+  body:is(.x1200,.x1000) .l-top_menu-v2 {
+    --sk-nav-width: 1640px;
+    --sk-nav-section: 246px;
+    --sk-nav-account: 220px;
+    box-sizing: border-box;
+    padding-inline: max(12px, (100% - var(--sk-nav-width)) / 2);
+    height: var(--top-menu-height,46px);
+    border-bottom: 0;
+    box-shadow: inset 0 -1px #ffffff1a, 0 4px 24px #45205526;
+  }
+  .l-top_menu-v2 > .menu-logo { flex: none; }
+  .l-top_menu-v2 .menu-logo > .logo-container {
+    box-sizing: border-box;
+    flex: 0 0 192px;
+    margin-right: 24px;
+  }
+  .l-top_menu-v2 .menu-dropdown.main {
+    flex: 0 0 var(--sk-nav-section);
+    width: var(--sk-nav-section);
+    margin-inline: 0;
+  }
+  .l-top_menu-v2 > .menu-dropdown.profile {
+    flex: 0 0 var(--sk-nav-account);
+    width: var(--sk-nav-account);
+    margin-inline: 12px 0;
+  }
+  .l-top_menu-v2 .menu-dropdown.main > .submenu-triangle,
+  .l-top_menu-v2 .menu-dropdown.profile > span {
+    box-sizing: border-box;
+    width: 100%;
+    max-width: none;
+    min-width: 0;
+  }
+  .l-top_menu-v2 .menu-dropdown.main > .submenu-triangle > span {
+    min-width: 0;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  }
+  .l-top_menu-v2 > .global-search {
+    flex: 1 1 0;
+    min-width: 0;
+    max-width: none;
+    width: auto;
+    margin-inline: clamp(16px,2.4vw,40px);
+  }
+  .l-top_menu-v2 > .menu-icon:is(.forum,.mail) {
+    box-sizing: border-box;
+    flex: 0 0 52px;
+    justify-content: center;
+    margin: 0;
+  }
+}
+@media (min-width: 1024px) and (max-width: 1199px) {
+  body:is(.x1200,.x1000) .l-top_menu-v2 { --sk-nav-section: 220px; --sk-nav-account: 205px; }
+  .l-top_menu-v2 .menu-logo > .logo-container { margin-right: 12px; }
+  .l-top_menu-v2 > .global-search { margin-inline: 14px; }
 }
 @media (min-width: 1600px) {
   .x1200 .l-page { margin-top: 36px; padding: 38px 40px 12px; }
@@ -373,6 +430,12 @@ body:is(.p-topics, .p-articles, .p-reviews, .p-profiles-edit, .p-user_histories)
   .l-top_menu-v2 .menu-dropdown > .submenu > a { min-height: 44px; font-size: 15px; }
   .l-top_menu-v2 .menu-dropdown > .submenu { padding-bottom: max(10px,env(safe-area-inset-bottom)); }
 }
-@media (min-width: 768px) and (max-width: 1024px) {
+@media (min-width: 768px) and (max-width: 1023px) {
   .l-top_menu-v2 .menu-dropdown.profile > span { min-width: 205px; }
+  .l-top_menu-v2 .menu-dropdown.main > .submenu-triangle {
+    box-sizing: border-box;
+    width: 220px;
+    min-width: 220px;
+    max-width: 220px;
+  }
 }

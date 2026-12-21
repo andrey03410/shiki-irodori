@@ -77,6 +77,15 @@
   height: 100%;
 }
 #pages_ongoings .cc-entries .cover .image-decor { grid-row: 1/4; width: 100%; align-self: center; }
+/* Reserve the portrait slot while loading. Wide thumbnails keep their framing. */
+#pages_ongoings .cc-entries .cover .image-decor { aspect-ratio: 7 / 10; background: var(--sk-mist); }
+#pages_ongoings .cc-entries .cover .image-decor :is(.image-cutter,picture,img) {
+  display: block;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  object-fit: contain;
+}
 #pages_ongoings .cc-entries .cover .title {
   white-space: normal;
   overflow-wrap: anywhere;
