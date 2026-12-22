@@ -2,7 +2,7 @@
 id: "01"
 title: Общее ядро и перенос Sakura
 track: tech
-stage: plan
+stage: build
 branch: codex/01-theme-core
 pr:
 started: 2026-12-22
@@ -15,7 +15,7 @@ merged:
 
 - [x] [Бриф](brief.md)
 - [x] [Технические решения](tech.md)
-- [ ] План
+- [x] [План](plan.md)
 - [ ] Реализация и проверка
 - [ ] PR на проверке
 - [ ] Принято и влито
