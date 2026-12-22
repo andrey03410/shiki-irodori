@@ -75,3 +75,23 @@ body .resources-loader.b-ajax { border: 1px solid var(--sk-line); border-radius:
 /* The click area over folded text measured itself by the page and stuck out. */
 .b-height_shortener { position: relative; }
 .b-height_shortener .expand .placeholder { left: 0; }
+/* The site hides the cut with a white strip, which shows on any other surface. */
+.b-height_shortener .shade { background: none; }
+.b-height_shortened:has(+ .b-height_shortener) { mask: linear-gradient(black calc(100% - 56px), transparent); }
+
+/* --- Captions the site keeps pale --------------------------------------- */
+body .l-page :is(.key, .was_updated, .hash, .c-ms-placeholder, time, .misc.date, .b-mal_score, .b-mal_score span),
+body .b-user.detailed .history .line .date,
+body .b-user_history-line .date,
+body .b-clubs .b-club .grouped .value,
+.b-topic > .inner header .about > span,
+.p-profiles-show .lifetime .times .time:not(.checked),
+.p-recommendations .reco .reco-tile-meta { color: var(--sk-ink-4); }
+/* The site marks these important. */
+.p-profiles .profile-head .c-history .entry .misc.misc,
+.p-dashboards-show .user-rate .misc.misc,
+.p-topics .l-menu :is(.entry, .topic, .contest) :is(.misc.misc, .notice) { color: var(--sk-ink-4) !important; }
+.b-db_entry > .c-about .additional-links .key, .p-recommendations .l-page .reco .reco-tile-meta { color: var(--sk-ink-4); }
+.l-page h1 .b-separator { color: var(--sk-ink-4); opacity: .6; }
+.l-page .b-mention s { color: inherit; opacity: .75; }
+.l-page .anons:not(.b-anime_status_tag), .p-user_rates-index .list-lines tr td .anons { color: var(--sk-honey-ink); }

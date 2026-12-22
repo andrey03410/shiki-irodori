@@ -311,7 +311,8 @@
 
 /* Activity chart */
 .p-profiles-show .activity .title { margin-bottom: 18px; }
-.p-profiles-show .activity .graph { flex: 1 1 auto; margin: 0; }
+/* Bars have a fixed height: a stretched graph would lift them off the axis. */
+.p-profiles-show .activity .graph { flex: 0 0 auto; margin: auto 0 0; }
 .p-profiles-show .activity .bar-container .bar { transition: filter var(--sk-fast) ease; }
 .p-profiles-show .activity .bar-container:hover .bar { filter: brightness(1.08) saturate(1.2); }
 .p-profiles-show .activity .graph .line .x_label { color: var(--sk-ink-3); font-size: 10px; }

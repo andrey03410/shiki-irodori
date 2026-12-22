@@ -21,7 +21,7 @@
 
   /* shell */
   --paint-nav-filter: none;
-  --paint-page-filter: blur(24px) saturate(1.5);
+  --paint-page-filter: blur(4px) saturate(1.75) contrast(.54) brightness(1.31);
   --paint-nav-base: rgba(42, 97, 111, .80);
   --paint-nav-border: 1px solid rgba(255, 255, 255, .10);
   --paint-nav-shadow: 0 8px 30px rgba(13, 65, 78, .14);
@@ -43,9 +43,8 @@
   --paint-search-focus: #fff;
   --paint-search-ring: 0 0 0 4px rgba(220, 246, 255, .18);
   --paint-page-border: 1px solid rgba(255, 255, 255, .72);
-  --paint-page: rgba(246, 252, 254, .93);
-  --paint-page-glow: radial-gradient(ellipse 75% 320px at 5% 0, rgba(214, 246, 250, .55), transparent),
-    radial-gradient(ellipse 64% 280px at 100% 0, rgba(208, 228, 250, .45), transparent);
+  --paint-page: rgba(230, 246, 252, .20);
+  --paint-page-glow: none;
   --paint-nav: linear-gradient(105deg, rgba(18, 62, 74, .88), rgba(20, 74, 88, .86) 55%, rgba(24, 74, 108, .88));
   --paint-nav-depth: none;
   --paint-nav-desktop-depth: none;
@@ -54,14 +53,14 @@
   --paint-nav-caption: #cbe9f4;
   --paint-nav-item-hover: #e4f8ff26;
   --paint-nav-item-ink: white;
-  --paint-search-results: #fbfeff;
+  --paint-search-results: transparent;
   --paint-toggle-shadow: 0 4px 14px #306e8026;
   --paint-toggle-ink: white;
-  --paint-drawer: linear-gradient(155deg,#f8fdff,#ecfafd);
+  --paint-drawer: linear-gradient(155deg, rgba(246, 253, 255, .62), rgba(220, 245, 251, .44));
   --paint-drawer-shadow: -10px 0 40px #10465422;
   --paint-backdrop: #16313959;
   --paint-menu-border: 1px solid rgba(255, 255, 255, .20);
-  --paint-menu: linear-gradient(150deg, rgba(20, 68, 81, .86), rgba(24, 84, 98, .82) 55%, rgba(26, 80, 114, .86));
+  --paint-menu: linear-gradient(150deg, rgba(8, 50, 72, .60), rgba(14, 88, 108, .46) 55%, rgba(16, 70, 110, .60));
   --paint-menu-scrollbar: #c3e4ef80 transparent;
   --paint-menu-heading: #d6f3f8;
   --paint-menu-divider: 1px solid #ffffff24;
@@ -77,10 +76,10 @@
   --paint-button-ink: #fff;
   --paint-button-shadow: inset 0 1px 0 rgba(255, 255, 255, .45), 0 6px 16px rgba(13, 111, 125, .24);
   --paint-button-hover-shadow: inset 0 1px 0 rgba(255, 255, 255, .55), 0 10px 24px rgba(13, 111, 125, .32);
-  --paint-input: rgba(255, 255, 255, .86);
+  --paint-input: rgba(255, 255, 255, .38);
   --paint-input-focus-line: rgba(57, 136, 157, .55);
-  --paint-input-focus: #fff;
-  --paint-tag: rgba(255, 255, 255, .78);
+  --paint-input-focus: rgba(255, 255, 255, .80);
+  --paint-tag: rgba(255, 255, 255, .40);
   --paint-tag-active-line: rgba(56, 161, 187, .32);
   --paint-tag-danger-line: rgba(223, 120, 145, .3);
   --paint-tag-danger-hover-line: rgba(223, 120, 145, .5);
@@ -90,17 +89,17 @@
   --paint-hold-line: rgba(217, 162, 67, .32);
   --paint-dropped-line: rgba(223, 120, 145, .3);
   --paint-completed-line: rgba(56, 161, 187, .28);
-  --paint-status-default: rgba(255, 255, 255, .78);
+  --paint-status-default: rgba(255, 255, 255, .42);
   --paint-avatar-shadow: 0 0 0 2px #fff, 0 3px 10px rgba(22, 83, 99, .14);
   --paint-avatar-hover-shadow: 0 0 0 2px #fff, 0 0 0 4px rgba(100, 194, 220, .45), 0 6px 14px rgba(22, 83, 99, .18);
   --paint-poster-shadow: 0 2px 8px rgba(13, 66, 80, .10);
   --paint-poster-hover-shadow: 0 0 0 2px rgba(123, 205, 227, .55), 0 12px 26px rgba(15, 76, 92, .20);
   --paint-poster-alt-shadow: 0 2px 8px rgba(13, 66, 80, .10);
   --paint-marker-line: rgba(63, 179, 194, .55);
-  --paint-marker: #d3f3f7;
+  --paint-marker: rgba(186, 238, 246, .62);
   --paint-marker-ink: #0d6472;
-  --paint-tooltip: rgba(252, 254, 255, .98);
-  --paint-chart-base: #d5edf1;
+  --paint-tooltip: rgba(244, 252, 255, .56);
+  --paint-chart-base: rgba(62, 160, 180, .26);
   --paint-chart-peak: linear-gradient(90deg, #0f7886, #2f7fb0);
   --paint-chart-high: #7cc5d1;
   --paint-chart-mid: #a6dae2;
@@ -108,8 +107,8 @@
   --paint-chart-vertical: linear-gradient(0deg, #3fa9ba, #0f7886);
   --paint-chart-ink: #fff;
   --paint-stars: #2492a2;
-  --paint-stars-track: #cfe7ec;
-  --paint-status-soft: rgba(255, 255, 255, .9);
+  --paint-stars-track: rgba(80, 150, 168, .30);
+  --paint-status-soft: rgba(255, 255, 255, .46);
   --paint-stats-divider: inset 2px 0 0 rgba(255, 255, 255, .95);
   --paint-stats-done: linear-gradient(90deg, #0f7886, #3fa9ba);
   --paint-stats-pending: linear-gradient(90deg, #7fa8e6, #9dbdf0);
@@ -120,9 +119,10 @@
   --paint-action-ink: white;
 
   /* hover-cards */
-  --paint-preview-border: 1px solid #c0dfe7;
-  --paint-preview: linear-gradient(150deg,#fff 25%,#f5fdff 75%,#f5fcff);
-  --paint-preview-shadow: 0 4px 10px #15445012, 0 18px 42px #173b4630;
+  --paint-preview-border: 1px solid rgba(255, 255, 255, .80);
+  --paint-preview: linear-gradient(118deg, transparent 60px, rgba(255, 255, 255, .55) 61px, rgba(255, 255, 255, .10) 170px, transparent 171px, transparent 192px, rgba(255, 255, 255, .32) 193px, rgba(255, 255, 255, .06) 230px, transparent 231px),
+    linear-gradient(150deg, rgba(255, 255, 255, .60), rgba(236, 250, 254, .40) 55%, rgba(206, 240, 250, .48));
+  --paint-preview-shadow: 0 4px 10px #15445012, 0 18px 42px #173b4630, var(--sk-highlight);
 
   /* profile */
   --paint-profile-glow: radial-gradient(ellipse 70% 120% at 0% 0%, rgba(210, 239, 250, .55), transparent 60%),
@@ -130,73 +130,73 @@
     var(--sk-surface-strong);
   --paint-portrait-ring: linear-gradient(140deg, #ffffff, #8fdbe6 55%, #9cc4ee);
   --paint-portrait-shadow: 0 16px 36px rgba(32, 116, 138, .22), 0 0 0 1px rgba(255, 255, 255, .6);
-  --paint-profile-action-hover: #fff;
+  --paint-profile-action-hover: rgba(255, 255, 255, .78);
   --paint-nickname: linear-gradient(100deg, #0d6472 10%, #2272ab 90%);
-  --paint-profile-meta: rgba(255, 255, 255, .7);
+  --paint-profile-meta: rgba(255, 255, 255, .48);
   --paint-profile-meta-line: rgba(56, 161, 187, .2);
   --paint-profile-meta-ring: 0 0 0 3px rgba(89, 186, 224, .18);
-  --paint-profile-stats-base: rgba(255, 255, 255, .62);
-  --paint-profile-history-base: rgba(255, 255, 255, .66);
+  --paint-profile-stats-base: rgba(255, 255, 255, .40);
+  --paint-profile-history-base: rgba(255, 255, 255, .40);
   --paint-profile-history-shadow: 0 2px 6px rgba(13, 66, 80, .12);
   --paint-lifetime-border: 2px solid #fff;
-  --paint-lifetime: #afdce7;
+  --paint-lifetime: #8fd0dd;
   --paint-lifetime-shadow: 0 1px 4px rgba(22, 83, 99, .18);
   --paint-achievement-shadow: 0 2px 8px rgba(13, 66, 80, .10);
   --paint-badge-shadow: 0 2px 8px rgba(13, 66, 80, .10);
   --paint-badge-mask: rgba(12, 53, 64, .62);
   --paint-badge-hover-shadow: 0 0 0 2px rgba(123, 205, 227, .6), 0 10px 22px rgba(15, 76, 92, .2);
-  --paint-profile-banner: linear-gradient(100deg, #f8fdfff2, #f8fdffe0 40%, #f2fbfd85 72%, #eefafc26),
+  --paint-profile-banner: linear-gradient(100deg, rgba(244, 252, 255, .54), rgba(244, 252, 255, .28) 40%, rgba(242, 251, 253, .08) 72%, transparent),
     url({{ASSETS}}/yuki/glacier.webp) center 47% / cover;
   --paint-profile-border: #fff;
-  --paint-profile-stats: rgba(255, 255, 255, .74);
-  --paint-profile-stats-line: #ffffffde;
-  --paint-profile-stats-shadow: 0 3px 14px #0f48580a;
-  --paint-profile-history: rgba(255, 255, 255, .80);
-  --paint-profile-history-line: #ffffffd9;
+  --paint-profile-stats: linear-gradient(140deg, rgba(255, 255, 255, .58), rgba(255, 255, 255, .28) 50%, rgba(222, 246, 252, .42));
+  --paint-profile-stats-line: rgba(255, 255, 255, .75);
+  --paint-profile-stats-shadow: var(--sk-shadow-1);
+  --paint-profile-history: linear-gradient(140deg, rgba(255, 255, 255, .58), rgba(255, 255, 255, .28) 50%, rgba(222, 246, 252, .42));
+  --paint-profile-history-line: rgba(255, 255, 255, .75);
 
   /* user-rates */
   --paint-rewatching: #7cc2b6;
-  --paint-list-count: rgba(255, 255, 255, .8);
-  --paint-list-tab-hover: rgba(255, 255, 255, .75);
-  --paint-list-tab-active: #fff;
-  --paint-row-hover: #fff;
-  --paint-poster-hover: #fff;
+  --paint-list-count: rgba(255, 255, 255, .46);
+  --paint-list-tab-hover: rgba(255, 255, 255, .45);
+  --paint-list-tab-active: rgba(255, 255, 255, .60);
+  --paint-row-hover: rgba(255, 255, 255, .40);
+  --paint-poster-hover: rgba(255, 255, 255, .46);
   --paint-poster-edit: rgba(24, 75, 88, .78);
   --paint-list-avatar-shadow: 0 10px 24px rgba(32, 116, 138, .18);
-  --paint-category-ink: #4f6c75;
-  --paint-category: rgba(255, 255, 255, .7);
-  --paint-category-low-ink: #456a74;
-  --paint-category-low: #effafc;
-  --paint-category-low-line: #dcf1f7;
-  --paint-category-mid-ink: #2b6470;
-  --paint-category-mid: #e2f4f9;
-  --paint-category-mid-line: #cceaf2;
-  --paint-category-high-ink: #0d5a67;
-  --paint-category-high: #d3edf4;
-  --paint-category-high-line: #b4dde7;
+  --paint-category-ink: #34525c;
+  --paint-category: rgba(255, 255, 255, .42);
+  --paint-category-low-ink: #2f4d57;
+  --paint-category-low: rgba(232, 249, 252, .50);
+  --paint-category-low-line: rgba(255, 255, 255, .7);
+  --paint-category-mid-ink: #1d4c57;
+  --paint-category-mid: rgba(206, 239, 246, .55);
+  --paint-category-mid-line: rgba(255, 255, 255, .7);
+  --paint-category-high-ink: #0b4752;
+  --paint-category-high: rgba(178, 226, 236, .62);
+  --paint-category-high-line: rgba(255, 255, 255, .7);
   --paint-category-top-ink: #fff;
   --paint-category-top: linear-gradient(100deg, #0d6f7d, #1f6fa3);
   --paint-category-top-shadow: 0 4px 12px rgba(43, 124, 146, .25);
-  --paint-list-control: rgba(255, 255, 255, .86);
-  --paint-list-row-hover: #fff;
-  --paint-list-focus: #f7fdff;
+  --paint-list-control: rgba(255, 255, 255, .38);
+  --paint-list-row-hover: rgba(255, 255, 255, .46);
+  --paint-list-focus: none;
   --paint-list-active-ink: #fff;
-  --paint-editor: linear-gradient(155deg,#fff,#f6fdff 67%,#f5fcff);
-  --paint-editor-field: #fff;
+  --paint-editor: linear-gradient(155deg, rgba(255, 255, 255, .62), rgba(236, 250, 254, .40));
+  --paint-editor-field: rgba(255, 255, 255, .55);
 
   /* favorites */
   --paint-poster-mask: rgba(12, 53, 64, .72);
   --paint-poster-ink: #fff;
   --paint-poster-highlight: #c3ecfc;
-  --paint-favorite-hover: #fff;
+  --paint-favorite-hover: rgba(255, 255, 255, .46);
 
   /* achievements */
   --paint-achievement-mask: rgba(12, 53, 64, .72);
   --paint-achievement-ink: #fff;
-  --paint-gained: #dff3ea;
+  --paint-gained: rgba(186, 236, 214, .55);
   --paint-gained-ink: #1b7356;
-  --paint-achievement-hover: #fff;
-  --paint-progress-track: #dbeef3;
+  --paint-achievement-hover: rgba(255, 255, 255, .46);
+  --paint-progress-track: rgba(62, 160, 180, .22);
   --paint-progress: linear-gradient(95deg, #0f7886, #3fa9ba 75%, #7fd3de);
   --paint-achieved-line: #86c6de;
   --paint-achieved-shadow: 0 3px 14px #2d93b721;
@@ -204,34 +204,34 @@
   --paint-badge-caption: linear-gradient(transparent, #0a2b34d9 62%, #0a2b34f0);
   --paint-badge-ink: #fff;
   --paint-filter-code: #203c43;
-  --paint-statistics: #ffffffc9;
-  --paint-statistics-stripe: #f7fdff;
+  --paint-statistics: rgba(255, 255, 255, .34);
+  --paint-statistics-stripe: rgba(255, 255, 255, .26);
 
   /* history */
   --paint-timeline: linear-gradient(180deg, #bde3ed, rgba(189, 227, 237, .2));
   --paint-timeline-border: 2px solid #fff;
   --paint-timeline-dot: #fff;
-  --paint-timeline-hover: #e4f6fe;
+  --paint-timeline-hover: rgba(200, 236, 250, .6);
   --paint-timeline-active: linear-gradient(var(--sk-sakura),var(--sk-lilac),transparent);
   --paint-timeline-ring: 0 0 0 4px #59bae023;
 
   /* db-entry */
   --paint-cover-shadow: 0 18px 40px rgba(15, 76, 92, .20), 0 0 0 1px rgba(255, 255, 255, .7);
   --paint-cover-mask: rgba(12, 53, 64, .6);
-  --paint-score-border: 1px solid rgba(56, 161, 187, .14);
-  --paint-score: radial-gradient(ellipse 70% 120% at 0% 0%, rgba(255, 255, 255, .85), transparent 70%),
-    linear-gradient(120deg, rgba(229, 246, 250, .95), rgba(234, 248, 254, .8));
-  --paint-score-pill: rgba(255, 255, 255, .75);
+  --paint-score-border: 1px solid rgba(255, 255, 255, .75);
+  --paint-score: radial-gradient(ellipse 70% 120% at 0% 0%, rgba(255, 255, 255, .55), transparent 70%),
+    linear-gradient(120deg, rgba(210, 242, 249, .42), rgba(226, 246, 254, .28));
+  --paint-score-pill: rgba(255, 255, 255, .46);
   --paint-variant-shadow: 0 2px 8px rgba(13, 66, 80, .12);
-  --paint-review-hover: rgba(255, 255, 255, .6);
-  --paint-review-active: #fff;
+  --paint-review-hover: rgba(255, 255, 255, .38);
+  --paint-review-active: rgba(255, 255, 255, .62);
   --paint-entry-hover-line: rgba(56, 161, 187, .4);
-  --paint-entry-details: linear-gradient(165deg, #fafeffef, #f1fcfeef);
-  --paint-variant-edge: 3px solid #b5dae4;
+  --paint-entry-details: linear-gradient(165deg, rgba(255, 255, 255, .26), rgba(226, 247, 252, .16));
+  --paint-variant-edge: 3px solid rgba(110, 200, 218, .6);
 
   /* catalog */
-  --paint-catalog-hover: #fff;
-  --paint-catalog-control: rgba(255, 255, 255, .86);
+  --paint-catalog-hover: rgba(255, 255, 255, .46);
+  --paint-catalog-control: rgba(255, 255, 255, .38);
   --paint-rank-ink: white;
   --paint-rank: #164753e6;
   --paint-rank-shadow: 0 2px 6px #0b2a3330;
@@ -246,10 +246,10 @@
   --paint-role-mask: #14414dd9;
 
   /* discovery */
-  --paint-manga: #e2f4f1;
-  --paint-manga-ink: #1b6b5e;
-  --paint-ranobe: #e9e9fc;
-  --paint-ranobe-ink: #605196;
+  --paint-manga: rgba(190, 236, 226, .48);
+  --paint-manga-ink: #12564a;
+  --paint-ranobe: rgba(214, 212, 252, .50);
+  --paint-ranobe-ink: #4a3b80;
   --paint-tag-hover-ink: white;
   --paint-reco-banner: linear-gradient(110deg, #0d4f5ce0, #1b5c8cb8), url({{ASSETS}}/yuki/glacier.webp) center 47% / cover;
   --paint-reco-ink: white;
@@ -258,7 +258,7 @@
   --paint-reco-mask: linear-gradient(transparent, #0b272ec9 35%, #0b262df5);
 
   /* contests */
-  --paint-contest-card: #fff;
+  --paint-contest-card: rgba(255, 255, 255, .36);
   --paint-gold: linear-gradient(135deg, #f6d68c, #e0a94a);
   --paint-silver: linear-gradient(135deg, #c4d6da, #91b4bb);
   --paint-bronze: linear-gradient(135deg, #f0c3a6, #dd9f7c);
@@ -270,27 +270,27 @@
   --paint-contestant-ink: #fff;
   --paint-contest-shadow: 0 8px 20px rgba(43, 124, 146, .3);
   --paint-contest-ink: #fff;
-  --paint-contest-track: #daedf1;
+  --paint-contest-track: rgba(62, 160, 180, .22);
   --paint-gold-ink: #4a3205;
   --paint-silver-ink: #17363f;
   --paint-bronze-ink: #4d2413;
-  --paint-contest-row: rgba(255, 255, 255, .62);
-  --paint-contest-active: #fff;
+  --paint-contest-row: rgba(255, 255, 255, .32);
+  --paint-contest-active: rgba(255, 255, 255, .60);
   --paint-contest-active-line: rgba(64, 148, 177, .45);
-  --paint-contest-hover: #fff;
+  --paint-contest-hover: rgba(255, 255, 255, .50);
 
   /* community */
-  --paint-comment: rgba(241, 250, 252, .72);
-  --paint-comment-hover: rgba(255, 255, 255, .9);
-  --paint-topic: rgba(255, 255, 255, .7);
+  --paint-comment: linear-gradient(140deg, rgba(255, 255, 255, .42), rgba(255, 255, 255, .12) 50%, rgba(214, 243, 251, .24));
+  --paint-comment-hover: rgba(255, 255, 255, .40);
+  --paint-topic: rgba(255, 255, 255, .36);
   --paint-notifier-border: 2px solid #fff;
   --paint-notifier-ink: #fff;
   --paint-notifier-shadow: 0 6px 16px rgba(43, 124, 146, .3);
   --paint-club-shadow: 0 2px 8px rgba(13, 66, 80, .12);
-  --paint-message: rgba(241, 250, 252, .72);
-  --paint-dialog-hover: #fff;
+  --paint-message: linear-gradient(140deg, rgba(255, 255, 255, .42), rgba(255, 255, 255, .12) 50%, rgba(214, 243, 251, .24));
+  --paint-dialog-hover: rgba(255, 255, 255, .46);
   --paint-unread-line: rgba(63, 179, 194, .55);
-  --paint-quote: #e9f7fbc9;
+  --paint-quote: rgba(206, 238, 247, .40);
   --paint-create-ink: #fff;
 
   /* tierlists */
