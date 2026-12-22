@@ -150,10 +150,14 @@ def read_paint(path: pathlib.Path) -> dict[str, str]:
 def theme_source(folder: pathlib.Path, core: str, motion: str) -> str:
     manifest = folder / "theme.json"
     meta = json.loads(manifest.read_text(encoding="utf-8"))
-    if (not isinstance(meta, dict) or meta.get("core") != 1
+    if (not isinstance(meta, dict) or type(meta.get("core")) is not int or meta["core"] != 1
             or not isinstance(meta.get("name"), str) or not meta["name"].strip()):
         raise ValueError(f"{manifest}: expected a name and core version 1")
     tokens = (folder / "tokens.css").read_text(encoding="utf-8")
+    # Only unconditional global declarations can satisfy the theme contract.
+    root_rules = COMMENTS.sub("", tokens).replace("{{VERSION}}", "version").replace("{{ASSETS}}", "assets")
+    if not re.fullmatch(r"\s*(?::root\s*\{[^{}]*\}\s*)+", root_rules):
+        raise ValueError(f"{folder.name}: tokens.css requires plain :root blocks")
     overrides = folder / "overrides.css"
     extra = overrides.read_text(encoding="utf-8") if overrides.exists() else ""
     source = "\n".join([tokens, core, extra, motion])
@@ -169,7 +173,9 @@ def theme_source(folder: pathlib.Path, core: str, motion: str) -> str:
     css = COMMENTS.sub("", source)
     if "--paint-" in css:
         raise ValueError(f"{folder.name}: invalid or nested paint reference")
-    missing = set(TOKEN_REF.findall(css)) - set(TOKEN_DECL.findall(css))
+    global_keys = set(TOKEN_DECL.findall(root_rules))
+    local_keys = set(TOKEN_DECL.findall(COMMENTS.sub("", core + motion)))
+    missing = set(TOKEN_REF.findall(css)) - global_keys - local_keys
     if missing:
         raise ValueError(f"{folder.name}: undefined {', '.join(sorted(missing))}")
     return source

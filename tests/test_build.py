@@ -1,5 +1,6 @@
 import contextlib
 import io
+import re
 import shutil
 import tempfile
 import unittest
@@ -44,6 +45,32 @@ class ThemeBuild(unittest.TestCase):
         for path in (self.root / "core").rglob("*.css"):
             source = build.COMMENTS.sub("", path.read_text())
             self.assertNotRegex(source, r"#[a-fA-F0-9]{3,8}\b|\brgba?\(|sakura-bg|\bcolor:\s*white\b", path)
+
+    def test_parallel_builds_do_not_share_values(self):
+        baseline = self.compile()
+        copy = self.theme.with_name("copy")
+        shutil.copytree(self.theme, copy)
+        paint = copy / "paint.css"
+        paint.write_text(re.sub(r"--paint-canvas:[^;]+;", "--paint-canvas: #abcdef;", paint.read_text()))
+        combined = self.compile()
+        self.assertIn("#abcdef", combined["copy.css"])
+        self.assertEqual(self.compile(theme="copy"), {"copy.css": combined.pop("copy.css")})
+        self.assertEqual(combined, baseline)
+
+    def test_global_tokens_must_be_on_root(self):
+        tokens = self.theme / "tokens.css"
+        tokens.write_text(tokens.read_text().replace(":root", ".widget"))
+        with self.assertRaisesRegex(ValueError, ":root"):
+            self.compile()
+
+    def test_invalid_version_type(self):
+        (self.theme / "theme.json").write_text('{"name":"Sakura","core":true}')
+        with self.assertRaisesRegex(ValueError, "theme.json"):
+            self.compile()
+
+    def test_motion_and_glass_are_theme_values(self):
+        for path in (self.root / "core").rglob("*.css"):
+            self.assertNotRegex(path.read_text(), r"blur\(|90% 12% 90% 16%|animation: sk-open \.21s")
 
     def test_collision(self):
         (self.root / "personal/sakura.css").touch()

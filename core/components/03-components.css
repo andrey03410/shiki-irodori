@@ -534,12 +534,12 @@ aside.l-menu > .block:has(> .subheadline + .b-nothing_here:last-child),
 aside.l-menu > div:not(.block) > .block:has(> .subheadline + .b-nothing_here:last-child) { display: none; }
 .b-nothing_here { color: var(--sk-ink-4); }
 
-/* Petal marker, quieter dividers and stronger controls */
+/* Section marker, quieter dividers and stronger controls */
 .l-page :is(.headline,.midheadline,.subheadline)::before {
   width: 10px;
   height: 9px;
   top: .32em;
-  border-radius: 90% 12% 90% 16%;
+  border-radius: var(--paint-heading-shape);
   background: var(--paint-heading-mark);
   box-shadow: var(--paint-heading-shadow);
 }

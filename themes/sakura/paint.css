@@ -22,6 +22,8 @@
   --paint-scroll-hover: rgba(122, 76, 160, .62);
 
   /* shell */
+  --paint-nav-filter: blur(16px) saturate(1.3);
+  --paint-page-filter: blur(18px) saturate(1.15);
   --paint-nav-base: rgba(96, 62, 116, .80);
   --paint-nav-border: 1px solid rgba(255, 255, 255, .10);
   --paint-nav-shadow: 0 8px 30px rgba(58, 28, 78, .14);
@@ -114,6 +116,7 @@
   --paint-stats-done: linear-gradient(90deg, #8a5cb0, #b071b0);
   --paint-stats-pending: linear-gradient(90deg, #8eaae6, #a9bfef);
   --paint-stats-dropped: linear-gradient(90deg, #e6879f, #ee9fb3);
+  --paint-heading-shape: 90% 12% 90% 16%;
   --paint-heading-mark: linear-gradient(145deg, #f5b5d3, var(--sk-sakura) 50%, var(--sk-plum));
   --paint-heading-shadow: -2px 3px 5px #c96f9c29;
   --paint-action-ink: white;
@@ -299,5 +302,16 @@
   --paint-mail-ink: white;
 
   /* motion */
+  --paint-menu-offset: 0 -6px;
+  --paint-reveal-opacity: .35;
+  --paint-reveal-scale: .98;
+  --paint-menu-animation: sk-open .21s var(--sk-ease);
+  --paint-switch-animation: sk-reveal .18s var(--sk-ease);
+  --paint-progress-transition: width .48s var(--sk-ease);
+  --paint-pressed-scale: .96;
+  --paint-hover-scale: 1.05;
+  --paint-control-duration: .18s;
+  --paint-badge-offset: 0 -2px;
+  --paint-rating-transition: filter .16s;
   --paint-stars-hover: saturate(1.25) drop-shadow(0 2px 6px #b2639a33);
 }
