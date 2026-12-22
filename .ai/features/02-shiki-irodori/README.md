@@ -2,9 +2,9 @@
 id: "02"
 title: Переименование проекта в Shiki Irodori
 track: tech
-stage: build
+stage: review
 branch: codex/02-shiki-irodori
-pr:
+pr: https://github.com/andrey03410/shiki-irodori/pull/2
 started: 2026-12-22
 merged:
 ---
@@ -16,6 +16,6 @@ merged:
 - [x] [Бриф](brief.md)
 - [x] [Технические решения](tech.md)
 - [x] [План](plan.md)
-- [ ] Реализация и проверка
+- [x] [Реализация и проверка](verify.md)
 - [ ] PR и слияние
 - [ ] Подключение профиля
