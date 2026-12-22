@@ -1,6 +1,6 @@
 ---
 name: verify
-description: Проверка Shikimori Core, сборки, совместимости CSS и живых страниц перед приёмкой или выпуском.
+description: Проверка Shiki Irodori, сборки, совместимости CSS и живых страниц перед приёмкой или выпуском.
 ---
 
 # Verify

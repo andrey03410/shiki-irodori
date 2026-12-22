@@ -3,7 +3,7 @@
 Сведения из исходников сайта `app/services/styles/*`, `app/models/style.rb`.
 
 - `@import` скачивается **сервером** Shikimori **один раз, при сохранении** настроек, и встраивается в страницу. Скачивание кэшируется на 8 часов по адресу ссылки.
-  Поэтому push в репозиторий профиль сам не обновит. В ссылке всегда указана версия (`v2.1.2`). Чтобы обновить тему, поменяйте версию в ссылке и сохраните настройки.
+  Поэтому push в репозиторий профиль сам не обновит. В ссылке всегда указана версия из файла [VERSION](../../VERSION). Чтобы обновить тему, поменяйте версию в ссылке и сохраните настройки.
 - Репозиторий должен быть публичным, поскольку сервер скачивает файл без авторизации.
 - `@import` внутри скачанного файла вырезается, поэтому тема собирается в один файл.
 - Фильтр сайта вырезает слова `eval`, `cookie`, `window`, `parent`, `this`, `script`, `behavior`, `expression` и др., а также символ `<`, `&#`, комментарии и `data:`-ссылки не в base64. Из-за этого, например, `scroll-behavior` превращается в `scroll-`.
@@ -18,7 +18,7 @@
 
 ```js
 const sha = "<SHA>";
-const base = `https://raw.githubusercontent.com/andrey03410/shikimori-sakura/${sha}/dist/`;
+const base = `https://raw.githubusercontent.com/andrey03410/shiki-irodori/${sha}/dist/`;
 const css = await Promise.all(["sakura.css", "andrey03410.css"].map(async file => {
   const response = await fetch(base + file);
   if (!response.ok) throw new Error(file);

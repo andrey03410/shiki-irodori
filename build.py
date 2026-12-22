@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build Shikimori Sakura.
+"""Build Shiki Irodori.
 
   core/ + themes/ -> dist/<slug>.css      (one standalone file per theme)
   personal/*.css  -> dist/<name>.css      (per-user extras, e.g. animated badges)
@@ -21,7 +21,7 @@ import re
 import sys
 
 ROOT = pathlib.Path(__file__).resolve().parent
-REPO = "andrey03410/shikimori-sakura"
+REPO = "andrey03410/shiki-irodori"
 
 
 # --- Port of Misc::SanitizeEvilCss -------------------------------------------
