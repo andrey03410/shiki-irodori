@@ -2,11 +2,11 @@
 id: "03"
 title: Тема Yuki
 track: tech
-stage: review
+stage: merged
 branch: codex/03-yuki
 pr: https://github.com/andrey03410/shiki-irodori/pull/3
 started: 2026-12-22
-merged:
+merged: 2026-12-22
 ---
 
 # 03 · Yuki
@@ -18,8 +18,8 @@ merged:
 - [x] [План](plan.md)
 - [x] [Реализация и проверка](verify.md)
 - [x] [PR №3](https://github.com/andrey03410/shiki-irodori/pull/3)
-- [ ] Принято и влито
-- [ ] Подключение профиля
+- [x] Влито в main, дополнение в [PR №4](https://github.com/andrey03410/shiki-irodori/pull/4)
+- [x] Подключение профиля
 
 ## Хвосты
 
