@@ -1,0 +1,315 @@
+/* Static values, resolved before minification. */
+:root {
+
+  /* base */
+  --paint-link: var(--sk-link);
+  --paint-link-hover: var(--sk-link-hover);
+  --paint-link-active: #0d6472;
+  --paint-link-line: rgba(11, 113, 128, .3);
+  --paint-link-hover-line: rgba(10, 90, 138, .3);
+  --paint-link-active-line: rgba(13, 100, 114, .3);
+  --paint-icon: #5e818a;
+  --paint-headline: var(--sk-ink-2);
+  --paint-headline-line: rgba(49, 117, 135, .13);
+  --paint-canvas: #cfe6f2;
+  --paint-wallpaper: linear-gradient(180deg, rgba(240, 251, 253, .02), rgba(222, 243, 247, .12)),
+    url({{ASSETS}}/yuki/glacier.webp) center / cover no-repeat;
+  --paint-selection: #b9e8ef;
+  --paint-scrollbar: rgba(59, 153, 176, .45) transparent;
+  --paint-scroll-thumb: rgba(59, 153, 176, .42) padding-box;
+  --paint-scroll-hover: rgba(47, 134, 156, .62);
+
+  /* shell */
+  --paint-nav-filter: none;
+  --paint-page-filter: blur(24px) saturate(1.5);
+  --paint-nav-base: rgba(42, 97, 111, .80);
+  --paint-nav-border: 1px solid rgba(255, 255, 255, .10);
+  --paint-nav-shadow: 0 8px 30px rgba(13, 65, 78, .14);
+  --paint-popup-base: transparent;
+  --paint-popup-border: 1px solid rgba(255, 255, 255, .08);
+  --paint-popup-shadow: inset 0 1px 0 rgba(255, 255, 255, .22), 0 22px 48px rgba(8, 40, 50, .34);
+  --paint-popup-ink: #fff;
+  --paint-popup-hover: rgba(255, 255, 255, .12);
+  --paint-popup-hint: rgba(233, 249, 255, .55);
+  --paint-nav-hover: rgba(255, 255, 255, .10);
+  --paint-unread: #c9f3f8;
+  --paint-unread-ink: #0d6472;
+  --paint-avatar-outline: 0 0 0 2px rgba(255, 255, 255, .28);
+  --paint-search-border: 1px solid rgba(255, 255, 255, .22);
+  --paint-search: rgba(255, 255, 255, .10);
+  --paint-search-ink: #fff;
+  --paint-search-hint: rgba(240, 251, 255, .92);
+  --paint-search-focus-line: rgba(255, 255, 255, .5);
+  --paint-search-focus: #fff;
+  --paint-search-ring: 0 0 0 4px rgba(220, 246, 255, .18);
+  --paint-page-border: 1px solid rgba(255, 255, 255, .72);
+  --paint-page: rgba(246, 252, 254, .93);
+  --paint-page-glow: radial-gradient(ellipse 75% 320px at 5% 0, rgba(214, 246, 250, .55), transparent),
+    radial-gradient(ellipse 64% 280px at 100% 0, rgba(208, 228, 250, .45), transparent);
+  --paint-nav: linear-gradient(105deg, rgba(18, 62, 74, .88), rgba(20, 74, 88, .86) 55%, rgba(24, 74, 108, .88));
+  --paint-nav-depth: none;
+  --paint-nav-desktop-depth: none;
+  --paint-nav-focus: #c9f3f8;
+  --paint-nav-menu: transparent;
+  --paint-nav-caption: #cbe9f4;
+  --paint-nav-item-hover: #e4f8ff26;
+  --paint-nav-item-ink: white;
+  --paint-search-results: #fbfeff;
+  --paint-toggle-shadow: 0 4px 14px #306e8026;
+  --paint-toggle-ink: white;
+  --paint-drawer: linear-gradient(155deg,#f8fdff,#ecfafd);
+  --paint-drawer-shadow: -10px 0 40px #10465422;
+  --paint-backdrop: #16313959;
+  --paint-menu-border: 1px solid rgba(255, 255, 255, .20);
+  --paint-menu: linear-gradient(150deg, rgba(20, 68, 81, .86), rgba(24, 84, 98, .82) 55%, rgba(26, 80, 114, .86));
+  --paint-menu-scrollbar: #c3e4ef80 transparent;
+  --paint-menu-heading: #d6f3f8;
+  --paint-menu-divider: 1px solid #ffffff24;
+  --paint-menu-ink: #fbfeff;
+  --paint-menu-icon: #c6eef4;
+  --paint-menu-active-edge: none;
+  --paint-menu-active: transparent;
+  --paint-menu-active-ink: white;
+  --paint-menu-count: #e1f6fd1c;
+  --paint-menu-count-ink: #e3f7ff;
+
+  /* components */
+  --paint-button-ink: #fff;
+  --paint-button-shadow: inset 0 1px 0 rgba(255, 255, 255, .45), 0 6px 16px rgba(13, 111, 125, .24);
+  --paint-button-hover-shadow: inset 0 1px 0 rgba(255, 255, 255, .55), 0 10px 24px rgba(13, 111, 125, .32);
+  --paint-input: rgba(255, 255, 255, .86);
+  --paint-input-focus-line: rgba(57, 136, 157, .55);
+  --paint-input-focus: #fff;
+  --paint-tag: rgba(255, 255, 255, .78);
+  --paint-tag-active-line: rgba(56, 161, 187, .32);
+  --paint-tag-danger-line: rgba(223, 120, 145, .3);
+  --paint-tag-danger-hover-line: rgba(223, 120, 145, .5);
+  --paint-tag-danger-hover: #fbdde5;
+  --paint-watching-line: rgba(74, 165, 150, .28);
+  --paint-planned-line: rgba(111, 147, 220, .3);
+  --paint-hold-line: rgba(217, 162, 67, .32);
+  --paint-dropped-line: rgba(223, 120, 145, .3);
+  --paint-completed-line: rgba(56, 161, 187, .28);
+  --paint-status-default: rgba(255, 255, 255, .78);
+  --paint-avatar-shadow: 0 0 0 2px #fff, 0 3px 10px rgba(22, 83, 99, .14);
+  --paint-avatar-hover-shadow: 0 0 0 2px #fff, 0 0 0 4px rgba(100, 194, 220, .45), 0 6px 14px rgba(22, 83, 99, .18);
+  --paint-poster-shadow: 0 2px 8px rgba(13, 66, 80, .10);
+  --paint-poster-hover-shadow: 0 0 0 2px rgba(123, 205, 227, .55), 0 12px 26px rgba(15, 76, 92, .20);
+  --paint-poster-alt-shadow: 0 2px 8px rgba(13, 66, 80, .10);
+  --paint-marker-line: rgba(63, 179, 194, .55);
+  --paint-marker: #d3f3f7;
+  --paint-marker-ink: #0d6472;
+  --paint-tooltip: rgba(252, 254, 255, .98);
+  --paint-chart-base: #d5edf1;
+  --paint-chart-peak: linear-gradient(90deg, #0f7886, #2f7fb0);
+  --paint-chart-high: #7cc5d1;
+  --paint-chart-mid: #a6dae2;
+  --paint-chart-low: #cbeaef;
+  --paint-chart-vertical: linear-gradient(0deg, #3fa9ba, #0f7886);
+  --paint-chart-ink: #fff;
+  --paint-stars: #2492a2;
+  --paint-stars-track: #cfe7ec;
+  --paint-status-soft: rgba(255, 255, 255, .9);
+  --paint-stats-divider: inset 2px 0 0 rgba(255, 255, 255, .95);
+  --paint-stats-done: linear-gradient(90deg, #0f7886, #3fa9ba);
+  --paint-stats-pending: linear-gradient(90deg, #7fa8e6, #9dbdf0);
+  --paint-stats-dropped: linear-gradient(90deg, #e07d8f, #ea99a8);
+  --paint-heading-shape: 50% 10% 50% 10%;
+  --paint-heading-mark: linear-gradient(145deg, #d6f6fa, var(--sk-sakura) 50%, var(--sk-plum));
+  --paint-heading-shadow: 0 2px 6px rgba(63, 179, 194, .35);
+  --paint-action-ink: white;
+
+  /* hover-cards */
+  --paint-preview-border: 1px solid #c0dfe7;
+  --paint-preview: linear-gradient(150deg,#fff 25%,#f5fdff 75%,#f5fcff);
+  --paint-preview-shadow: 0 4px 10px #15445012, 0 18px 42px #173b4630;
+
+  /* profile */
+  --paint-profile-glow: radial-gradient(ellipse 70% 120% at 0% 0%, rgba(210, 239, 250, .55), transparent 60%),
+    radial-gradient(ellipse 60% 100% at 70% 100%, rgba(201, 244, 253, .40), transparent 65%),
+    var(--sk-surface-strong);
+  --paint-portrait-ring: linear-gradient(140deg, #ffffff, #8fdbe6 55%, #9cc4ee);
+  --paint-portrait-shadow: 0 16px 36px rgba(32, 116, 138, .22), 0 0 0 1px rgba(255, 255, 255, .6);
+  --paint-profile-action-hover: #fff;
+  --paint-nickname: linear-gradient(100deg, #0d6472 10%, #2272ab 90%);
+  --paint-profile-meta: rgba(255, 255, 255, .7);
+  --paint-profile-meta-line: rgba(56, 161, 187, .2);
+  --paint-profile-meta-ring: 0 0 0 3px rgba(89, 186, 224, .18);
+  --paint-profile-stats-base: rgba(255, 255, 255, .62);
+  --paint-profile-history-base: rgba(255, 255, 255, .66);
+  --paint-profile-history-shadow: 0 2px 6px rgba(13, 66, 80, .12);
+  --paint-lifetime-border: 2px solid #fff;
+  --paint-lifetime: #afdce7;
+  --paint-lifetime-shadow: 0 1px 4px rgba(22, 83, 99, .18);
+  --paint-achievement-shadow: 0 2px 8px rgba(13, 66, 80, .10);
+  --paint-badge-shadow: 0 2px 8px rgba(13, 66, 80, .10);
+  --paint-badge-mask: rgba(12, 53, 64, .62);
+  --paint-badge-hover-shadow: 0 0 0 2px rgba(123, 205, 227, .6), 0 10px 22px rgba(15, 76, 92, .2);
+  --paint-profile-banner: linear-gradient(100deg, #f8fdfff2, #f8fdffe0 40%, #f2fbfd85 72%, #eefafc26),
+    url({{ASSETS}}/yuki/glacier.webp) center 47% / cover;
+  --paint-profile-border: #fff;
+  --paint-profile-stats: rgba(255, 255, 255, .74);
+  --paint-profile-stats-line: #ffffffde;
+  --paint-profile-stats-shadow: 0 3px 14px #0f48580a;
+  --paint-profile-history: rgba(255, 255, 255, .80);
+  --paint-profile-history-line: #ffffffd9;
+
+  /* user-rates */
+  --paint-rewatching: #7cc2b6;
+  --paint-list-count: rgba(255, 255, 255, .8);
+  --paint-list-tab-hover: rgba(255, 255, 255, .75);
+  --paint-list-tab-active: #fff;
+  --paint-row-hover: #fff;
+  --paint-poster-hover: #fff;
+  --paint-poster-edit: rgba(24, 75, 88, .78);
+  --paint-list-avatar-shadow: 0 10px 24px rgba(32, 116, 138, .18);
+  --paint-category-ink: #4f6c75;
+  --paint-category: rgba(255, 255, 255, .7);
+  --paint-category-low-ink: #456a74;
+  --paint-category-low: #effafc;
+  --paint-category-low-line: #dcf1f7;
+  --paint-category-mid-ink: #2b6470;
+  --paint-category-mid: #e2f4f9;
+  --paint-category-mid-line: #cceaf2;
+  --paint-category-high-ink: #0d5a67;
+  --paint-category-high: #d3edf4;
+  --paint-category-high-line: #b4dde7;
+  --paint-category-top-ink: #fff;
+  --paint-category-top: linear-gradient(100deg, #0d6f7d, #1f6fa3);
+  --paint-category-top-shadow: 0 4px 12px rgba(43, 124, 146, .25);
+  --paint-list-control: rgba(255, 255, 255, .86);
+  --paint-list-row-hover: #fff;
+  --paint-list-focus: #f7fdff;
+  --paint-list-active-ink: #fff;
+  --paint-editor: linear-gradient(155deg,#fff,#f6fdff 67%,#f5fcff);
+  --paint-editor-field: #fff;
+
+  /* favorites */
+  --paint-poster-mask: rgba(12, 53, 64, .72);
+  --paint-poster-ink: #fff;
+  --paint-poster-highlight: #c3ecfc;
+  --paint-favorite-hover: #fff;
+
+  /* achievements */
+  --paint-achievement-mask: rgba(12, 53, 64, .72);
+  --paint-achievement-ink: #fff;
+  --paint-gained: #dff3ea;
+  --paint-gained-ink: #1b7356;
+  --paint-achievement-hover: #fff;
+  --paint-progress-track: #dbeef3;
+  --paint-progress: linear-gradient(95deg, #0f7886, #3fa9ba 75%, #7fd3de);
+  --paint-achieved-line: #86c6de;
+  --paint-achieved-shadow: 0 3px 14px #2d93b721;
+  --paint-completed-shadow: 0 0 0 2px #9dd7ec, 0 4px 14px #3e8aa526;
+  --paint-badge-caption: linear-gradient(transparent, #0a2b34d9 62%, #0a2b34f0);
+  --paint-badge-ink: #fff;
+  --paint-filter-code: #203c43;
+  --paint-statistics: #ffffffc9;
+  --paint-statistics-stripe: #f7fdff;
+
+  /* history */
+  --paint-timeline: linear-gradient(180deg, #bde3ed, rgba(189, 227, 237, .2));
+  --paint-timeline-border: 2px solid #fff;
+  --paint-timeline-dot: #fff;
+  --paint-timeline-hover: #e4f6fe;
+  --paint-timeline-active: linear-gradient(var(--sk-sakura),var(--sk-lilac),transparent);
+  --paint-timeline-ring: 0 0 0 4px #59bae023;
+
+  /* db-entry */
+  --paint-cover-shadow: 0 18px 40px rgba(15, 76, 92, .20), 0 0 0 1px rgba(255, 255, 255, .7);
+  --paint-cover-mask: rgba(12, 53, 64, .6);
+  --paint-score-border: 1px solid rgba(56, 161, 187, .14);
+  --paint-score: radial-gradient(ellipse 70% 120% at 0% 0%, rgba(255, 255, 255, .85), transparent 70%),
+    linear-gradient(120deg, rgba(229, 246, 250, .95), rgba(234, 248, 254, .8));
+  --paint-score-pill: rgba(255, 255, 255, .75);
+  --paint-variant-shadow: 0 2px 8px rgba(13, 66, 80, .12);
+  --paint-review-hover: rgba(255, 255, 255, .6);
+  --paint-review-active: #fff;
+  --paint-entry-hover-line: rgba(56, 161, 187, .4);
+  --paint-entry-details: linear-gradient(165deg, #fafeffef, #f1fcfeef);
+  --paint-variant-edge: 3px solid #b5dae4;
+
+  /* catalog */
+  --paint-catalog-hover: #fff;
+  --paint-catalog-control: rgba(255, 255, 255, .86);
+  --paint-rank-ink: white;
+  --paint-rank: #164753e6;
+  --paint-rank-shadow: 0 2px 6px #0b2a3330;
+  --paint-first: #ffe3a2;
+  --paint-first-ink: #634215;
+  --paint-second: #e0faff;
+  --paint-second-ink: #31575f;
+  --paint-third: #ffd3bd;
+  --paint-third-ink: #773c34;
+
+  /* people */
+  --paint-role-mask: #14414dd9;
+
+  /* discovery */
+  --paint-manga: #e2f4f1;
+  --paint-manga-ink: #1b6b5e;
+  --paint-ranobe: #e9e9fc;
+  --paint-ranobe-ink: #605196;
+  --paint-tag-hover-ink: white;
+  --paint-reco-banner: linear-gradient(110deg, #0d4f5ce0, #1b5c8cb8), url({{ASSETS}}/yuki/glacier.webp) center 47% / cover;
+  --paint-reco-ink: white;
+  --paint-reco-shadow: 0 4px 10px #25688024;
+  --paint-reco-active-ink: #fff;
+  --paint-reco-mask: linear-gradient(transparent, #0b272ec9 35%, #0b262df5);
+
+  /* contests */
+  --paint-contest-card: #fff;
+  --paint-gold: linear-gradient(135deg, #f6d68c, #e0a94a);
+  --paint-silver: linear-gradient(135deg, #c4d6da, #91b4bb);
+  --paint-bronze: linear-gradient(135deg, #f0c3a6, #dd9f7c);
+  --paint-contest-glow: radial-gradient(ellipse 50% 80% at 25% 0%, rgba(210, 238, 248, .45), transparent 70%),
+    radial-gradient(ellipse 50% 80% at 75% 100%, rgba(201, 244, 253, .35), transparent 70%),
+    var(--sk-surface-strong);
+  --paint-contestant-hover-line: rgba(64, 148, 177, .45);
+  --paint-contestant-ring: 0 0 0 3px rgba(89, 186, 224, .14), var(--sk-shadow-2);
+  --paint-contestant-ink: #fff;
+  --paint-contest-shadow: 0 8px 20px rgba(43, 124, 146, .3);
+  --paint-contest-ink: #fff;
+  --paint-contest-track: #daedf1;
+  --paint-gold-ink: #4a3205;
+  --paint-silver-ink: #17363f;
+  --paint-bronze-ink: #4d2413;
+  --paint-contest-row: rgba(255, 255, 255, .62);
+  --paint-contest-active: #fff;
+  --paint-contest-active-line: rgba(64, 148, 177, .45);
+  --paint-contest-hover: #fff;
+
+  /* community */
+  --paint-comment: rgba(241, 250, 252, .72);
+  --paint-comment-hover: rgba(255, 255, 255, .9);
+  --paint-topic: rgba(255, 255, 255, .7);
+  --paint-notifier-border: 2px solid #fff;
+  --paint-notifier-ink: #fff;
+  --paint-notifier-shadow: 0 6px 16px rgba(43, 124, 146, .3);
+  --paint-club-shadow: 0 2px 8px rgba(13, 66, 80, .12);
+  --paint-message: rgba(241, 250, 252, .72);
+  --paint-dialog-hover: #fff;
+  --paint-unread-line: rgba(63, 179, 194, .55);
+  --paint-quote: #e9f7fbc9;
+  --paint-create-ink: #fff;
+
+  /* tierlists */
+  --paint-tier-mask: linear-gradient(transparent,#092b34e8 45%);
+
+  /* messages */
+  --paint-mail-ink: white;
+
+  /* motion */
+  --paint-menu-offset: 0 -10px;
+  --paint-reveal-opacity: .4;
+  --paint-reveal-scale: .94;
+  --paint-menu-animation: yuki-unfold .42s var(--sk-ease);
+  --paint-switch-animation: sk-reveal .3s var(--sk-ease);
+  --paint-progress-transition: width .7s var(--sk-ease);
+  --paint-pressed-scale: .97;
+  --paint-hover-scale: 1.06;
+  --paint-control-duration: .32s;
+  --paint-badge-offset: 0 -4px;
+  --paint-rating-transition: filter .16s;
+  --paint-stars-hover: saturate(1.2) drop-shadow(0 2px 6px rgba(63, 179, 194, .5));
+}

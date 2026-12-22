@@ -29,8 +29,52 @@ class ThemeBuild(unittest.TestCase):
         imports = re.findall(r'@import url\("([^"]+)"\);', readme)
         self.assertIn(f"{base}/dist/sakura.css", imports)
         self.assertIn(f"{base}/dist/andrey03410.css", imports)
-        css = self.compile()["sakura.css"]
-        self.assertIn(f"{base}/assets/sakura-bg.jpg", css)
+        self.assertIn(f"{base}/dist/yuki.css", imports)
+        outputs = self.compile()
+        self.assertIn(f"{base}/assets/sakura-bg.jpg", outputs["sakura.css"])
+        self.assertIn(f"{base}/assets/yuki/glacier.webp", outputs["yuki.css"])
+
+    def test_referenced_assets_exist(self):
+        for name, css in self.compile(assets_ref="preview").items():
+            for path in re.findall(r"/preview/assets/([^)\"']+)", css):
+                self.assertTrue((build.ROOT / "assets" / path).is_file(), f"{name}: {path}")
+
+    def test_themes_share_core_rules(self):
+        """Every core selector reaches every theme, in the same order."""
+        parts = sorted((self.root / "core").rglob("*.css"), key=lambda p: p.name)
+        core = build.minify("\n".join(p.read_text(encoding="utf-8") for p in parts))
+        expected = [rule.strip() for rule in re.findall(r"([^{}]+)\{", core)]
+        self.assertGreater(len(expected), 1000)
+        for folder in (self.root / "themes").iterdir():
+            css = self.compile(theme=folder.name)[f"{folder.name}.css"]
+            rules = iter([rule.strip() for rule in re.findall(r"([^{}]+)\{", css)])
+            missing = next((rule for rule in expected if rule not in rules), None)
+            self.assertIsNone(missing, folder.name)
+
+    def test_themes_do_not_leak(self):
+        outputs = self.compile()
+        shutil.rmtree(self.root / "themes/yuki")
+        self.assertEqual(self.compile()["sakura.css"], outputs["sakura.css"])
+        self.assertNotIn("yuki", outputs["sakura.css"])
+        self.assertNotIn("sakura-bg", outputs["yuki.css"])
+        accents = ("#c96f9c", "#8a56a3", "#6f4188", "#b59bd0", "201, 111, 156", "144, 100, 182")
+        for accent in accents:
+            self.assertIn(accent, outputs["sakura.css"])
+            self.assertNotIn(accent, outputs["yuki.css"])
+
+    def test_yuki_motion_can_be_switched_off(self):
+        """Animations and transitions live only inside no-preference media blocks."""
+        css = build.COMMENTS.sub("", (self.root / "themes/yuki/overrides.css").read_text(encoding="utf-8"))
+        rest, position = "", 0
+        for match in re.finditer(r"@media \(prefers-reduced-motion: no-preference\)[^{]*\{", css):
+            rest += css[position:match.start()]
+            depth, position = 1, match.end()
+            while depth:
+                depth += {"{": 1, "}": -1}.get(css[position], 0)
+                position += 1
+        rest += css[position:]
+        self.assertGreater(position, 0)
+        self.assertNotRegex(rest, r"[\s;{](?:animation|transition)(?:-[\w-]+)?\s*:")
 
     def test_isolated_build_and_override_order(self):
         outputs = self.compile()

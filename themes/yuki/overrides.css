@@ -1,0 +1,273 @@
+/* ==========================================================================
+   Yuki · ice glass, cursor response, thaw and snow.
+   Only the look lives here: layout fixes belong to core.
+   The site filter drops typed custom properties and width comparisons in
+   media queries, so neither is used. Without support for a feature the page
+   keeps the plain core behaviour.
+   ========================================================================== */
+:root {
+  --yk-ice: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciPjxmaWx0ZXIgaWQ9ImkiIHg9IjAiIHk9IjAiIHdpZHRoPSIxMDAlIiBoZWlnaHQ9IjEwMCUiIGNvbG9yLWludGVycG9sYXRpb24tZmlsdGVycz0ic1JHQiI+PGZlVHVyYnVsZW5jZSB0eXBlPSJmcmFjdGFsTm9pc2UiIGJhc2VGcmVxdWVuY3k9Ii4wMTEgLjAxNiIgbnVtT2N0YXZlcz0iMiIgc2VlZD0iNyIvPjxmZUdhdXNzaWFuQmx1ciBzdGREZXZpYXRpb249IjMiIHJlc3VsdD0ibSIvPjxmZURpc3BsYWNlbWVudE1hcCBpbj0iU291cmNlR3JhcGhpYyIgaW4yPSJtIiBzY2FsZT0iNzAiIHhDaGFubmVsU2VsZWN0b3I9IlIiIHlDaGFubmVsU2VsZWN0b3I9IkciLz48L2ZpbHRlcj48L3N2Zz4=#i");
+  --yk-dust: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0ODAiIGhlaWdodD0iNDgiIGZpbGw9IiNmZmYiPjxjaXJjbGUgY3g9IjExMiIgY3k9IjQxIiByPSIwLjgiIG9wYWNpdHk9IjAuODUiLz48Y2lyY2xlIGN4PSI0NiIgY3k9IjE1IiByPSIxLjYiIG9wYWNpdHk9IjAuNjAiLz48Y2lyY2xlIGN4PSIzMDYiIGN5PSIyMyIgcj0iMS4xIiBvcGFjaXR5PSIwLjc1Ii8+PGNpcmNsZSBjeD0iOTYiIGN5PSIzNiIgcj0iMC44IiBvcGFjaXR5PSIwLjYyIi8+PGNpcmNsZSBjeD0iMTUiIGN5PSIxNiIgcj0iMS4xIiBvcGFjaXR5PSIwLjk1Ii8+PGNpcmNsZSBjeD0iMTgzIiBjeT0iMTAiIHI9IjAuOSIgb3BhY2l0eT0iMS4wMCIvPjxjaXJjbGUgY3g9IjM2IiBjeT0iMjgiIHI9IjEuMCIgb3BhY2l0eT0iMC44MyIvPjxjaXJjbGUgY3g9IjE2NCIgY3k9IjMxIiByPSIxLjEiIG9wYWNpdHk9IjAuODIiLz48Y2lyY2xlIGN4PSI0MjgiIGN5PSIyNyIgcj0iMC44IiBvcGFjaXR5PSIwLjUzIi8+PGNpcmNsZSBjeD0iNDQ5IiBjeT0iMjQiIHI9IjAuOSIgb3BhY2l0eT0iMC45NyIvPjxjaXJjbGUgY3g9IjI3NyIgY3k9IjMyIiByPSIxLjUiIG9wYWNpdHk9IjAuNjQiLz48Y2lyY2xlIGN4PSIxNzMiIGN5PSIzOCIgcj0iMC44IiBvcGFjaXR5PSIwLjg4Ii8+PGNpcmNsZSBjeD0iNTIiIGN5PSIzMSIgcj0iMS4zIiBvcGFjaXR5PSIwLjk3Ii8+PGNpcmNsZSBjeD0iNDAxIiBjeT0iMjQiIHI9IjAuOSIgb3BhY2l0eT0iMC41OCIvPjxjaXJjbGUgY3g9IjI1MyIgY3k9IjI0IiByPSIwLjgiIG9wYWNpdHk9IjAuOTUiLz48Y2lyY2xlIGN4PSIyNDMiIGN5PSIzMSIgcj0iMC45IiBvcGFjaXR5PSIwLjYyIi8+PGNpcmNsZSBjeD0iMTIiIGN5PSIxOCIgcj0iMC45IiBvcGFjaXR5PSIwLjcxIi8+PGNpcmNsZSBjeD0iMTgyIiBjeT0iMzYiIHI9IjEuNSIgb3BhY2l0eT0iMC41OSIvPjxjaXJjbGUgY3g9IjE5MSIgY3k9IjEyIiByPSIxLjMiIG9wYWNpdHk9IjAuOTkiLz48Y2lyY2xlIGN4PSIxMDAiIGN5PSIzNCIgcj0iMS4wIiBvcGFjaXR5PSIwLjUxIi8+PC9zdmc+");
+  --yk-spring: linear(0, .009, .035 2.1%, .141, .281 6.7%, .723 12.9%, .938 16.7%, 1.017, 1.06, 1.085 24%, 1.09, 1.084 30%, 1.03 40%, .995 47%, .986 54%, .994 66%, 1.002 77%, 1);
+  /* A huge delay freezes the last position while nothing is hovered. */
+  --yk-hold: 0s linear 9999s;
+}
+
+/* --- Top bar: a floating ice slab ---------------------------------------- */
+/* The glass sits on pseudo-elements. A filter on the bar itself would stop
+   its menus from blurring the page. */
+.l-top_menu-v2 {
+  background: transparent !important;
+  border-bottom: 0;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+.l-top_menu-v2::before, .l-top_menu-v2::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: 0 0 16px 16px;
+  pointer-events: none;
+}
+.l-top_menu-v2::before { backdrop-filter: var(--yk-ice); }
+.l-top_menu-v2::after {
+  background: var(--paint-nav);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .42), inset 0 0 0 1px rgba(255, 255, 255, .14),
+    inset 0 -10px 16px -12px rgba(143, 230, 240, .65), 0 12px 34px rgba(10, 52, 64, .22);
+  -webkit-backdrop-filter: blur(7px) saturate(1.5);
+  backdrop-filter: blur(7px) saturate(1.5);
+}
+@media (min-width: 1025px) {
+  .l-top_menu-v2 { top: 8px; margin-top: 8px; }
+  .l-top_menu-v2::before, .l-top_menu-v2::after { inset: 0 max(8px, (100% - 1688px) / 2); border-radius: 18px; }
+  body:is(.x1200, .x1000) .l-top_menu-v2 { padding-inline: max(20px, (100% - var(--sk-nav-width)) / 2); }
+  html { scroll-padding-top: calc(var(--top-menu-height, 46px) + 28px); }
+  .x1200 .l-page, .x1000 .l-page { margin-top: 22px; }
+}
+.l-top_menu-v2 .menu-dropdown > span, .l-top_menu-v2 a.menu-icon { border-radius: 12px; }
+.l-top_menu-v2 .menu-icon.trigger.mobile { background-color: transparent; }
+
+/* --- Menus --------------------------------------------------------------- */
+.l-top_menu-v2 .menu-dropdown > .submenu {
+  border-radius: 20px;
+  -webkit-backdrop-filter: blur(20px) saturate(1.6);
+  backdrop-filter: blur(20px) saturate(1.6);
+  anchor-scope: --yk-menu;
+  isolation: isolate;
+}
+@media (min-width: 1025px) {
+  .l-top_menu-v2 .menu-dropdown > .submenu { margin-top: 8px; border-top: var(--paint-menu-border); }
+  .l-top_menu-v2 .menu-dropdown.active > .submenu { max-height: calc(100vh - var(--top-menu-height, 46px) - 24px); }
+  /* Keeps the pointer inside the menu while it crosses the gap. */
+  .l-top_menu-v2 .menu-dropdown.active::after {
+    content: "";
+    position: absolute;
+    inset: 100% 0 auto;
+    height: 10px;
+  }
+}
+.l-top_menu-v2 .menu-dropdown > .submenu::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  position-anchor: --yk-menu;
+  top: anchor(top, 0px);
+  left: anchor(left, 8px);
+  width: anchor-size(width, 0px);
+  height: anchor-size(height, 0px);
+  border-radius: 12px;
+  background: linear-gradient(160deg, rgba(255, 255, 255, .15), rgba(255, 255, 255, .07));
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .55), inset 0 -6px 10px -7px rgba(154, 234, 244, .7), 0 5px 14px rgba(8, 40, 50, .22);
+  opacity: 0;
+  pointer-events: none;
+}
+.l-top_menu-v2 .menu-dropdown > .submenu > a:is(:hover, :focus-visible) { anchor-name: --yk-menu; }
+.l-top_menu-v2 .menu-dropdown > .submenu:has(> a:is(:hover, :focus-visible))::before { opacity: 1; }
+@supports not (anchor-name: --a) {
+  .l-top_menu-v2 .menu-dropdown > .submenu > a:is(:hover, :focus-visible) { background: rgba(255, 255, 255, .16) !important; }
+}
+
+/* --- Page slab: a thick refracting rim around the calm panel -------------- */
+@media screen and (min-width: 1024px) and (hover: hover) {
+  /* No light line under the rim: the refraction would tear it into specks. */
+  .l-page { border-color: transparent; box-shadow: var(--sk-shadow-page); }
+  .l-page::after {
+    content: "";
+    position: absolute;
+    inset: -1px;
+    z-index: -2;
+    border-radius: inherit;
+    pointer-events: none;
+    background: linear-gradient(105deg, transparent 42%, rgba(255, 255, 255, .85) 50%, transparent 58%) 160% 0 / 260% 900px no-repeat, rgba(255, 255, 255, .16);
+    box-shadow: inset 0 1.5px 0 #fff, inset 0 0 0 1px rgba(255, 255, 255, .66), inset 0 0 14px rgba(255, 255, 255, .5);
+    backdrop-filter: var(--yk-ice) brightness(1.08) saturate(1.25);
+  }
+  .l-page::before {
+    inset: 9px;
+    border-radius: calc(var(--sk-r-xl) - 9px);
+    box-shadow: inset 0 1px 0 #fff, inset 0 0 0 1px rgba(255, 255, 255, .55), 0 0 12px rgba(12, 62, 76, .10);
+  }
+}
+
+/* --- Cards & controls ----------------------------------------------------- */
+.l-page .b-button:not(.cancel, .secondary), .l-page .b-form input[type=submit] { box-shadow: var(--paint-button-shadow); }
+.l-page .b-button:not(.cancel, .secondary):hover, .l-page .b-form input[type=submit]:hover { box-shadow: var(--paint-button-hover-shadow); }
+.p-profiles-show .profile-head .b-stats_bar, .p-profiles-show .profile-head .c-history {
+  -webkit-backdrop-filter: blur(12px) saturate(1.4);
+  backdrop-filter: blur(12px) saturate(1.4);
+  box-shadow: var(--sk-shadow-1), var(--sk-highlight);
+}
+.tooltip .tooltip-inner:has(.b-catalog_entry-tooltip) {
+  background: linear-gradient(150deg, rgba(255, 255, 255, .93) 25%, rgba(236, 249, 252, .86));
+  -webkit-backdrop-filter: blur(18px) saturate(1.5);
+  backdrop-filter: blur(18px) saturate(1.5);
+}
+
+/* Glacier light follows the pointer from card to card. */
+:is(.p-animes_collection, .p-mangas_collection, .p-ranobe_collection, .p-recommendations-index) .cc-entries,
+#profiles_favorites .cc-favourites:not(.sortable),
+#user_rates_index .list-posters,
+.p-profiles-show .cc-favourites,
+.p-profiles-show .achievements .cc-franchises {
+  position: relative;
+  isolation: isolate;
+  anchor-scope: --yk-card;
+}
+@media (hover: hover) and (pointer: fine) {
+  :is(.p-animes_collection, .p-mangas_collection, .p-ranobe_collection, .p-recommendations-index) .cc-entries::before,
+  #profiles_favorites .cc-favourites:not(.sortable)::before,
+  #user_rates_index .list-posters::before,
+  .p-profiles-show .cc-favourites::before,
+  .p-profiles-show .achievements .cc-franchises::before {
+    content: "" !important;
+    display: block;
+    position: absolute;
+    z-index: -1;
+    position-anchor: --yk-card;
+    top: anchor(top, 0px);
+    left: anchor(left, 0px);
+    width: anchor-size(width, 0px);
+    height: anchor-size(height, 0px);
+    border-radius: 24px;
+    background: #6fdcea;
+    filter: blur(20px);
+    opacity: 0;
+    pointer-events: none;
+  }
+  :is(.cc-entries, .cc-favourites) > .b-catalog_entry:hover,
+  #user_rates_index .list-posters > .user_rate:hover,
+  .cc-franchises > .b-badge:hover { anchor-name: --yk-card; }
+  :is(.cc-entries, .cc-favourites, #profiles_favorites .cc-favourites:not(.sortable)):has(> .b-catalog_entry:hover)::before,
+  #user_rates_index .list-posters:has(> .user_rate:hover)::before,
+  .p-profiles-show .achievements .cc-franchises:has(> .b-badge:hover)::before { opacity: .8; }
+}
+
+/* --- Snow ------------------------------------------------------------------ */
+body::after, html::after {
+  content: "";
+  position: fixed;
+  z-index: -1;
+  pointer-events: none;
+}
+html::after { inset: -480px 0 0; background: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI3MjAiIGhlaWdodD0iNDgwIiBmaWxsPSIjZmZmIj48Y2lyY2xlIGN4PSIxNzQiIGN5PSIyNjEiIHI9IjEuMCIgb3BhY2l0eT0iMC43NyIvPjxjaXJjbGUgY3g9IjQ0OSIgY3k9IjM3IiByPSIwLjciIG9wYWNpdHk9IjAuODgiLz48Y2lyY2xlIGN4PSIxOTAiIGN5PSIxMTYiIHI9IjEuNSIgb3BhY2l0eT0iMC43MSIvPjxjaXJjbGUgY3g9IjU5OCIgY3k9IjIyOSIgcj0iMS4yIiBvcGFjaXR5PSIwLjU3Ii8+PGNpcmNsZSBjeD0iNDU1IiBjeT0iNDEyIiByPSIxLjEiIG9wYWNpdHk9IjAuODMiLz48Y2lyY2xlIGN4PSI0ODEiIGN5PSIzNiIgcj0iMS4zIiBvcGFjaXR5PSIwLjc3Ii8+PGNpcmNsZSBjeD0iMjE5IiBjeT0iMjEiIHI9IjEuNCIgb3BhY2l0eT0iMC43MSIvPjxjaXJjbGUgY3g9IjUxNSIgY3k9IjQxNyIgcj0iMS4zIiBvcGFjaXR5PSIwLjkxIi8+PGNpcmNsZSBjeD0iMjg2IiBjeT0iMzgxIiByPSIxLjEiIG9wYWNpdHk9IjAuOTIiLz48Y2lyY2xlIGN4PSI2MjgiIGN5PSI1MiIgcj0iMC44IiBvcGFjaXR5PSIwLjYwIi8+PGNpcmNsZSBjeD0iNjkwIiBjeT0iMjEwIiByPSIxLjIiIG9wYWNpdHk9IjAuNjQiLz48Y2lyY2xlIGN4PSIzNjUiIGN5PSIxODciIHI9IjEuMCIgb3BhY2l0eT0iMC43NiIvPjxjaXJjbGUgY3g9IjQyMCIgY3k9IjQyOSIgcj0iMS4yIiBvcGFjaXR5PSIwLjkyIi8+PGNpcmNsZSBjeD0iNjEyIiBjeT0iNDcwIiByPSIxLjIiIG9wYWNpdHk9IjAuNTciLz48Y2lyY2xlIGN4PSI2MTUiIGN5PSI0NTciIHI9IjEuNCIgb3BhY2l0eT0iMC43NiIvPjxjaXJjbGUgY3g9IjUxMSIgY3k9IjEwNSIgcj0iMS40IiBvcGFjaXR5PSIwLjc2Ii8+PGNpcmNsZSBjeD0iMjA4IiBjeT0iMzYiIHI9IjEuNCIgb3BhY2l0eT0iMC45NSIvPjxjaXJjbGUgY3g9IjY5IiBjeT0iMzgxIiByPSIxLjAiIG9wYWNpdHk9IjAuNTciLz48Y2lyY2xlIGN4PSIyMTQiIGN5PSIzNjYiIHI9IjEuNCIgb3BhY2l0eT0iMC41MiIvPjxjaXJjbGUgY3g9IjQ0MSIgY3k9IjI3IiByPSIxLjMiIG9wYWNpdHk9IjAuNjUiLz48Y2lyY2xlIGN4PSI2MzAiIGN5PSI0NjUiIHI9IjEuMSIgb3BhY2l0eT0iMC45NSIvPjxjaXJjbGUgY3g9IjIyNSIgY3k9IjQyIiByPSIxLjIiIG9wYWNpdHk9IjAuNTEiLz48Y2lyY2xlIGN4PSIxNDYiIGN5PSIxOTciIHI9IjEuMiIgb3BhY2l0eT0iMC41NyIvPjxjaXJjbGUgY3g9IjM2IiBjeT0iNDEyIiByPSIxLjAiIG9wYWNpdHk9IjAuOTMiLz48Y2lyY2xlIGN4PSI2NDEiIGN5PSIxODMiIHI9IjEuMSIgb3BhY2l0eT0iMC43MyIvPjxjaXJjbGUgY3g9IjQ2MiIgY3k9IjI4NSIgcj0iMS4xIiBvcGFjaXR5PSIwLjc4Ii8+PC9zdmc+") 0 0 / 720px 480px; opacity: .8; }
+body::after { inset: -640px 0 0; background: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI5NjAiIGhlaWdodD0iNjQwIiBmaWxsPSIjZmZmIj48Y2lyY2xlIGN4PSI0MzUiIGN5PSIzNTgiIHI9IjMuMSIgb3BhY2l0eT0iMC42NCIvPjxjaXJjbGUgY3g9IjQ4NyIgY3k9IjM3NSIgcj0iMS45IiBvcGFjaXR5PSIwLjY1Ii8+PGNpcmNsZSBjeD0iNjAzIiBjeT0iNTA0IiByPSIxLjgiIG9wYWNpdHk9IjAuNTciLz48Y2lyY2xlIGN4PSI5MiIgY3k9IjUxNCIgcj0iMi43IiBvcGFjaXR5PSIwLjQ3Ii8+PGNpcmNsZSBjeD0iOTM3IiBjeT0iNjEyIiByPSIyLjYiIG9wYWNpdHk9IjAuNzAiLz48Y2lyY2xlIGN4PSIxNTUiIGN5PSIxNSIgcj0iMi40IiBvcGFjaXR5PSIwLjQ3Ii8+PGNpcmNsZSBjeD0iMTg2IiBjeT0iMTU4IiByPSIxLjYiIG9wYWNpdHk9IjAuNjQiLz48Y2lyY2xlIGN4PSI0MjQiIGN5PSI1MzUiIHI9IjIuNCIgb3BhY2l0eT0iMC43MSIvPjxjaXJjbGUgY3g9IjQ4MCIgY3k9IjQyMiIgcj0iMi4zIiBvcGFjaXR5PSIwLjU2Ii8+PGNpcmNsZSBjeD0iOTUyIiBjeT0iNjMxIiByPSIyLjkiIG9wYWNpdHk9IjAuNzMiLz48Y2lyY2xlIGN4PSIzMDUiIGN5PSIxNTAiIHI9IjIuMSIgb3BhY2l0eT0iMC40OCIvPjxjaXJjbGUgY3g9IjczMiIgY3k9IjI1NyIgcj0iMy4wIiBvcGFjaXR5PSIwLjYwIi8+PGNpcmNsZSBjeD0iOTE0IiBjeT0iNTM4IiByPSIxLjYiIG9wYWNpdHk9IjAuNTMiLz48Y2lyY2xlIGN4PSI4NjkiIGN5PSIzMDEiIHI9IjMuMiIgb3BhY2l0eT0iMC42MSIvPjxjaXJjbGUgY3g9Ijc1IiBjeT0iNDAxIiByPSIyLjgiIG9wYWNpdHk9IjAuNTYiLz48L3N2Zz4=") 0 0 / 960px 640px; opacity: .8; }
+
+/* A pinch of snow inside filled bars */
+body .b-stats_bar:not(.lifetime) .bar { position: relative; overflow: hidden; }
+body .b-stats_bar:not(.lifetime) .bar::after {
+  content: "";
+  position: absolute;
+  inset: 0 0 0 -480px;
+  background: var(--yk-dust) 0 50% / 480px 48px;
+  pointer-events: none;
+}
+
+/* --- Motion ---------------------------------------------------------------- */
+@keyframes yuki-unfold {
+  from { opacity: 0; translate: var(--paint-menu-offset); scale: .97 .9; }
+  to { opacity: 1; translate: 0 0; scale: 1; }
+}
+@keyframes yuki-far { to { transform: translate3d(0, 480px, 0); } }
+@keyframes yuki-near { to { transform: translate3d(0, 640px, 0); } }
+@keyframes yuki-dust { to { transform: translate3d(480px, 0, 0); } }
+@keyframes yuki-rim { to { background-position: -60% 0, 0 0; } }
+/* Text is solid within the first half, so a row resting at the edge stays readable. */
+@keyframes yuki-thaw {
+  from { opacity: .2; translate: 0 28px; scale: .98; }
+  50% { opacity: 1; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html::after { animation: yuki-far 46s linear infinite; }
+  body::after { animation: yuki-near 38s linear infinite; }
+  body .b-stats_bar:not(.lifetime) .bar::after { animation: yuki-dust 36s linear infinite; }
+  .l-top_menu-v2 .menu-dropdown > .submenu { transform-origin: 50% 0; }
+
+  /* A cached Turbolinks preview is replaced a moment later: light the rim once, on the real page. */
+  html:not([data-turbolinks-preview]) .l-page::after { animation: yuki-rim 1.5s .1s var(--sk-ease) backwards; }
+
+  .l-top_menu-v2 .menu-dropdown > .submenu::before { transition: top var(--yk-hold), left var(--yk-hold), width var(--yk-hold), height var(--yk-hold), opacity .25s; }
+  .l-top_menu-v2 .menu-dropdown > .submenu:has(> a:is(:hover, :focus-visible))::before { transition: top .42s var(--yk-spring), height .3s var(--sk-ease), opacity .2s .08s; }
+  .l-top_menu-v2 .menu-dropdown > .submenu > a::before { transition: scale .4s var(--yk-spring); }
+  .l-top_menu-v2 .menu-dropdown > .submenu > a:hover::before { scale: 1.12; }
+
+  /* Colours ease, only the scale springs. The order follows core motion. */
+  .l-page :is(.b-button, .reco-act, .switcher) { transition-timing-function: ease, ease, ease, ease, var(--yk-spring), ease; }
+}
+@media (prefers-reduced-motion: no-preference) and (hover: hover) and (pointer: fine) {
+  :is(.p-animes_collection, .p-mangas_collection, .p-ranobe_collection, .p-recommendations-index) .cc-entries::before,
+  #profiles_favorites .cc-favourites:not(.sortable)::before,
+  #user_rates_index .list-posters::before,
+  .p-profiles-show .cc-favourites::before,
+  .p-profiles-show .achievements .cc-franchises::before { transition: top var(--yk-hold), left var(--yk-hold), width var(--yk-hold), height var(--yk-hold), opacity .4s .1s; }
+  :is(.cc-entries, .cc-favourites, #profiles_favorites .cc-favourites:not(.sortable)):has(> .b-catalog_entry:hover)::before,
+  #user_rates_index .list-posters:has(> .user_rate:hover)::before,
+  .p-profiles-show .achievements .cc-franchises:has(> .b-badge:hover)::before { transition: top .5s var(--sk-ease), left .5s var(--sk-ease), opacity .3s .14s; }
+
+  /* The hovered link keeps its box: only the picture inside leans. */
+  .l-page .b-catalog_entry .cover .image-decor { transition: transform .6s var(--yk-spring), box-shadow .3s; }
+  .l-page .b-catalog_entry .cover:hover .image-decor { transform: perspective(900px) rotateX(4deg) translateY(-3px) scale(1.025); }
+  .p-profiles-show .cc-favourites > .b-catalog_entry:has(+ .b-catalog_entry:hover) .image-decor { transform: perspective(700px) rotateY(9deg); }
+  .p-profiles-show .cc-favourites > .b-catalog_entry:hover + .b-catalog_entry .image-decor { transform: perspective(700px) rotateY(-9deg); }
+  .l-page .b-button:hover { scale: 1.025; }
+
+  /* Section marks turn like snow crystals. */
+  .l-page :is(.headline, .midheadline, .subheadline)::before { transition: rotate .8s var(--yk-spring); }
+  .l-page :is(.headline, .midheadline, .subheadline):hover::before { rotate: 180deg; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  /* Blocks thaw while they enter from the bottom edge. Nothing already on
+     screen moves. Every block keeps its own layer while the effect exists, so
+     long lists stop after 48 cards and anything with popups is left out. */
+  @supports (animation-timeline: view()) {
+    :is(.cc-entries, .cc-favourites) > .b-catalog_entry:nth-child(-n+48),
+    #user_rates_index .list-posters > .user_rate:nth-child(-n+48),
+    .p-profiles-show .profile-content > .cc-2 > .c-column > *,
+    .p-profiles-show .achievements > .cc-2 > .c-column,
+    .p-contests-index li.contest, .p-clubs-index .b-club {
+      animation: yuki-thaw linear backwards;
+      animation-timeline: view();
+      animation-range: entry 0px entry 90px;
+    }
+    /* Narrow screens put achievements into sideways scrollers, which would
+       become the timeline and leave them half thawed. */
+    @media (min-width: 1025px) {
+      .p-achievements .b-achievement, .p-achievements .c-franchises .b-badge:nth-child(-n+48) {
+        animation: yuki-thaw linear backwards;
+        animation-timeline: view();
+        animation-range: entry 0px entry 90px;
+      }
+    }
+  }
+}
+@media (prefers-reduced-transparency: reduce) {
+  .l-page::before, .p-profiles-show .profile-head :is(.b-stats_bar, .c-history),
+  .tooltip .tooltip-inner:has(.b-catalog_entry-tooltip) { background: #fbfeff; }
+  .l-page::before, .l-page::after, .l-top_menu-v2::before, .l-top_menu-v2::after, .l-top_menu-v2 .menu-dropdown > .submenu,
+  .p-profiles-show .profile-head :is(.b-stats_bar, .c-history), .tooltip .tooltip-inner:has(.b-catalog_entry-tooltip) {
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+  .l-top_menu-v2::after, .l-top_menu-v2 .menu-dropdown > .submenu { background: #174854 !important; }
+}
