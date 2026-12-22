@@ -2,11 +2,11 @@
 id: "04"
 title: Страница тайтла и отклик на действия
 track: tech
-stage: review
+stage: merged
 branch: codex/04-title-page
-pr:
+pr: https://github.com/andrey03410/shiki-irodori/pull/5
 started: 2026-12-22
-merged:
+merged: 2026-12-22
 ---
 
 # 04 · Страница тайтла и отклик на действия
@@ -17,5 +17,5 @@ merged:
 - [x] [Техника](tech.md)
 - [x] [План](plan.md)
 - [x] [Реализация и проверка](verify.md)
-- [ ] PR
-- [ ] Подключение профиля
+- [x] [PR №5](https://github.com/andrey03410/shiki-irodori/pull/5), влито в main
+- [x] Подключение профиля
