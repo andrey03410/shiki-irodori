@@ -17,7 +17,7 @@
   bottom: 6px;
   width: 2px;
   border-radius: 2px;
-  background: linear-gradient(180deg, #d8c2e8, rgba(216, 194, 232, .2));
+  background: var(--paint-timeline);
 }
 .p-user_histories .b-user_history-line {
   position: relative;
@@ -40,13 +40,13 @@
   width: 10px;
   height: 10px;
   margin-top: -5px;
-  border: 2px solid #fff;
+  border: var(--paint-timeline-border);
   border-radius: 50%;
   background: var(--sk-lilac);
   box-shadow: 0 0 0 1px var(--sk-line-strong);
   box-sizing: border-box;
 }
-.p-user_histories .b-user_history-line:hover { border-color: var(--sk-line-strong); background: #fff; }
+.p-user_histories .b-user_history-line:hover { border-color: var(--sk-line-strong); background: var(--paint-timeline-dot); }
 .p-user_histories .b-user_history-line > span { min-width: 0; line-height: 1.6; overflow-wrap: anywhere; }
 .p-user_histories .b-user_history-line .db-entry { color: var(--sk-ink); font-weight: 650; }
 .p-user_histories .b-user_history-line .id { color: var(--sk-ink-4); font-size: 11px; }
@@ -63,7 +63,7 @@
   color: var(--sk-ink-4);
   opacity: .7;
 }
-.p-user_histories .b-user_history-line .destroy:hover { background: #fbe7f0; color: var(--sk-dropped); opacity: 1; }
+.p-user_histories .b-user_history-line .destroy:hover { background: var(--paint-timeline-hover); color: var(--sk-dropped); opacity: 1; }
 @media screen and (max-width: 767px) {
   .p-user_histories .history-interval { padding-left: 14px; }
   .p-user_histories .b-user_history-line { grid-template-columns: 16px minmax(0, 1fr) 28px; gap: 4px 8px; padding: 9px 10px; }
@@ -72,8 +72,8 @@
   .p-user_histories .b-user_history-line .date { grid-column: 2; grid-row: 2; }
   .p-user_histories .b-user_history-line .destroy { grid-column: 3; grid-row: 1 / span 2; }
 }
-.p-user_histories .history-interval::before { background: linear-gradient(var(--sk-sakura),var(--sk-lilac),transparent); }
-.p-user_histories .history-interval .b-user_history-line:first-child::before { background: var(--sk-sakura); box-shadow: 0 0 0 4px #c96f9c23; }
+.p-user_histories .history-interval::before { background: var(--paint-timeline-active); }
+.p-user_histories .history-interval .b-user_history-line:first-child::before { background: var(--sk-sakura); box-shadow: var(--paint-timeline-ring); }
 .p-user_histories .b-user_history-line:hover::before { background: var(--sk-plum); }
 .p-user_histories .b-user_history-line .date { font-size: 12px; }
 .p-user_histories .history-page .mischeadline { color: var(--sk-plum-deep); }

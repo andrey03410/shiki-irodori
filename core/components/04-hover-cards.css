@@ -3,10 +3,10 @@
 .tooltip .tooltip-inner:has(.b-catalog_entry-tooltip) {
   padding: 14px;
   max-width: calc(100vw - 20px);
-  border: 1px solid #d9c4e3;
+  border: var(--paint-preview-border);
   border-radius: 18px;
-  background: linear-gradient(150deg,#fff 25%,#faf5ff 75%,#fff5fa);
-  box-shadow: 0 4px 10px #45245212, 0 18px 42px #43244830;
+  background: var(--paint-preview);
+  box-shadow: var(--paint-preview-shadow);
   animation: none;
   transition: none;
 }

@@ -32,9 +32,7 @@
   overflow: hidden;
   isolation: isolate;
   background:
-    radial-gradient(ellipse 70% 120% at 0% 0%, rgba(246, 214, 236, .55), transparent 60%),
-    radial-gradient(ellipse 60% 100% at 70% 100%, rgba(214, 206, 248, .40), transparent 65%),
-    var(--sk-surface-strong);
+    var(--paint-profile-glow);
 }
 .p-profiles-show .profile-head::after { display: none; }
 .p-profiles-show .profile-head > .c-history,
@@ -44,7 +42,7 @@
 .p-profiles-show .profile-head .c-brief > header { float: none; width: auto; max-width: none; min-width: 0; margin: 0; }
 .p-profiles-show .profile-head .c-brief { display: contents; }
 
-/* Avatar: a soft squircle with a sakura ring */
+/* Avatar: a soft squircle with an accent ring */
 .p-profiles-show .profile-head .c-brief .avatar {
   grid-area: avatar;
   display: flex;
@@ -62,8 +60,8 @@
   object-fit: cover;
   border: 0;
   border-radius: 40px;
-  background: linear-gradient(140deg, #f3c4dd, #c7a4e2 55%, #a9c5f2);
-  box-shadow: 0 16px 36px rgba(110, 58, 140, .22), 0 0 0 1px rgba(255, 255, 255, .6);
+  background: var(--paint-portrait-ring);
+  box-shadow: var(--paint-portrait-shadow);
 }
 .p-profiles-show .profile-head .c-brief .avatar .profile-actions {
   display: flex;
@@ -91,7 +89,7 @@
 }
 .p-profiles-show .profile-head .profile-actions a:hover {
   border-color: var(--sk-line-strong);
-  background: #fff;
+  background: var(--paint-profile-action-hover);
   color: var(--sk-plum);
   box-shadow: var(--sk-shadow-1);
 }
@@ -125,7 +123,7 @@
   letter-spacing: -.03em;
   text-shadow: none;
   pointer-events: auto;
-  background: linear-gradient(100deg, #6a3d86 10%, #b5609a 90%);
+  background: var(--paint-nickname);
   -webkit-background-clip: text;
   background-clip: text;
   -webkit-text-fill-color: transparent;
@@ -146,7 +144,7 @@
   padding: 0 11px;
   border: 1px solid var(--sk-line);
   border-radius: 999px;
-  background: rgba(255, 255, 255, .7);
+  background: var(--paint-profile-meta);
   color: var(--sk-ink-2);
   font-size: 12px;
   line-height: 24px;
@@ -164,7 +162,7 @@
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  border-color: rgba(144, 100, 182, .2);
+  border-color: var(--paint-profile-meta-line);
   background: var(--sk-plum-soft);
   color: var(--sk-plum-ink);
   font-weight: 600;
@@ -175,7 +173,7 @@
   height: 6px;
   border-radius: 50%;
   background: var(--sk-sakura);
-  box-shadow: 0 0 0 3px rgba(201, 111, 156, .18);
+  box-shadow: var(--paint-profile-meta-ring);
 }
 .p-profiles-show .profile-head .c-brief header > .notice { order: 2; }
 .p-profiles-show .profile-head .c-brief .notice > span::before,
@@ -185,7 +183,7 @@
 /* Lists summary */
 .p-profiles-show .profile-head .c-info { grid-area: info; align-self: start; }
 .p-profiles-show .profile-head .c-info .c-lists-info { display: grid; gap: 14px; width: auto; margin: 0; }
-.p-profiles-show .profile-head .b-stats_bar { margin: 0 !important; padding: 14px 16px 12px; border: 1px solid var(--sk-line); border-radius: var(--sk-r); background: rgba(255, 255, 255, .62); }
+.p-profiles-show .profile-head .b-stats_bar { margin: 0 !important; padding: 14px 16px 12px; border: 1px solid var(--sk-line); border-radius: var(--sk-r); background: var(--paint-profile-stats-base); }
 .p-profiles-show .profile-head .b-stats_bar a.title {
   display: inline-block;
   margin: 0 0 10px;
@@ -235,7 +233,7 @@
   padding: 16px 16px 8px;
   border: 1px solid var(--sk-line);
   border-radius: var(--sk-r);
-  background: rgba(255, 255, 255, .66);
+  background: var(--paint-profile-history-base);
 }
 .p-profiles-show .profile-head .c-history .subheadline { margin-bottom: 6px; }
 .p-profiles-show .profile-head .c-history > div:nth-child(2) { background: none !important; }
@@ -250,7 +248,7 @@
 .p-profiles-show .profile-head .c-history .entry + .entry { border-top: 1px solid var(--sk-line); }
 .p-profiles-show .profile-head .c-history .entry:hover { background: var(--sk-tint); }
 .p-profiles-show .profile-head .c-history .entry:hover + .entry { border-top-color: transparent; }
-.p-profiles-show .profile-head .c-history .entry img { border-radius: var(--sk-r-xs); box-shadow: 0 2px 6px rgba(60, 28, 80, .12); }
+.p-profiles-show .profile-head .c-history .entry img { border-radius: var(--sk-r-xs); box-shadow: var(--paint-profile-history-shadow); }
 .p-profiles-show .profile-head .c-history .entry .title { color: var(--sk-ink); font-weight: 650; }
 .p-profiles-show .profile-head .c-history .entry .title .name-ru::before { color: var(--sk-ink); }
 .p-profiles-show .profile-head .c-history .entry:hover .title { color: var(--sk-link-hover); }
@@ -300,10 +298,10 @@
   width: 10px;
   height: 10px;
   margin-left: -5px;
-  border: 2px solid #fff;
+  border: var(--paint-lifetime-border);
   border-radius: 50%;
-  background: #cdb8de;
-  box-shadow: 0 1px 4px rgba(80, 40, 100, .18);
+  background: var(--paint-lifetime);
+  box-shadow: var(--paint-lifetime-shadow);
   box-sizing: border-box;
 }
 .p-profiles-show .lifetime .times { display: flex; margin-top: 10px; color: var(--sk-ink-3); font-size: 11px; }
@@ -372,7 +370,7 @@
   margin: 0;
   overflow: hidden;
   border-radius: var(--sk-r-s);
-  box-shadow: 0 2px 8px rgba(60, 28, 80, .10);
+  box-shadow: var(--paint-achievement-shadow);
   transition: box-shadow var(--sk-dur) var(--sk-ease);
 }
 .p-profiles-show .achievements .b-achievement .c-image,
@@ -387,14 +385,14 @@
   overflow: hidden;
   border: 0;
   border-radius: var(--sk-r-s);
-  box-shadow: 0 2px 8px rgba(60, 28, 80, .10);
+  box-shadow: var(--paint-badge-shadow);
   transition: box-shadow var(--sk-dur) var(--sk-ease);
 }
 .p-profiles-show .achievements .cc-franchises .b-badge img { display: block; width: 100%; border-radius: inherit; }
-.p-profiles-show .achievements .cc-franchises .b-badge::before { z-index: 2; border-radius: 0 0 var(--sk-r-xs) 0; background: rgba(48, 24, 64, .62); }
+.p-profiles-show .achievements .cc-franchises .b-badge::before { z-index: 2; border-radius: 0 0 var(--sk-r-xs) 0; background: var(--paint-badge-mask); }
 @media (hover: hover) and (pointer: fine) {
   .p-profiles-show .achievements .cc-achievements .b-achievement:hover,
-  .p-profiles-show .achievements .cc-franchises .b-badge:hover { box-shadow: 0 0 0 2px rgba(190, 140, 210, .6), 0 10px 22px rgba(70, 32, 92, .2); }
+  .p-profiles-show .achievements .cc-franchises .b-badge:hover { box-shadow: var(--paint-badge-hover-shadow); }
   .p-profiles-show .achievements .b-achievement:hover .c-image img { transform: scale(1.04); }
 }
 
@@ -464,19 +462,18 @@
 /* A single illustrated masthead. The soft veil keeps text legible. */
 .p-profiles-show .profile-head {
   background:
-    linear-gradient(105deg, #fff4f9bd, #fffbfff7 38%, #f6f1ffed 75%, #ffeff8cf),
-    url({{ASSETS}}/sakura-bg.jpg) center 22% / cover;
-  border-color: #fff;
+    var(--paint-profile-banner);
+  border-color: var(--paint-profile-border);
   box-shadow: var(--sk-shadow-2), var(--sk-highlight);
   border-radius: var(--sk-r-xl);
 }
 .p-profiles-show .profile-head .b-stats_bar {
-  background: #ffffffa6;
-  border-color: #ffffffde;
-  box-shadow: 0 3px 14px #4820580a;
+  background: var(--paint-profile-stats);
+  border-color: var(--paint-profile-stats-line);
+  box-shadow: var(--paint-profile-stats-shadow);
 }
 .p-profiles-show .profile-head .b-stats_bar .stat_name { font-variant-numeric: tabular-nums; }
-.p-profiles-show .profile-head .c-history { background: #ffffffb8; border-color: #ffffffd9; }
+.p-profiles-show .profile-head .c-history { background: var(--paint-profile-history); border-color: var(--paint-profile-history-line); }
 .p-profiles-show .profile-head .profile-actions a { transition: background-color .18s, translate .18s, box-shadow .2s; }
 .p-profiles-show .profile-head .c-brief header h1 { white-space: normal; overflow-wrap: anywhere; }
 .p-profiles-show .profile-content .lifetime { background: var(--sk-mist); }

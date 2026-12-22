@@ -2,24 +2,24 @@
    Base: background, type, links, focus, selection, scrollbars
    ========================================================================== */
 
-/* The sakura sits on its own fixed layer: it is composited once and never
+/* The wallpaper sits on its own fixed layer: it is composited once and never
    repainted while scrolling (background-attachment: fixed repaints every frame). */
 /* Shikimori paints links, icons and headlines through its own variables.
    Re-pointing them recolours every remaining blue link on the site. */
 html[data-color-mode]:root, :root {
-  --link-color: #7b4d94;
-  --link-hover-color: #b0568a;
-  --link-active-color: #8a3f74;
-  --link-border-color: rgba(123, 77, 148, .3);
-  --link-border-hover-color: rgba(176, 86, 138, .3);
-  --link-border-active-color: rgba(138, 63, 116, .3);
-  --icon-color: #8a7896;
-  --headline-color: #65516f;
+  --link-color: var(--paint-link);
+  --link-hover-color: var(--paint-link-hover);
+  --link-active-color: var(--paint-link-active);
+  --link-border-color: var(--paint-link-line);
+  --link-border-hover-color: var(--paint-link-hover-line);
+  --link-border-active-color: var(--paint-link-active-line);
+  --icon-color: var(--paint-icon);
+  --headline-color: var(--paint-headline);
   --headline-background-color: transparent;
-  --headline-border-color: rgba(117, 74, 140, .13);
+  --headline-border-color: var(--paint-headline-line);
 }
 html {
-  background: #eadcf0;
+  background: var(--paint-canvas);
   scroll-padding-top: calc(var(--top-menu-height, 46px) + 16px);
 }
 body {
@@ -37,10 +37,7 @@ body::before {
   z-index: -1;
   pointer-events: none;
   background:
-    radial-gradient(ellipse 60% 50% at 8% 12%, rgba(255, 214, 236, .38), transparent 70%),
-    radial-gradient(ellipse 55% 45% at 92% 88%, rgba(200, 214, 255, .30), transparent 70%),
-    linear-gradient(180deg, rgba(246, 234, 252, .18), rgba(233, 220, 245, .26)),
-    url({{ASSETS}}/sakura-bg.jpg) center / cover no-repeat;
+    var(--paint-wallpaper);
 }
 
 /* Links */
@@ -62,14 +59,14 @@ textarea:focus-visible, [tabindex]:focus-visible, .b-button:focus-visible {
   border-radius: var(--sk-r-xs);
 }
 
-::selection { color: var(--sk-ink); background: #f0cfe6; }
+::selection { color: var(--sk-ink); background: var(--paint-selection); }
 
 /* Slim, quiet scrollbars */
-* { scrollbar-width: thin; scrollbar-color: rgba(140, 98, 176, .45) transparent; }
+* { scrollbar-width: thin; scrollbar-color: var(--paint-scrollbar); }
 ::-webkit-scrollbar { width: 10px; height: 10px; }
 ::-webkit-scrollbar-track { background: transparent; }
-::-webkit-scrollbar-thumb { border: 3px solid transparent; border-radius: 10px; background: rgba(140, 98, 176, .42) padding-box; }
-::-webkit-scrollbar-thumb:hover { background-color: rgba(122, 76, 160, .62); }
+::-webkit-scrollbar-thumb { border: 3px solid transparent; border-radius: 10px; background: var(--paint-scroll-thumb); }
+::-webkit-scrollbar-thumb:hover { background-color: var(--paint-scroll-hover); }
 
 /* Floating feedback tab overlaps content on narrow screens */
 .b-feedback { display: none !important; }

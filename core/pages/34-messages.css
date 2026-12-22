@@ -33,7 +33,7 @@
 }
 #messages_index .l-page .b-options-floated > a::after { display: none; }
 #messages_index .l-page .b-options-floated > a:hover { background: var(--sk-tint); }
-#messages_index .l-page .b-options-floated > a.selected { background: var(--sk-action); color: white !important; }
+#messages_index .l-page .b-options-floated > a.selected { background: var(--sk-action); color: var(--paint-mail-ink) !important; }
 #messages_index .b-options-floated > a .brackets { color: inherit; margin-left: 4px; font-size: 11px; }
 #messages_index .l-page .b-message {
   min-width: 0;

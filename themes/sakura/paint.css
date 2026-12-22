@@ -1,0 +1,303 @@
+/* Static values, resolved before minification. */
+:root {
+
+  /* base */
+  --paint-link: #7b4d94;
+  --paint-link-hover: #b0568a;
+  --paint-link-active: #8a3f74;
+  --paint-link-line: rgba(123, 77, 148, .3);
+  --paint-link-hover-line: rgba(176, 86, 138, .3);
+  --paint-link-active-line: rgba(138, 63, 116, .3);
+  --paint-icon: #8a7896;
+  --paint-headline: #65516f;
+  --paint-headline-line: rgba(117, 74, 140, .13);
+  --paint-canvas: #eadcf0;
+  --paint-wallpaper: radial-gradient(ellipse 60% 50% at 8% 12%, rgba(255, 214, 236, .38), transparent 70%),
+    radial-gradient(ellipse 55% 45% at 92% 88%, rgba(200, 214, 255, .30), transparent 70%),
+    linear-gradient(180deg, rgba(246, 234, 252, .18), rgba(233, 220, 245, .26)),
+    url({{ASSETS}}/sakura-bg.jpg) center / cover no-repeat;
+  --paint-selection: #f0cfe6;
+  --paint-scrollbar: rgba(140, 98, 176, .45) transparent;
+  --paint-scroll-thumb: rgba(140, 98, 176, .42) padding-box;
+  --paint-scroll-hover: rgba(122, 76, 160, .62);
+
+  /* shell */
+  --paint-nav-base: rgba(96, 62, 116, .80);
+  --paint-nav-border: 1px solid rgba(255, 255, 255, .10);
+  --paint-nav-shadow: 0 8px 30px rgba(58, 28, 78, .14);
+  --paint-popup-base: rgba(92, 60, 112, .96);
+  --paint-popup-border: 1px solid rgba(255, 255, 255, .08);
+  --paint-popup-shadow: 0 22px 44px rgba(46, 20, 64, .26);
+  --paint-popup-ink: #fff;
+  --paint-popup-hover: rgba(255, 255, 255, .12);
+  --paint-popup-hint: rgba(255, 233, 248, .55);
+  --paint-nav-hover: rgba(255, 255, 255, .10);
+  --paint-unread: #ffd7ec;
+  --paint-unread-ink: #a5376f;
+  --paint-avatar-outline: 0 0 0 2px rgba(255, 255, 255, .28);
+  --paint-search-border: 1px solid rgba(255, 255, 255, .22);
+  --paint-search: rgba(255, 255, 255, .14);
+  --paint-search-ink: #fff;
+  --paint-search-hint: rgba(255, 240, 250, .7);
+  --paint-search-focus-line: rgba(255, 255, 255, .5);
+  --paint-search-focus: #fff;
+  --paint-search-ring: 0 0 0 4px rgba(255, 220, 245, .18);
+  --paint-page-border: 1px solid rgba(255, 255, 255, .72);
+  --paint-page: rgba(255, 251, 255, .90);
+  --paint-page-glow: radial-gradient(ellipse 75% 290px at 5% 0, rgba(255,224,240,.42), transparent),
+    radial-gradient(ellipse 64% 260px at 100% 0, rgba(219,201,246,.32), transparent);
+  --paint-nav: linear-gradient(105deg, rgba(74,47,94,.94), rgba(105,71,125,.91) 52%, rgba(113,64,100,.94));
+  --paint-nav-depth: 0 4px 24px #45205526;
+  --paint-nav-desktop-depth: inset 0 -1px #ffffff1a, 0 4px 24px #45205526;
+  --paint-nav-focus: #ffdeef;
+  --paint-nav-menu: linear-gradient(155deg,#553961f7,#69466dfc);
+  --paint-nav-caption: #f0cfe6;
+  --paint-nav-item-hover: #ffe4f326;
+  --paint-nav-item-ink: white;
+  --paint-search-results: #fffbff;
+  --paint-toggle-shadow: 0 4px 14px #77478526;
+  --paint-toggle-ink: white;
+  --paint-drawer: linear-gradient(155deg,#fff8fc,#f3eefb);
+  --paint-drawer-shadow: -10px 0 40px #45205522;
+  --paint-backdrop: #32203b59;
+  --paint-menu-border: 1px solid #ffffff24;
+  --paint-menu: linear-gradient(150deg,#523861,#5f4069 54%,#704769);
+  --paint-menu-scrollbar: #ebc7e680 transparent;
+  --paint-menu-heading: #f4c9e6;
+  --paint-menu-divider: 1px solid #ffffff24;
+  --paint-menu-ink: #fffbff;
+  --paint-menu-icon: #f5daee;
+  --paint-menu-active-edge: inset 3px 0 #f6b8da;
+  --paint-menu-active: linear-gradient(100deg,#ffffff24,#ffffff10);
+  --paint-menu-active-ink: white;
+  --paint-menu-count: #fae4f51c;
+  --paint-menu-count-ink: #ffe3f4;
+
+  /* components */
+  --paint-button-ink: #fff;
+  --paint-button-shadow: 0 1px 0 rgba(255, 255, 255, .25) inset, 0 6px 16px rgba(128, 70, 150, .22);
+  --paint-button-hover-shadow: 0 1px 0 rgba(255, 255, 255, .25) inset, 0 10px 22px rgba(128, 70, 150, .28);
+  --paint-input: rgba(255, 255, 255, .86);
+  --paint-input-focus-line: rgba(138, 86, 163, .55);
+  --paint-input-focus: #fff;
+  --paint-tag: rgba(255, 255, 255, .78);
+  --paint-tag-active-line: rgba(144, 100, 182, .32);
+  --paint-tag-danger-line: rgba(223, 120, 145, .3);
+  --paint-tag-danger-hover-line: rgba(223, 120, 145, .5);
+  --paint-tag-danger-hover: #fbdde5;
+  --paint-watching-line: rgba(74, 165, 150, .28);
+  --paint-planned-line: rgba(111, 147, 220, .3);
+  --paint-hold-line: rgba(217, 162, 67, .32);
+  --paint-dropped-line: rgba(223, 120, 145, .3);
+  --paint-completed-line: rgba(144, 100, 182, .28);
+  --paint-status-default: rgba(255, 255, 255, .78);
+  --paint-avatar-shadow: 0 0 0 2px #fff, 0 3px 10px rgba(80, 40, 100, .14);
+  --paint-avatar-hover-shadow: 0 0 0 2px #fff, 0 0 0 4px rgba(176, 120, 200, .45), 0 6px 14px rgba(80, 40, 100, .18);
+  --paint-poster-shadow: 0 2px 8px rgba(60, 28, 80, .10);
+  --paint-poster-hover-shadow: 0 0 0 2px rgba(190, 140, 210, .55), 0 12px 26px rgba(70, 32, 92, .20);
+  --paint-poster-alt-shadow: 0 2px 8px rgba(60, 28, 80, .10);
+  --paint-marker-line: rgba(201, 111, 156, .35);
+  --paint-marker: #fde5f1;
+  --paint-marker-ink: #b04b80;
+  --paint-tooltip: rgba(255, 252, 255, .98);
+  --paint-chart-base: #e3d5ef;
+  --paint-chart-peak: linear-gradient(90deg, #9a68bd, #c47aa8);
+  --paint-chart-high: #b996d2;
+  --paint-chart-mid: #cdb4e1;
+  --paint-chart-low: #e1d1ee;
+  --paint-chart-vertical: linear-gradient(0deg, #b88ad3, #8f5cb2);
+  --paint-chart-ink: #fff;
+  --paint-stars: #a77fc2;
+  --paint-stars-track: #e7dcf0;
+  --paint-status-soft: rgba(255, 255, 255, .9);
+  --paint-stats-divider: inset 2px 0 0 rgba(255, 255, 255, .95);
+  --paint-stats-done: linear-gradient(90deg, #8a5cb0, #b071b0);
+  --paint-stats-pending: linear-gradient(90deg, #8eaae6, #a9bfef);
+  --paint-stats-dropped: linear-gradient(90deg, #e6879f, #ee9fb3);
+  --paint-heading-mark: linear-gradient(145deg, #f5b5d3, var(--sk-sakura) 50%, var(--sk-plum));
+  --paint-heading-shadow: -2px 3px 5px #c96f9c29;
+  --paint-action-ink: white;
+
+  /* hover-cards */
+  --paint-preview-border: 1px solid #d9c4e3;
+  --paint-preview: linear-gradient(150deg,#fff 25%,#faf5ff 75%,#fff5fa);
+  --paint-preview-shadow: 0 4px 10px #45245212, 0 18px 42px #43244830;
+
+  /* profile */
+  --paint-profile-glow: radial-gradient(ellipse 70% 120% at 0% 0%, rgba(246, 214, 236, .55), transparent 60%),
+    radial-gradient(ellipse 60% 100% at 70% 100%, rgba(214, 206, 248, .40), transparent 65%),
+    var(--sk-surface-strong);
+  --paint-portrait-ring: linear-gradient(140deg, #f3c4dd, #c7a4e2 55%, #a9c5f2);
+  --paint-portrait-shadow: 0 16px 36px rgba(110, 58, 140, .22), 0 0 0 1px rgba(255, 255, 255, .6);
+  --paint-profile-action-hover: #fff;
+  --paint-nickname: linear-gradient(100deg, #6a3d86 10%, #b5609a 90%);
+  --paint-profile-meta: rgba(255, 255, 255, .7);
+  --paint-profile-meta-line: rgba(144, 100, 182, .2);
+  --paint-profile-meta-ring: 0 0 0 3px rgba(201, 111, 156, .18);
+  --paint-profile-stats-base: rgba(255, 255, 255, .62);
+  --paint-profile-history-base: rgba(255, 255, 255, .66);
+  --paint-profile-history-shadow: 0 2px 6px rgba(60, 28, 80, .12);
+  --paint-lifetime-border: 2px solid #fff;
+  --paint-lifetime: #cdb8de;
+  --paint-lifetime-shadow: 0 1px 4px rgba(80, 40, 100, .18);
+  --paint-achievement-shadow: 0 2px 8px rgba(60, 28, 80, .10);
+  --paint-badge-shadow: 0 2px 8px rgba(60, 28, 80, .10);
+  --paint-badge-mask: rgba(48, 24, 64, .62);
+  --paint-badge-hover-shadow: 0 0 0 2px rgba(190, 140, 210, .6), 0 10px 22px rgba(70, 32, 92, .2);
+  --paint-profile-banner: linear-gradient(105deg, #fff4f9bd, #fffbfff7 38%, #f6f1ffed 75%, #ffeff8cf),
+    url({{ASSETS}}/sakura-bg.jpg) center 22% / cover;
+  --paint-profile-border: #fff;
+  --paint-profile-stats: #ffffffa6;
+  --paint-profile-stats-line: #ffffffde;
+  --paint-profile-stats-shadow: 0 3px 14px #4820580a;
+  --paint-profile-history: #ffffffb8;
+  --paint-profile-history-line: #ffffffd9;
+
+  /* user-rates */
+  --paint-rewatching: #7cc2b6;
+  --paint-list-count: rgba(255, 255, 255, .8);
+  --paint-list-tab-hover: rgba(255, 255, 255, .75);
+  --paint-list-tab-active: #fff;
+  --paint-row-hover: #fff;
+  --paint-poster-hover: #fff;
+  --paint-poster-edit: rgba(70, 40, 90, .78);
+  --paint-list-avatar-shadow: 0 10px 24px rgba(110, 58, 140, .18);
+  --paint-category-ink: #a08daf;
+  --paint-category: rgba(255, 255, 255, .7);
+  --paint-category-low-ink: #8d73a0;
+  --paint-category-low: #f7f0fb;
+  --paint-category-low-line: #ecdff4;
+  --paint-category-mid-ink: #7a5791;
+  --paint-category-mid: #f0e4f7;
+  --paint-category-mid-line: #e2d0ee;
+  --paint-category-high-ink: #6a4283;
+  --paint-category-high: #e7d6f1;
+  --paint-category-high-line: #d2b9e2;
+  --paint-category-top-ink: #fff;
+  --paint-category-top: linear-gradient(100deg, #9b68b6, #c97aa6);
+  --paint-category-top-shadow: 0 4px 12px rgba(128, 70, 150, .25);
+  --paint-list-control: rgba(255, 255, 255, .86);
+  --paint-list-row-hover: #fff;
+  --paint-list-focus: #fff7fc;
+  --paint-list-active-ink: #fff;
+  --paint-editor: linear-gradient(155deg,#fff,#fbf6ff 67%,#fff5fb);
+  --paint-editor-field: #fff;
+
+  /* favorites */
+  --paint-poster-mask: rgba(48, 24, 64, .72);
+  --paint-poster-ink: #fff;
+  --paint-poster-highlight: #f6c9e2;
+  --paint-favorite-hover: #fff;
+
+  /* achievements */
+  --paint-achievement-mask: rgba(48, 24, 64, .72);
+  --paint-achievement-ink: #fff;
+  --paint-gained: #e3f2ee;
+  --paint-gained-ink: #3f7d72;
+  --paint-achievement-hover: #fff;
+  --paint-progress-track: #e9ddf1;
+  --paint-progress: linear-gradient(95deg,var(--sk-plum),#c97aa6 80%,#e09aba);
+  --paint-achieved-line: #cf95ba;
+  --paint-achieved-shadow: 0 3px 14px #b6549421;
+  --paint-completed-shadow: 0 0 0 2px #dfaaca, 0 4px 14px #a95f9626;
+  --paint-badge-caption: linear-gradient(transparent, #291434d9 62%, #291434f0);
+  --paint-badge-ink: #fff;
+  --paint-filter-code: #392c47;
+  --paint-statistics: #ffffffc9;
+  --paint-statistics-stripe: #fcf8fe;
+
+  /* history */
+  --paint-timeline: linear-gradient(180deg, #d8c2e8, rgba(216, 194, 232, .2));
+  --paint-timeline-border: 2px solid #fff;
+  --paint-timeline-dot: #fff;
+  --paint-timeline-hover: #fbe7f0;
+  --paint-timeline-active: linear-gradient(var(--sk-sakura),var(--sk-lilac),transparent);
+  --paint-timeline-ring: 0 0 0 4px #c96f9c23;
+
+  /* db-entry */
+  --paint-cover-shadow: 0 18px 40px rgba(70, 32, 92, .20), 0 0 0 1px rgba(255, 255, 255, .7);
+  --paint-cover-mask: rgba(48, 24, 64, .6);
+  --paint-score-border: 1px solid rgba(144, 100, 182, .14);
+  --paint-score: radial-gradient(ellipse 70% 120% at 0% 0%, rgba(255, 255, 255, .85), transparent 70%),
+    linear-gradient(120deg, rgba(241, 231, 248, .95), rgba(252, 236, 244, .8));
+  --paint-score-pill: rgba(255, 255, 255, .75);
+  --paint-variant-shadow: 0 2px 8px rgba(60, 28, 80, .12);
+  --paint-review-hover: rgba(255, 255, 255, .6);
+  --paint-review-active: #fff;
+  --paint-entry-hover-line: rgba(144, 100, 182, .4);
+  --paint-entry-details: linear-gradient(165deg, #fffafeef, #f8f2fdef);
+  --paint-variant-edge: 3px solid #d5badf;
+
+  /* catalog */
+  --paint-catalog-hover: #fff;
+  --paint-catalog-control: rgba(255, 255, 255, .86);
+  --paint-rank-ink: white;
+  --paint-rank: #422555e6;
+  --paint-rank-shadow: 0 2px 6px #30153430;
+  --paint-first: #ffe3a2;
+  --paint-first-ink: #634215;
+  --paint-second: #e6e3fc;
+  --paint-second-ink: #4a4266;
+  --paint-third: #ffd3bd;
+  --paint-third-ink: #773c34;
+
+  /* people */
+  --paint-role-mask: #3b224ed9;
+
+  /* discovery */
+  --paint-manga: #fae9f2;
+  --paint-manga-ink: #92446d;
+  --paint-ranobe: #e9e9fc;
+  --paint-ranobe-ink: #605196;
+  --paint-tag-hover-ink: white;
+  --paint-reco-banner: linear-gradient(110deg, #552c79e8, #88426daf), url({{ASSETS}}/sakura-bg.jpg) center 22% / cover;
+  --paint-reco-ink: white;
+  --paint-reco-shadow: 0 4px 10px #833d7024;
+  --paint-reco-active-ink: #fff;
+  --paint-reco-mask: linear-gradient(transparent, #29142fc9 35%, #24132ef5);
+
+  /* contests */
+  --paint-contest-card: #fff;
+  --paint-gold: linear-gradient(135deg, #f0c66a, #d99a3a);
+  --paint-silver: linear-gradient(135deg, #c9c6d8, #9d98b4);
+  --paint-bronze: linear-gradient(135deg, #e3a98a, #c47e60);
+  --paint-contest-glow: radial-gradient(ellipse 50% 80% at 25% 0%, rgba(244, 214, 236, .45), transparent 70%),
+    radial-gradient(ellipse 50% 80% at 75% 100%, rgba(214, 206, 248, .35), transparent 70%),
+    var(--sk-surface-strong);
+  --paint-contestant-hover-line: rgba(176, 104, 160, .45);
+  --paint-contestant-ring: 0 0 0 3px rgba(201, 111, 156, .14), var(--sk-shadow-2);
+  --paint-contestant-ink: #fff;
+  --paint-contest-shadow: 0 8px 20px rgba(128, 70, 150, .3);
+  --paint-contest-ink: #fff;
+  --paint-contest-track: #e7dcef;
+  --paint-gold-ink: #fff;
+  --paint-silver-ink: #fff;
+  --paint-bronze-ink: #fff;
+  --paint-contest-row: rgba(255, 255, 255, .62);
+  --paint-contest-active: #fff;
+  --paint-contest-active-line: rgba(176, 104, 160, .45);
+  --paint-contest-hover: #fff;
+
+  /* community */
+  --paint-comment: rgba(248, 242, 251, .72);
+  --paint-comment-hover: rgba(255, 255, 255, .9);
+  --paint-topic: rgba(255, 255, 255, .7);
+  --paint-notifier-border: 2px solid #fff;
+  --paint-notifier-ink: #fff;
+  --paint-notifier-shadow: 0 6px 16px rgba(128, 70, 150, .3);
+  --paint-club-shadow: 0 2px 8px rgba(60, 28, 80, .12);
+  --paint-message: rgba(248, 242, 251, .72);
+  --paint-dialog-hover: #fff;
+  --paint-unread-line: rgba(201, 111, 156, .35);
+  --paint-quote: #f4ebf9c9;
+  --paint-create-ink: #fff;
+
+  /* tierlists */
+  --paint-tier-mask: linear-gradient(transparent,#291334e8 45%);
+
+  /* messages */
+  --paint-mail-ink: white;
+
+  /* motion */
+  --paint-stars-hover: saturate(1.25) drop-shadow(0 2px 6px #b2639a33);
+}

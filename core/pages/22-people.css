@@ -76,7 +76,7 @@
   height: auto;
 }
 #people_works .image-decor .collection_score { inset: 6px auto auto 6px; }
-#people_works .image-decor .text { background: #3b224ed9; padding: 6px; line-height: 1.35; }
+#people_works .image-decor .text { background: var(--paint-role-mask); padding: 6px; line-height: 1.35; }
 #studios_index .l-page .block:has(> .studio) {
   display: grid;
   grid-template-columns: repeat(auto-fill,minmax(min(330px,100%),1fr));

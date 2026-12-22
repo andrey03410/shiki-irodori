@@ -26,7 +26,7 @@
   transition: border-color var(--sk-fast) ease, background-color var(--sk-fast) ease;
 }
 .p-contests-index .contests li.contest::marker { content: none; }
-.p-contests-index .contests li.contest:hover { border-color: var(--sk-line-strong); background: #fff; }
+.p-contests-index .contests li.contest:hover { border-color: var(--sk-line-strong); background: var(--paint-contest-card); }
 .p-contests-index .contests li.contest .date {
   flex: 0 0 auto;
   float: none;
@@ -49,9 +49,9 @@
 
 /* --- Contest page ------------------------------------------------------- */
 .p-contests {
-  --sk-gold: linear-gradient(135deg, #f0c66a, #d99a3a);
-  --sk-silver: linear-gradient(135deg, #c9c6d8, #9d98b4);
-  --sk-bronze: linear-gradient(135deg, #e3a98a, #c47e60);
+  --sk-gold: var(--paint-gold);
+  --sk-silver: var(--paint-silver);
+  --sk-bronze: var(--paint-bronze);
 }
 .p-contests .l-page .head + .block .b-text_with_paragraphs { color: var(--sk-ink-2); }
 .p-contests .contest_round { position: relative; }
@@ -87,9 +87,7 @@
   border: 1px solid var(--sk-line);
   border-radius: var(--sk-r-l);
   background:
-    radial-gradient(ellipse 50% 80% at 25% 0%, rgba(244, 214, 236, .45), transparent 70%),
-    radial-gradient(ellipse 50% 80% at 75% 100%, rgba(214, 206, 248, .35), transparent 70%),
-    var(--sk-surface-strong);
+    var(--paint-contest-glow);
   box-shadow: var(--sk-shadow-1), var(--sk-highlight);
 }
 .p-contests .b-contest_match .match-member {
@@ -101,7 +99,7 @@
 }
 .p-contests .b-contest_match .match-member[data-action] { cursor: pointer; }
 .p-contests .b-contest_match .match-member:hover { border-color: var(--sk-line-strong); box-shadow: var(--sk-shadow-2); }
-.p-contests .b-contest_match .match-member.winner { border-color: rgba(176, 104, 160, .45); box-shadow: 0 0 0 3px rgba(201, 111, 156, .14), var(--sk-shadow-2); }
+.p-contests .b-contest_match .match-member.winner { border-color: var(--paint-contestant-hover-line); box-shadow: var(--paint-contestant-ring); }
 .p-contests .b-contest_match .match-member.loser { opacity: .72; filter: saturate(.75); }
 .p-contests .b-contest_match .match-member.loser:hover { opacity: 1; filter: none; }
 .p-contests .b-contest_match .match-member .b-catalog_entry { margin: 0; }
@@ -114,12 +112,12 @@
   margin: 0 auto;
   border-radius: 50%;
   background: var(--sk-grad);
-  color: #fff;
+  color: var(--paint-contestant-ink);
   font-size: 15px;
   font-weight: 800;
   letter-spacing: .04em;
   text-transform: uppercase;
-  box-shadow: 0 8px 20px rgba(128, 70, 150, .3);
+  box-shadow: var(--paint-contest-shadow);
 }
 .p-contests .b-contest_match .vs .hint { margin-top: 10px; color: var(--sk-ink-3); font-size: 11px; text-align: center; }
 .p-contests .b-contest_match .prev-match,
@@ -134,7 +132,7 @@
   height: 28px;
   border-radius: 999px;
   background: var(--sk-grad);
-  color: #fff;
+  color: var(--paint-contest-ink);
   font-size: 12px;
   font-weight: 700;
   line-height: 28px;
@@ -143,7 +141,7 @@
 .p-contests .votes-percents .left-part > span { padding-left: 12px; }
 .p-contests .votes-percents .right-part {
   height: 28px;
-  background: #e7dcef;
+  background: var(--paint-contest-track);
   color: var(--sk-ink-2);
   line-height: 28px;
   text-align: right;
@@ -195,9 +193,9 @@
   font-variant-numeric: tabular-nums;
 }
 .p-contests .rating .member .position::after { content: none !important; }
-.p-contests .rating .member:nth-child(1) .position { background: var(--sk-gold); color: #fff; }
-.p-contests .rating .member:nth-child(2) .position { background: var(--sk-silver); color: #fff; }
-.p-contests .rating .member:nth-child(3) .position { background: var(--sk-bronze); color: #fff; }
+.p-contests .rating .member:nth-child(1) .position { background: var(--sk-gold); color: var(--paint-gold-ink); }
+.p-contests .rating .member:nth-child(2) .position { background: var(--sk-silver); color: var(--paint-silver-ink); }
+.p-contests .rating .member:nth-child(3) .position { background: var(--sk-bronze); color: var(--paint-bronze-ink); }
 /* Position change since last round: a small fixed-width delta so names align */
 .p-contests .rating .member .progress {
   float: none;
@@ -234,7 +232,7 @@
   padding: 7px 10px;
   border: 1px solid var(--sk-line);
   border-radius: var(--sk-r-s);
-  background: rgba(255, 255, 255, .62);
+  background: var(--paint-contest-row);
   cursor: pointer;
 }
 .p-contests .match-day .match-link::after { display: none; }
@@ -247,8 +245,8 @@
 .p-contests .match-day .match-link .loser a { color: var(--sk-ink-3); }
 .p-contests .match-day .match-link .matches-num { flex: 0 0 auto; color: var(--sk-ink-3); font-size: 11px; font-variant-numeric: tabular-nums; }
 .p-contests .match-day .match-link .winner .matches-num { color: var(--sk-mint-ink); font-weight: 700; }
-.p-contests .match-day .match-link:hover { border-color: var(--sk-line-strong); background: #fff; }
-.p-contests .match-day .match-link.active { border-color: rgba(176, 104, 160, .45); background: #fff; box-shadow: inset 3px 0 0 var(--sk-sakura); }
+.p-contests .match-day .match-link:hover { border-color: var(--sk-line-strong); background: var(--paint-contest-active); }
+.p-contests .match-day .match-link.active { border-color: var(--paint-contest-active-line); background: var(--paint-contest-hover); box-shadow: inset 3px 0 0 var(--sk-sakura); }
 
 /* Sidebar */
 .p-contests .b-contests-menu .actions:has(> .b-block_list:empty) { display: none; }

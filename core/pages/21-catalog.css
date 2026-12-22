@@ -54,7 +54,7 @@
   line-height: 1.45;
 }
 :is(.p-animes_collection, .p-mangas_collection, .p-ranobe_collection, .p-recommendations-index) .cc-entries .misc { display: flex; justify-content: space-between; gap: 5px; margin: auto 0 0; padding: 6px 2px 1px; font-size: 11px; }
-:is(.p-animes_collection, .p-mangas_collection, .p-ranobe_collection, .p-recommendations-index) .cc-entries .cover:hover { border-color: var(--sk-line-strong); background: #fff; box-shadow: var(--sk-shadow-2); }
+:is(.p-animes_collection, .p-mangas_collection, .p-ranobe_collection, .p-recommendations-index) .cc-entries .cover:hover { border-color: var(--sk-line-strong); background: var(--paint-catalog-hover); box-shadow: var(--sk-shadow-2); }
 :is(.p-animes_collection, .p-mangas_collection, .p-ranobe_collection, .p-recommendations-index) .cc-entries .collection_score {
   position: absolute;
   z-index: 2;
@@ -62,15 +62,15 @@
   height: auto;
   padding: 2px 7px;
   border-radius: 999px;
-  background: rgba(48, 24, 64, .72);
-  color: #fff;
+  background: var(--paint-poster-mask);
+  color: var(--paint-poster-ink);
   font-size: 11px;
   font-weight: 700;
   line-height: 1.4;
   -webkit-backdrop-filter: none;
   backdrop-filter: none;
 }
-:is(.p-animes_collection, .p-mangas_collection, .p-ranobe_collection, .p-recommendations-index) .cc-entries .score_marker_star { color: #f6c9e2; }
+:is(.p-animes_collection, .p-mangas_collection, .p-ranobe_collection, .p-recommendations-index) .cc-entries .score_marker_star { color: var(--paint-poster-highlight); }
 
 /* Filters */
 .b-collection-filters .subheadline { margin-bottom: 8px; }
@@ -79,7 +79,7 @@
   max-width: 100%;
   border: 1px solid var(--sk-line-strong);
   border-radius: var(--sk-r-s);
-  background-color: rgba(255, 255, 255, .86);
+  background-color: var(--paint-catalog-control);
   color: var(--sk-ink-2);
 }
 .c-ms-dropdown { border-color: var(--sk-line); border-radius: var(--sk-r-s); box-shadow: var(--sk-shadow-2); }
@@ -130,14 +130,14 @@
   inset: 12px auto auto 12px;
   padding: 4px 9px;
   border-radius: 9px;
-  color: white;
+  color: var(--paint-rank-ink);
   font: 800 13px/1.3 var(--sk-font);
-  background: #422555e6;
-  box-shadow: 0 2px 6px #30153430;
+  background: var(--paint-rank);
+  box-shadow: var(--paint-rank-shadow);
 }
-#animes_collection_index .cc-entries .b-catalog_entry:nth-child(1) .b-top_place { background: #ffe3a2; color: #634215; }
-#animes_collection_index .cc-entries .b-catalog_entry:nth-child(2) .b-top_place { background: #e6e3fc; color: #4a4266; }
-#animes_collection_index .cc-entries .b-catalog_entry:nth-child(3) .b-top_place { background: #ffd3bd; color: #773c34; }
+#animes_collection_index .cc-entries .b-catalog_entry:nth-child(1) .b-top_place { background: var(--paint-first); color: var(--paint-first-ink); }
+#animes_collection_index .cc-entries .b-catalog_entry:nth-child(2) .b-top_place { background: var(--paint-second); color: var(--paint-second-ink); }
+#animes_collection_index .cc-entries .b-catalog_entry:nth-child(3) .b-top_place { background: var(--paint-third); color: var(--paint-third-ink); }
 #animes_collection_index .cc-entries .cover:has(.b-top_place) .collection_score { inset: auto auto 8px 8px; }
 #animes_collection_index .pagination { font-size: 13px; gap: 6px; }
 #animes_collection_index .pagination :is(.link,.link-next,.link-prev) { border-radius: 10px; padding: 7px 10px; }

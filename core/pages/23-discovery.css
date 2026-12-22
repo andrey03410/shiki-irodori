@@ -26,9 +26,9 @@
   font-size: 13px;
   text-decoration: none;
 }
-#dashboards_show .fc-tags .manga-tags .tags .tag-link { background: #fae9f2; color: #92446d; }
-#dashboards_show .fc-tags .ranobe-tags .tags .tag-link { background: #e9e9fc; color: #605196; }
-#dashboards_show .fc-tags .f-tags .tags .tag-link:hover { background: var(--sk-plum); color: white; }
+#dashboards_show .fc-tags .manga-tags .tags .tag-link { background: var(--paint-manga); color: var(--paint-manga-ink); }
+#dashboards_show .fc-tags .ranobe-tags .tags .tag-link { background: var(--paint-ranobe); color: var(--paint-ranobe-ink); }
+#dashboards_show .fc-tags .f-tags .tags .tag-link:hover { background: var(--sk-plum); color: var(--paint-tag-hover-ink); }
 #dashboards_show .news_wall .b-news_wall-topic {
   box-sizing: border-box;
   border-radius: var(--sk-r-l);
@@ -116,11 +116,11 @@
 /* Recommendations use the independent reco UI. Preserve its swipe transforms. */
 .p-recommendations .reco { color: var(--sk-ink); max-width: 1080px; }
 .p-recommendations .reco .reco-hero {
-  background: linear-gradient(110deg, #552c79e8, #88426daf), url({{ASSETS}}/sakura-bg.jpg) center 22% / cover;
+  background: var(--paint-reco-banner);
   border-radius: var(--sk-r-xl);
   box-shadow: var(--sk-shadow-2);
 }
-.p-recommendations .reco .reco-hero-sub { color: white; opacity: 1; }
+.p-recommendations .reco .reco-hero-sub { color: var(--paint-reco-ink); opacity: 1; }
 .p-recommendations .reco :is(.reco-chip,.reco-shake,.reco-legend-item) {
   background: var(--sk-surface-strong);
   border: 1px solid var(--sk-line);
@@ -129,12 +129,12 @@
 }
 .p-recommendations .reco .reco-chip.is-active, .p-recommendations .reco .reco-badge.is-model {
   background: var(--sk-action);
-  box-shadow: 0 4px 10px #833d7024;
-  color: #fff;
+  box-shadow: var(--paint-reco-shadow);
+  color: var(--paint-reco-active-ink);
 }
 .p-recommendations .reco .reco-chip:hover { border-color: var(--sk-sakura); }
 .p-recommendations .reco .reco-card { border-radius: var(--sk-r-xl); box-shadow: var(--sk-shadow-2); }
-.p-recommendations .reco .reco-card-overlay { background: linear-gradient(transparent, #29142fc9 35%, #24132ef5); }
+.p-recommendations .reco .reco-card-overlay { background: var(--paint-reco-mask); }
 .p-recommendations .reco .reco-act { background: var(--sk-surface-strong); box-shadow: var(--sk-shadow-1); }
 .p-recommendations .reco .reco-act-yes { background: var(--sk-mint-soft); color: var(--sk-mint-ink); }
 .p-recommendations .reco .reco-act-no { background: var(--sk-coral-soft); color: var(--sk-coral-ink); }

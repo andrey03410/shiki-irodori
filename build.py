@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Build Shikimori Sakura.
 
-  src/*.css       -> dist/sakura.css      (the theme, shared)
+  core/ + themes/ -> dist/<slug>.css      (one standalone file per theme)
   personal/*.css  -> dist/<name>.css      (per-user extras, e.g. animated badges)
 
 Every output is checked against a port of Shikimori's own sanitizer
@@ -11,9 +11,11 @@ single byte, the build fails: what you see in preview is what the site serves.
 Usage:
   python3 build.py                      # assets pinned to v<VERSION>
   python3 build.py --assets-ref preview # assets from a branch / commit
+  python3 build.py --theme sakura       # only this theme
   python3 build.py --check              # fail if dist/ is out of date (CI)
 """
 import argparse
+import json
 import pathlib
 import re
 import sys
@@ -118,48 +120,138 @@ def check_braces(name: str, css: str) -> bool:
     return True
 
 
-def build_one(name: str, parts: list[pathlib.Path], assets: str, version: str) -> str | None:
-    source = "\n".join(p.read_text(encoding="utf-8") for p in parts)
+PAINT_REF = re.compile(r"var\((--paint-[\w-]+)\)")
+PAINT_DECL = re.compile(r"\s*(--paint-[\w-]+)\s*:\s*([^;]+);")
+TOKEN_REF = re.compile(r"var\(\s*(--sk-[\w-]+)\s*\)")
+TOKEN_DECL = re.compile(r"(--sk-[\w-]+)\s*:")
+
+
+def read_paint(path: pathlib.Path) -> dict[str, str]:
+    """Read the static subset of CSS: a single :root with one value per key."""
+    source = COMMENTS.sub("", path.read_text(encoding="utf-8")).strip()
+    block = re.fullmatch(r":root\s*\{(.*)\}", source, re.S)
+    if not block:
+        raise ValueError(f"{path}: expected a :root block")
+    body = block[1].strip()
+    values = {}
+    pos = 0
+    while pos < len(body):
+        match = PAINT_DECL.match(body, pos)
+        if not match or not match[2].strip():
+            raise ValueError(f"{path}: invalid paint declaration near {body[pos:pos+50]!r}")
+        key, value = match.groups()
+        if key in values:
+            raise ValueError(f"{path}: duplicate {key}")
+        values[key] = value.strip()
+        pos = match.end()
+    return values
+
+
+def theme_source(folder: pathlib.Path, core: str, motion: str) -> str:
+    manifest = folder / "theme.json"
+    meta = json.loads(manifest.read_text(encoding="utf-8"))
+    if (not isinstance(meta, dict) or meta.get("core") != 1
+            or not isinstance(meta.get("name"), str) or not meta["name"].strip()):
+        raise ValueError(f"{manifest}: expected a name and core version 1")
+    tokens = (folder / "tokens.css").read_text(encoding="utf-8")
+    overrides = folder / "overrides.css"
+    extra = overrides.read_text(encoding="utf-8") if overrides.exists() else ""
+    source = "\n".join([tokens, core, extra, motion])
+    paint = read_paint(folder / "paint.css")
+    required = set(PAINT_REF.findall(COMMENTS.sub("", source)))
+    missing = required - paint.keys()
+    if missing:
+        raise ValueError(f"{folder.name}: missing {', '.join(sorted(missing))}")
+    unused = paint.keys() - required
+    if unused:
+        raise ValueError(f"{folder.name}: unused {', '.join(sorted(unused))}")
+    source = PAINT_REF.sub(lambda m: paint.get(m[1], m[0]), source)
+    css = COMMENTS.sub("", source)
+    if "--paint-" in css:
+        raise ValueError(f"{folder.name}: invalid or nested paint reference")
+    missing = set(TOKEN_REF.findall(css)) - set(TOKEN_DECL.findall(css))
+    if missing:
+        raise ValueError(f"{folder.name}: undefined {', '.join(sorted(missing))}")
+    return source
+
+
+def build_one(name: str, source: str, assets: str, version: str) -> str:
     source = source.replace("{{ASSETS}}", assets).replace("{{VERSION}}", version)
     css = minify(source)
-    ok = check_braces(name, css)
+    if "{{" in css:
+        raise ValueError(f"{name}: unresolved placeholder")
+    if not check_braces(name, css):
+        raise ValueError(f"{name}: unbalanced braces")
     clean = sanitize(css)
     if clean != css.strip():
         report_sanitizer_diff(name, css, clean)
-        ok = False
-    return css if ok else None
+        raise ValueError(f"{name}: rejected by sanitizer")
+    return css
+
+
+def compile_outputs(root: pathlib.Path, *, theme: str | None = None,
+                    assets_ref: str | None = None) -> dict[str, str]:
+    version = (root / "VERSION").read_text().strip()
+    ref = assets_ref or f"v{version}"
+    assets = f"https://raw.githubusercontent.com/{REPO}/{ref}/assets"
+    folders = {d.name: d for d in sorted((root / "themes").iterdir())
+               if d.is_dir() and not d.name.startswith(".")}
+    if not folders:
+        raise ValueError("no themes found")
+    for slug in folders:
+        if not re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", slug):
+            raise ValueError(f"invalid theme slug: {slug}")
+    if theme is not None and theme not in folders:
+        raise ValueError(f"unknown theme: {theme}")
+    addons = sorted((root / "personal").glob("*.css"))
+    for path in addons:
+        if path.stem.lower() in folders:
+            raise ValueError(f"output collision: {path.name}")
+
+    parts = sorted((root / "core").rglob("*.css"), key=lambda p: p.name)
+    if not parts or parts[-1].name != "99-motion.css":
+        raise ValueError("expected core to end with 99-motion.css")
+    order = [p.name.split("-")[0] for p in parts]
+    if len(set(order)) != len(order) or not all(re.fullmatch(r"\d{2}", n) for n in order):
+        raise ValueError("core needs unique two-digit prefixes")
+    core = "\n".join(p.read_text(encoding="utf-8") for p in parts[:-1])
+    motion = parts[-1].read_text(encoding="utf-8")
+    outputs = {}
+    for slug, folder in folders.items():
+        if theme is None or theme == slug:
+            source = theme_source(folder, core, motion)
+            outputs[f"{slug}.css"] = build_one(slug, source, assets, version)
+    if theme is None:
+        for path in addons:
+            outputs[path.name] = build_one(path.name, path.read_text(encoding="utf-8"), assets, version)
+    return outputs
 
 
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--assets-ref", help="git ref for asset URLs (default v<VERSION>)")
+    ap.add_argument("--theme", help="build only this theme, without personal CSS")
     ap.add_argument("--check", action="store_true", help="fail if dist/ is stale")
     args = ap.parse_args()
-
-    version = (ROOT / "VERSION").read_text().strip()
-    ref = args.assets_ref or f"v{version}"
-    assets = f"https://raw.githubusercontent.com/{REPO}/{ref}/assets"
-
-    targets = {"sakura.css": sorted((ROOT / "src").glob("*.css"))}
-    for p in sorted((ROOT / "personal").glob("*.css")):
-        targets[p.name] = [p]
-
-    failed = False
-    for out_name, parts in targets.items():
-        css = build_one(out_name, parts, assets, version)
-        if css is None:
-            failed = True
-            continue
-        out = ROOT / "dist" / out_name
+    dist = ROOT / "dist"
+    try:
+        outputs = compile_outputs(ROOT, theme=args.theme, assets_ref=args.assets_ref)
         if args.check:
-            if not out.exists() or out.read_text(encoding="utf-8") != css:
-                print(f"✗ dist/{out_name} is stale — run python3 build.py", file=sys.stderr)
-                failed = True
-            continue
-        out.parent.mkdir(exist_ok=True)
-        out.write_text(css, encoding="utf-8")
-        print(f"✓ dist/{out_name}  {len(css.encode()) / 1024:.1f} KB")
-    return 1 if failed else 0
+            stale = [name for name, css in outputs.items()
+                     if not (dist / name).is_file() or (dist / name).read_bytes() != css.encode()]
+            if args.theme is None:
+                stale.extend(p.name for p in dist.glob("*.css") if p.name not in outputs)
+            if stale:
+                raise ValueError(f"stale dist files: {', '.join(stale)}")
+        else:
+            dist.mkdir(exist_ok=True)
+            for name, css in outputs.items():
+                (dist / name).write_bytes(css.encode())
+                print(f"✓ dist/{name}  {len(css.encode()) / 1024:.1f} KB")
+    except (OSError, ValueError) as error:
+        print(f"✗ {error}", file=sys.stderr)
+        return 1
+    return 0
 
 
 if __name__ == "__main__":

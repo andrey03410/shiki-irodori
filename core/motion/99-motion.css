@@ -46,5 +46,5 @@
   .l-page .b-achievement.is-badge { transition: box-shadow var(--sk-dur), translate var(--sk-dur) var(--sk-ease); }
   .l-page .b-achievement.is-badge:hover { translate: 0 -2px; box-shadow: var(--sk-shadow-2); }
   .l-page .b-rate .stars { transition: filter .16s; }
-  .l-page .b-rate .stars:hover { filter: saturate(1.25) drop-shadow(0 2px 6px #b2639a33); }
+  .l-page .b-rate .stars:hover { filter: var(--paint-stars-hover); }
 }
