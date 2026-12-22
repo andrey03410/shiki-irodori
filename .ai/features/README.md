@@ -3,3 +3,4 @@
 Номер сквозной. [Процесс и шаблоны](../../.claude/skills/feature/SKILL.md). Актуальная стадия живёт в паспорте каждой задачи.
 
 - [01 · Общее ядро и перенос Sakura](01-theme-core/README.md)
+- [02 · Переименование проекта в Shiki Irodori](02-shiki-irodori/README.md)
