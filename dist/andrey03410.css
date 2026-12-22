@@ -16,4 +16,4 @@
 .b-badge.level-1[data-progress="100"][href*="/achievements/franchise/"]::after,
 .p-achievements .b-achievement.is-no_label .b-badge.level-1[href*="/animes/achievement/"]::after{content: "";position: absolute;inset: 0;z-index: 1;border-radius: inherit;background: var(--sk-badge-gif, none) center / cover no-repeat;pointer-events: none}
 }
-.b-message[data-user_nickname="andrey03410"]{border-color: rgba(144, 100, 182, .18);background: rgba(241, 231, 248, .82)}
+.b-message[data-user_nickname="andrey03410"]{border-color: var(--sk-line-strong);background: var(--sk-plum-soft)}

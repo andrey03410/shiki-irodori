@@ -69,3 +69,5 @@
 .tooltip .b-catalog_entry-tooltip .inner > .rating .text { padding: 0; margin: 0; color: var(--sk-ink-3); font: 500 10px/12px var(--sk-font); }
 .tooltip .b-catalog_entry-tooltip .b-add_to_list { margin-top: 12px; max-width: min(240px,calc(100% - 65px)); }
 .tooltip .b-catalog_entry-tooltip .b-add_to_list form { margin: 0; }
+/* Keep the place of a poster until it loads, so the text does not jump. */
+.tooltip .entry-tooltip_container picture img { aspect-ratio: auto 2 / 3; }

@@ -8,6 +8,11 @@
 :root {
   --yk-ice: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciPjxmaWx0ZXIgaWQ9ImkiIHg9IjAiIHk9IjAiIHdpZHRoPSIxMDAlIiBoZWlnaHQ9IjEwMCUiIGNvbG9yLWludGVycG9sYXRpb24tZmlsdGVycz0ic1JHQiI+PGZlVHVyYnVsZW5jZSB0eXBlPSJmcmFjdGFsTm9pc2UiIGJhc2VGcmVxdWVuY3k9Ii4wMTEgLjAxNiIgbnVtT2N0YXZlcz0iMiIgc2VlZD0iNyIvPjxmZUdhdXNzaWFuQmx1ciBzdGREZXZpYXRpb249IjMiIHJlc3VsdD0ibSIvPjxmZURpc3BsYWNlbWVudE1hcCBpbj0iU291cmNlR3JhcGhpYyIgaW4yPSJtIiBzY2FsZT0iNzAiIHhDaGFubmVsU2VsZWN0b3I9IlIiIHlDaGFubmVsU2VsZWN0b3I9IkciLz48L2ZpbHRlcj48L3N2Zz4=#i");
   --yk-dust: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0ODAiIGhlaWdodD0iNDgiIGZpbGw9IiNmZmYiPjxjaXJjbGUgY3g9IjExMiIgY3k9IjQxIiByPSIwLjgiIG9wYWNpdHk9IjAuODUiLz48Y2lyY2xlIGN4PSI0NiIgY3k9IjE1IiByPSIxLjYiIG9wYWNpdHk9IjAuNjAiLz48Y2lyY2xlIGN4PSIzMDYiIGN5PSIyMyIgcj0iMS4xIiBvcGFjaXR5PSIwLjc1Ii8+PGNpcmNsZSBjeD0iOTYiIGN5PSIzNiIgcj0iMC44IiBvcGFjaXR5PSIwLjYyIi8+PGNpcmNsZSBjeD0iMTUiIGN5PSIxNiIgcj0iMS4xIiBvcGFjaXR5PSIwLjk1Ii8+PGNpcmNsZSBjeD0iMTgzIiBjeT0iMTAiIHI9IjAuOSIgb3BhY2l0eT0iMS4wMCIvPjxjaXJjbGUgY3g9IjM2IiBjeT0iMjgiIHI9IjEuMCIgb3BhY2l0eT0iMC44MyIvPjxjaXJjbGUgY3g9IjE2NCIgY3k9IjMxIiByPSIxLjEiIG9wYWNpdHk9IjAuODIiLz48Y2lyY2xlIGN4PSI0MjgiIGN5PSIyNyIgcj0iMC44IiBvcGFjaXR5PSIwLjUzIi8+PGNpcmNsZSBjeD0iNDQ5IiBjeT0iMjQiIHI9IjAuOSIgb3BhY2l0eT0iMC45NyIvPjxjaXJjbGUgY3g9IjI3NyIgY3k9IjMyIiByPSIxLjUiIG9wYWNpdHk9IjAuNjQiLz48Y2lyY2xlIGN4PSIxNzMiIGN5PSIzOCIgcj0iMC44IiBvcGFjaXR5PSIwLjg4Ii8+PGNpcmNsZSBjeD0iNTIiIGN5PSIzMSIgcj0iMS4zIiBvcGFjaXR5PSIwLjk3Ii8+PGNpcmNsZSBjeD0iNDAxIiBjeT0iMjQiIHI9IjAuOSIgb3BhY2l0eT0iMC41OCIvPjxjaXJjbGUgY3g9IjI1MyIgY3k9IjI0IiByPSIwLjgiIG9wYWNpdHk9IjAuOTUiLz48Y2lyY2xlIGN4PSIyNDMiIGN5PSIzMSIgcj0iMC45IiBvcGFjaXR5PSIwLjYyIi8+PGNpcmNsZSBjeD0iMTIiIGN5PSIxOCIgcj0iMC45IiBvcGFjaXR5PSIwLjcxIi8+PGNpcmNsZSBjeD0iMTgyIiBjeT0iMzYiIHI9IjEuNSIgb3BhY2l0eT0iMC41OSIvPjxjaXJjbGUgY3g9IjE5MSIgY3k9IjEyIiByPSIxLjMiIG9wYWNpdHk9IjAuOTkiLz48Y2lyY2xlIGN4PSIxMDAiIGN5PSIzNCIgcj0iMS4wIiBvcGFjaXR5PSIwLjUxIi8+PC9zdmc+");
+  --yk-drift: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNDAiIGhlaWdodD0iNDgiIGZpbGw9IiM1OGM0ZDYiPjxjaXJjbGUgY3g9IjE0OSIgY3k9IjM0IiByPSIxLjciIG9wYWNpdHk9IjAuODciLz48Y2lyY2xlIGN4PSIxNzYiIGN5PSI0MSIgcj0iMC44IiBvcGFjaXR5PSIwLjYzIi8+PGNpcmNsZSBjeD0iMjIzIiBjeT0iMzAiIHI9IjEuOCIgb3BhY2l0eT0iMC40NiIvPjxjaXJjbGUgY3g9IjExMyIgY3k9IjE0IiByPSIxLjQiIG9wYWNpdHk9IjAuNjkiLz48Y2lyY2xlIGN4PSI3IiBjeT0iMTMiIHI9IjEuMSIgb3BhY2l0eT0iMC44NiIvPjxjaXJjbGUgY3g9IjE4MiIgY3k9IjEwIiByPSIxLjciIG9wYWNpdHk9IjAuNDciLz48Y2lyY2xlIGN4PSIxNDciIGN5PSI5IiByPSIwLjgiIG9wYWNpdHk9IjAuODQiLz48Y2lyY2xlIGN4PSI1MyIgY3k9IjEzIiByPSIxLjkiIG9wYWNpdHk9IjAuODQiLz48Y2lyY2xlIGN4PSI3MSIgY3k9IjQyIiByPSIxLjQiIG9wYWNpdHk9IjAuNzQiLz48Y2lyY2xlIGN4PSI1MiIgY3k9IjQyIiByPSIxLjYiIG9wYWNpdHk9IjAuODgiLz48Y2lyY2xlIGN4PSIyMTEiIGN5PSIxNiIgcj0iMS4yIiBvcGFjaXR5PSIwLjQ4Ii8+PGNpcmNsZSBjeD0iMzgiIGN5PSI3IiByPSIxLjEiIG9wYWNpdHk9IjAuNzAiLz48Y2lyY2xlIGN4PSI1IiBjeT0iMzEiIHI9IjEuMiIgb3BhY2l0eT0iMC41NSIvPjxjaXJjbGUgY3g9IjE5NCIgY3k9IjIzIiByPSIxLjEiIG9wYWNpdHk9IjAuNjQiLz48Y2lyY2xlIGN4PSIxNjciIGN5PSI2IiByPSIxLjkiIG9wYWNpdHk9IjAuNDEiLz48Y2lyY2xlIGN4PSIxNzgiIGN5PSIzOCIgcj0iMC44IiBvcGFjaXR5PSIwLjc5Ii8+PC9zdmc+");
+  --yk-flake: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMmY5ZmIwIiBzdHJva2Utd2lkdGg9IjEuMzAwIiBzdHJva2UtbGluZWNhcD0icm91bmQiPjxwYXRoIGQ9Ik0xMiAxMlYxLjVNMTIgNS4yTDkuMzAwIDIuOTAwTTEyIDUuMmwyLjcwMC0yLjMwME0xMiA4LjYwMEwxMCA2LjkwME0xMiA4LjYwMGwyLTEuNzAwIiB0cmFuc2Zvcm09InJvdGF0ZSgwIDEyIDEyKSIvPjxwYXRoIGQ9Ik0xMiAxMlYxLjVNMTIgNS4yTDkuMzAwIDIuOTAwTTEyIDUuMmwyLjcwMC0yLjMwME0xMiA4LjYwMEwxMCA2LjkwME0xMiA4LjYwMGwyLTEuNzAwIiB0cmFuc2Zvcm09InJvdGF0ZSg2MCAxMiAxMikiLz48cGF0aCBkPSJNMTIgMTJWMS41TTEyIDUuMkw5LjMwMCAyLjkwME0xMiA1LjJsMi43MDAtMi4zMDBNMTIgOC42MDBMMTAgNi45MDBNMTIgOC42MDBsMi0xLjcwMCIgdHJhbnNmb3JtPSJyb3RhdGUoMTIwIDEyIDEyKSIvPjxwYXRoIGQ9Ik0xMiAxMlYxLjVNMTIgNS4yTDkuMzAwIDIuOTAwTTEyIDUuMmwyLjcwMC0yLjMwME0xMiA4LjYwMEwxMCA2LjkwME0xMiA4LjYwMGwyLTEuNzAwIiB0cmFuc2Zvcm09InJvdGF0ZSgxODAgMTIgMTIpIi8+PHBhdGggZD0iTTEyIDEyVjEuNU0xMiA1LjJMOS4zMDAgMi45MDBNMTIgNS4ybDIuNzAwLTIuMzAwTTEyIDguNjAwTDEwIDYuOTAwTTEyIDguNjAwbDItMS43MDAiIHRyYW5zZm9ybT0icm90YXRlKDI0MCAxMiAxMikiLz48cGF0aCBkPSJNMTIgMTJWMS41TTEyIDUuMkw5LjMwMCAyLjkwME0xMiA1LjJsMi43MDAtMi4zMDBNMTIgOC42MDBMMTAgNi45MDBNMTIgOC42MDBsMi0xLjcwMCIgdHJhbnNmb3JtPSJyb3RhdGUoMzAwIDEyIDEyKSIvPjwvc3ZnPg==") 50% / contain no-repeat;
+  --yk-star: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCI+PHBhdGggZD0iTTEyIDBjLjkgNy40IDMuNiAxMS4xIDEyIDEyLTguNDAwLjktMTEuMTAwIDQuNjAwLTEyIDEyLS45LTcuNDAwLTMuNjAwLTExLjEwMC0xMi0xMiA4LjQwMC0uOSAxMS4xMDAtNC42MDAgMTItMTJ6IiBmaWxsPSIjNWZkM2U0Ii8+PHBhdGggZD0iTTEyIDVjLjUgNC41MDAgMiA2LjUwMCA3IDctNSAuNS02LjUwMCAyLjUwMC03IDctLjUtNC41MDAtMi02LjUwMC03LTcgNS0uNSA2LjUwMC0yLjUwMCA3LTd6IiBmaWxsPSIjZmZmIi8+PC9zdmc+") no-repeat;
+  --yk-burst: var(--yk-star) 4% 22% / 18px, var(--yk-star) 26% 0% / 13px, var(--yk-star) 61% 2% / 20px, var(--yk-star) 97% 16% / 14px,
+    var(--yk-star) 100% 70% / 18px, var(--yk-star) 68% 100% / 14px, var(--yk-star) 30% 98% / 20px, var(--yk-star) 0% 76% / 13px;
   --yk-spring: linear(0, .009, .035 2.1%, .141, .281 6.7%, .723 12.9%, .938 16.7%, 1.017, 1.06, 1.085 24%, 1.09, 1.084 30%, 1.03 40%, .995 47%, .986 54%, .994 66%, 1.002 77%, 1);
   /* A huge delay freezes the last position while nothing is hovered. */
   --yk-hold: 0s linear 9999s;
@@ -125,6 +130,81 @@
   backdrop-filter: blur(18px) saturate(1.5);
 }
 
+/* A hover card stays unseen until its content has arrived. */
+.tooltip:has(.tooltip-details > .ajax-loading) { visibility: hidden; }
+.tooltip > .tooltip-inner::before, .tooltip > .tooltip-inner::after {
+  content: "";
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+.tooltip > .tooltip-inner::before {
+  inset: -20px -18px;
+  z-index: 3;
+  background: var(--yk-star) 3% 24% / 20px, var(--yk-star) 21% 1% / 14px, var(--yk-star) 58% 3% / 22px, var(--yk-star) 98% 12% / 16px,
+    var(--yk-star) 82% 38% / 12px, var(--yk-star) 100% 66% / 20px, var(--yk-star) 64% 99% / 16px, var(--yk-star) 24% 97% / 22px;
+}
+.tooltip > .tooltip-inner::after {
+  inset: 0;
+  z-index: 2;
+  border-radius: inherit;
+  background: linear-gradient(115deg, transparent 38%, rgba(143, 230, 242, .5) 46%, rgba(255, 255, 255, .95) 50%, rgba(143, 230, 242, .5) 54%, transparent 62%) 130% 0 / 300% 100% no-repeat;
+}
+
+/* --- Answers to actions --------------------------------------------------- */
+/* A snow crystal turns while the site works. When it is done, the crystal
+   falls apart into sparks: the same pseudo-element eases out of the loading
+   state, so nothing plays on page load. */
+.toastify, .b-achievements_notifier .achievement, .b-modal > .inner {
+  -webkit-backdrop-filter: blur(16px) saturate(1.5);
+  backdrop-filter: blur(16px) saturate(1.5);
+}
+.b-ajax::after { width: 34px; height: 34px; transform: none; translate: -50% -50%; background: var(--yk-flake) !important; }
+.ajax-loading { background: var(--yk-flake); background-size: 30px; }
+:is(.c-image > .b-user_rate, .b-footer_vote, .list-posters .user_rate):not(.b-ajax)::after {
+  content: "";
+  translate: none;
+  position: absolute;
+  inset: -16px;
+  z-index: 4;
+  background: var(--yk-burst);
+  opacity: 0;
+  scale: 1.12;
+  pointer-events: none;
+}
+:is(.c-image > .b-user_rate, .b-footer_vote, .list-posters .user_rate).b-ajax::after { opacity: 1; scale: .72; }
+.c-image > .b-user_rate.b-ajax::before { opacity: .45; }
+.b-subposter-actions .b-subposter-action { position: relative; }
+.b-subposter-action.fav-remove::after, .b-achievements_notifier .achievement.gained::after {
+  content: "";
+  position: absolute;
+  inset: -14px;
+  background: var(--yk-burst);
+  opacity: 0;
+  pointer-events: none;
+}
+.b-achievements_notifier .achievement::before {
+  content: "";
+  display: block;
+  inset: 0;
+  border-radius: inherit;
+  background: var(--yk-drift);
+  opacity: .5;
+  mask: linear-gradient(90deg, transparent 45%, #000);
+}
+/* Snow drifts through a search field while it is in use. */
+.b-collection_search .field::after, .l-top_menu-v2 .global-search .field::after {
+  content: "";
+  position: absolute;
+  inset: 1px;
+  border-radius: 20px;
+  background: var(--yk-drift);
+  mask: linear-gradient(90deg, transparent 30%, #000 75%, transparent 96%);
+  opacity: 0;
+  pointer-events: none;
+}
+.b-collection_search .field:focus-within::after, .l-top_menu-v2 .global-search .field:focus-within::after { opacity: .9; }
+
 /* Glacier light follows the pointer from card to card. */
 :is(.p-animes_collection, .p-mangas_collection, .p-ranobe_collection, .p-recommendations-index) .cc-entries,
 #profiles_favorites .cc-favourites:not(.sortable),
@@ -199,11 +279,147 @@ body .b-stats_bar:not(.lifetime) .bar::after {
   50% { opacity: 1; }
 }
 
+/* The card condenses out of frost: a soft ring opens from the arrow, the text
+   comes into focus, a glint and a few crystals fade behind it. The mask exists
+   only while the animation runs. */
+@keyframes yuki-conjure {
+  from {
+    opacity: 0; scale: .93; translate: var(--yk-from) 6px;
+    mask: radial-gradient(circle closest-side, #000 55%, transparent) var(--yk-x) 54px / 0 0 no-repeat no-clip;
+  }
+  35% { opacity: 1; }
+  to {
+    opacity: 1; scale: 1; translate: 0 0;
+    mask: radial-gradient(circle closest-side, #000 55%, transparent) calc(var(--yk-x) - 1400px) -1346px / 2800px 2800px no-repeat no-clip;
+  }
+}
+@keyframes yuki-focus { from { opacity: 0; filter: blur(9px); } to { opacity: 1; filter: blur(0); } }
+@keyframes yuki-glint { 0% { opacity: 0; background-position: 130% 0; } 25%, 60% { opacity: .9; } to { opacity: 0; background-position: -30% 0; } }
+@keyframes yuki-stars { 0% { opacity: 0; scale: .94; translate: 0 8px; } 45% { opacity: 1; } to { opacity: 0; scale: 1.05; translate: 0 -8px; } }
+
+/* Answers to actions */
+@keyframes yuki-spin { to { rotate: 1turn; } }
+@keyframes yuki-breathe { 50% { opacity: .35; } }
+@keyframes yuki-fade { from { opacity: 0; } }
+@keyframes yuki-burst { 0% { opacity: 0; scale: .5; } 25% { opacity: 1; } to { opacity: 0; scale: 1.2; } }
+@keyframes yuki-fall { to { background-position: 240px 192px; } }
+@keyframes yuki-dialog { from { opacity: 0; translate: 0 18px; scale: .97; filter: blur(6px); } }
+@keyframes yuki-arrive {
+  from { opacity: 0; translate: 0 16px; filter: blur(6px); }
+  40% { box-shadow: 0 0 0 2px rgba(95, 211, 228, .55), 0 0 34px rgba(95, 211, 228, .5); }
+}
+@keyframes yuki-hit { from { opacity: .2; translate: 0 8px; } }
+/* Equal frames under different names: a row that changes its place among the
+   matches gets another name and settles again, the rest stay still. */
+@keyframes yuki-row-a { from { opacity: .15; translate: 0 12px; } }
+@keyframes yuki-row-b { from { opacity: .15; translate: 0 12px; } }
+@keyframes yuki-row-c { from { opacity: .15; translate: 0 12px; } }
+
 @media (prefers-reduced-motion: no-preference) {
+  .b-ajax::before { animation: yuki-fade .35s ease-in; }
+  .b-ajax::after { animation: yuki-spin 2.4s linear infinite; }
+  .ajax-loading { animation: yuki-breathe 1.4s ease-in-out infinite; }
+  :is(.c-image > .b-user_rate, .b-footer_vote, .list-posters .user_rate):not(.b-ajax)::after { transition: opacity .95s ease-in, scale .95s cubic-bezier(.1, .7, .3, 1); }
+  .l-content { transition: opacity .45s ease-out; }
+
+  /* High contrast would paint the transparent ring for good. */
+  @media (forced-colors: none) {
+    /* Any control: a thin ring of ice leaves it after the press. */
+    body :is(.b-button, .b-link_button, .b-subposter-action, .b-add_to_list .trigger, .b-add_to_list .option, .rate-number .item-add, .switcher, .toggler,
+      .profile-actions a, .reco-act, .navigation-node, .b-block_list li, .b-postloader, .comments-loader, .b-comments-notifier, .poll-actions .vote,
+      .poll-actions .abstain, .pagination .link, .order-control, .b-footer_vote .vote, .b-form input[type=submit], .menu-icon, .item-reply, .item-quote,
+      .item-edit, .item-ignore, .item-delete, .b-show_more, .hide-more, .comments-expander, .b-spoiler_block > :is(span, button)):not(:focus-visible) {
+      outline: 2px solid transparent;
+      outline-offset: 11px;
+      transition: outline-offset .6s cubic-bezier(.1, .7, .3, 1), outline-color .6s ease-out, color .25s, background-color .25s, border-color .25s,
+        box-shadow .3s, opacity .25s, filter .25s, scale .42s var(--yk-spring), translate .42s var(--yk-spring), rotate .7s var(--sk-ease);
+    }
+    body :is(.b-button, .b-link_button, .b-subposter-action, .b-add_to_list .trigger, .b-add_to_list .option, .rate-number .item-add, .switcher, .toggler,
+      .profile-actions a, .reco-act, .navigation-node, .b-block_list li, .b-postloader, .comments-loader, .b-comments-notifier, .poll-actions .vote,
+      .poll-actions .abstain, .pagination .link, .order-control, .b-footer_vote .vote, .b-form input[type=submit], .menu-icon, .item-reply, .item-quote,
+      .item-edit, .item-ignore, .item-delete, .b-show_more, .hide-more, .comments-expander, .b-spoiler_block > :is(span, button)):active:not(:focus-visible) {
+      outline-color: rgba(95, 211, 228, .9);
+      outline-offset: 0px;
+      transition: scale .12s, background-color .12s;
+    }
+  }
+
+  /* An episode, a score, a status. The site redraws the card after each of
+     them. The card remembers for a few seconds which part was under the
+     pointer, so only that part answers and the first drawing stays still. */
+  .c-image > .b-user_rate { --yk-rated: 0; --yk-counted: 0; --yk-listed: 0; transition: --yk-rated 0s 4s allow-discrete, --yk-counted 0s 4s allow-discrete, --yk-listed 0s 4s allow-discrete; }
+  .c-image > .b-user_rate:has(.b-rate:hover) { --yk-rated: 1; transition: none; }
+  .c-image > .b-user_rate:has(.rate-number:hover) { --yk-counted: 1; transition: none; }
+  .c-image > .b-user_rate:has(.b-add_to_list:hover) { --yk-listed: 1; transition: none; }
+  .c-image .rate-number .current-episodes { transition: opacity .4s, filter .4s, translate .55s var(--yk-spring); }
+  .c-image .b-rate .stars.score { transition: clip-path .75s var(--sk-ease); clip-path: inset(0 0 0 0); }
+  .c-image .b-rate .score-value { transition: scale .55s var(--yk-spring), opacity .3s; }
+  .c-image .b-add_to_list .trigger .text { transition: opacity .4s, translate .5s var(--sk-ease); }
+  @starting-style {
+    .c-image .rate-number .current-episodes { opacity: calc(1 - var(--yk-counted)); filter: blur(calc(var(--yk-counted) * 5px)); translate: 0 calc(var(--yk-counted) * .55em); }
+    .c-image .rate-number .item-add { scale: calc(1 - var(--yk-counted) * .4); rotate: calc(var(--yk-counted) * -120deg); }
+    .c-image .b-rate .stars.score { clip-path: inset(0 calc(var(--yk-rated) * 100%) 0 0); }
+    .c-image .b-rate .score-value { scale: calc(1 - var(--yk-rated) * .7); opacity: calc(1 - var(--yk-rated)); }
+    .c-image .b-add_to_list .trigger .text { opacity: calc(1 - var(--yk-listed)); translate: calc(var(--yk-listed) * -8px) 0; }
+  }
+  /* The site marks favourites and votes after the first paint: move only under the pointer. */
+  .b-subposter-action:hover::before { transition: rotate .9s var(--sk-ease), scale .5s var(--yk-spring); }
+  .b-subposter-action.fav-remove::before { rotate: 144deg; scale: 1.15; }
+  .b-subposter-action.fav-remove:focus:not(:focus-visible)::after { animation: yuki-burst .95s ease-out; }
+  .b-footer_vote:hover .vote::before { transition: scale .5s var(--yk-spring); }
+  .b-footer_vote .vote.selected::before { scale: 1.25; }
+
+  /* Search: results float up one after another. */
+  :is(.b-collection_search, .global-search) .field::after { transition: opacity .5s; }
+  :is(.b-collection_search, .global-search) .field:focus-within::after { animation: yuki-fall 26s linear infinite; }
+  .global-search .search-results .b-db_entry-variant-list_item { animation: yuki-hit .34s var(--sk-ease) backwards; }
+  .global-search .search-results .b-db_entry-variant-list_item:nth-child(2) { animation-delay: 30ms; }
+  .global-search .search-results .b-db_entry-variant-list_item:nth-child(3) { animation-delay: 60ms; }
+  .global-search .search-results .b-db_entry-variant-list_item:nth-child(4) { animation-delay: 90ms; }
+  .global-search .search-results .b-db_entry-variant-list_item:nth-child(n+5) { animation-delay: .12s; }
+  #user_rates_index .l-page:has(.b-collection_search input:not(:placeholder-shown)) .user_rate:nth-child(-n+40 of .user_rate:not([style*="none"])) { animation: yuki-row-a .42s var(--sk-ease); }
+  #user_rates_index .l-page:has(.b-collection_search input:not(:placeholder-shown)) .user_rate:nth-child(-n+40 of .user_rate:not([style*="none"])):nth-child(3n+2 of .user_rate:not([style*="none"])) { animation-name: yuki-row-b; }
+  #user_rates_index .l-page:has(.b-collection_search input:not(:placeholder-shown)) .user_rate:nth-child(-n+40 of .user_rate:not([style*="none"])):nth-child(3n of .user_rate:not([style*="none"])) { animation-name: yuki-row-c; }
+
+  /* What an action opens or adds. */
+  .yellow-fade { animation: yuki-arrive .95s var(--sk-ease); }
+  .b-shade { animation: yuki-fade .3s ease-out; }
+  .b-modal > .inner { animation: yuki-dialog .45s var(--sk-ease); }
+  .b-spoiler_block.is-opened > div > *, .b-reviews_navigation .content-node, .b-lang_trigger ~ div { transition: opacity .5s, translate .5s var(--sk-ease); }
+  .b-poll .result .bar .bar { transition: scale .9s var(--sk-ease); }
+  .b-catalog_entry.entry-ignored { transition: opacity .6s, filter .6s; }
+  @starting-style {
+    .b-spoiler_block.is-opened > div > *,
+    .b-reviews_navigation:has(.navigation-node:hover) .content-node,
+    .b-lang_trigger:hover ~ div { opacity: 0; translate: 0 10px; }
+    .b-poll:hover .result .bar .bar { scale: 0 1; }
+  }
+
+  /* Notices */
+  .toastify { translate: 0 -14px; scale: .96; transition: opacity .35s, translate .5s var(--sk-ease), scale .5s var(--sk-ease), top .4s var(--sk-ease), bottom .4s var(--sk-ease); }
+  .toastify.on { translate: 0 0; scale: 1; }
+  .b-achievements_notifier .achievement { transition: opacity .55s ease-out, translate .8s var(--yk-spring), scale .8s var(--yk-spring); }
+  .b-achievements_notifier .achievement::before { animation: yuki-fall 34s linear infinite; }
+  .b-achievements_notifier .achievement.gained:not(.appearing)::after { animation: yuki-burst 1.4s .25s ease-out 2; }
+  .b-achievements_notifier .achievement.removing { translate: 0 -10px; scale: .97; }
+  .b-achievements_notifier .achievement.lost.removing { translate: 0 22px; filter: blur(4px); transition: opacity .9s ease-in, translate .9s ease-in, filter .9s ease-in; }
+
   html::after { animation: yuki-far 46s linear infinite; }
   body::after { animation: yuki-near 38s linear infinite; }
   body .b-stats_bar:not(.lifetime) .bar::after { animation: yuki-dust 36s linear infinite; }
   .l-top_menu-v2 .menu-dropdown > .submenu { transform-origin: 50% 0; }
+
+  /* The site may move a fresh card once, 50 ms after its content: start later. */
+  .tooltip > .tooltip-inner { --yk-x: 0px; --yk-from: -12px; transform-origin: 0 54px; }
+  .tooltip.tooltip-left > .tooltip-inner { --yk-x: 100%; --yk-from: 12px; transform-origin: 100% 54px; }
+  .tooltip:not(:has(.tooltip-details > .ajax-loading)) > .tooltip-inner {
+    animation: yuki-conjure .62s 80ms cubic-bezier(.3, .3, .2, 1) backwards;
+  }
+  .tooltip:not(:has(.tooltip-details > .ajax-loading)) > .tooltip-inner > .clearfix { animation: yuki-focus .42s .16s ease-out backwards; }
+  .tooltip:not(:has(.tooltip-details > .ajax-loading)) > .tooltip-inner::after { animation: yuki-glint .7s .16s ease-out; }
+  .tooltip:not(:has(.tooltip-details > .ajax-loading)) > .tooltip-inner::before { animation: yuki-stars 1.15s .14s ease-out; }
+  .tooltip { transition: opacity .2s ease-in, display .2s allow-discrete; }
+  .tooltip[style*="display: none"] { opacity: 0; pointer-events: none; }
 
   /* A cached Turbolinks preview is replaced a moment later: light the rim once, on the real page. */
   html:not([data-turbolinks-preview]) .l-page::after { animation: yuki-rim 1.5s .1s var(--sk-ease) backwards; }
@@ -263,6 +479,9 @@ body .b-stats_bar:not(.lifetime) .bar::after {
   }
 }
 @media (prefers-reduced-transparency: reduce) {
+  .toastify, .b-achievements_notifier .achievement, .b-modal > .inner { -webkit-backdrop-filter: none; backdrop-filter: none; }
+  .toastify:is(.on, .notice, .error), .b-modal > .inner { background-color: #fbfeff; }
+  .b-achievements_notifier .achievement:is(.gained, .lost) { background: linear-gradient(105deg, var(--ac-soft), #fbfeff 60%); }
   .l-page::before, .p-profiles-show .profile-head :is(.b-stats_bar, .c-history),
   .tooltip .tooltip-inner:has(.b-catalog_entry-tooltip) { background: #fbfeff; }
   .l-page::before, .l-page::after, .l-top_menu-v2::before, .l-top_menu-v2::after, .l-top_menu-v2 .menu-dropdown > .submenu,

@@ -1,0 +1,77 @@
+/* ==========================================================================
+   Feedback · loading, toasts, achievement notices, dialogs, votes and polls.
+   These states appear only after an action, so they are easy to miss.
+   ========================================================================== */
+/* --- Loading -------------------------------------------------------------- */
+.b-ajax::before { background: var(--sk-surface); border-radius: inherit; }
+/* Catalogue and list pages reload the whole column: it dims instead. */
+.l-content.b-ajax::before { content: none; }
+.l-content.b-ajax { opacity: .55; }
+body .resources-loader.b-ajax { border: 1px solid var(--sk-line); border-radius: var(--sk-r); background: var(--sk-surface); color: var(--sk-ink-3); }
+
+/* --- Toasts --------------------------------------------------------------- */
+.toastify, .b-achievements_notifier .achievement {
+  border: 1px solid var(--sk-line-strong);
+  border-radius: var(--sk-r);
+  background: var(--sk-surface-strong);
+  color: var(--sk-ink);
+  box-shadow: var(--sk-shadow-2), var(--sk-highlight);
+}
+.toastify { padding: 12px 20px 12px 18px; font-family: var(--sk-font); font-size: 14px; font-weight: 600; line-height: 1.45; box-shadow: inset 4px 0 0 var(--sk-plum), var(--sk-shadow-2); }
+.toastify.notice { background: var(--sk-surface-strong); box-shadow: inset 4px 0 0 var(--sk-mint), var(--sk-shadow-2); color: var(--sk-mint-ink); }
+.toastify.error { background: var(--sk-surface-strong); box-shadow: inset 4px 0 0 var(--sk-coral), var(--sk-shadow-2); color: var(--sk-coral-ink); }
+
+/* Achievement gained or lost: the picture leads, the text follows. */
+.b-achievements_notifier { top: calc(var(--top-menu-height, 46px) + 22px); right: 18px; width: min(380px, 100vw - 24px); min-width: 0; font-family: var(--sk-font); }
+.b-achievements_notifier .achievement {
+  --ac-ink: var(--sk-mint-ink);
+  --ac: var(--sk-mint);
+  --ac-soft: var(--sk-mint-soft);
+  align-items: center;
+  gap: 14px;
+  min-height: 78px;
+  margin-bottom: 12px;
+  padding: 12px 18px 12px 12px;
+  line-height: 1.4;
+  cursor: pointer;
+}
+.b-achievements_notifier .achievement.lost { --ac-ink: var(--sk-coral-ink); --ac: var(--sk-coral); --ac-soft: var(--sk-coral-soft); }
+.b-achievements_notifier .achievement:is(.gained, .lost) { border-color: var(--ac); background: linear-gradient(105deg, var(--ac-soft), var(--sk-surface-strong) 60%); color: var(--sk-ink); }
+.b-achievements_notifier .achievement::before, .b-achievements_notifier .achievement::after { position: absolute; pointer-events: none; }
+.b-achievements_notifier .achievement .image { order: -1; margin: 0; }
+.b-achievements_notifier .achievement .image img { display: block; width: 54px; height: 54px; max-height: none; border-radius: 50%; object-fit: cover; box-shadow: 0 0 0 2px var(--sk-surface-strong), 0 0 0 4px var(--ac); }
+.b-achievements_notifier .achievement.lost .image img { filter: grayscale(.85); opacity: .8; }
+.b-achievements_notifier .achievement .content { flex: 1 1 auto; min-width: 0; margin: 0; }
+.b-achievements_notifier .achievement .content .title { font-size: 12px; font-weight: 600; }
+.b-achievements_notifier .achievement:is(.gained, .lost) .title a { color: var(--ac-ink); }
+.b-achievements_notifier .achievement .content .name { margin: 3px 0 0; font-size: 16px; font-weight: 700; overflow-wrap: anywhere; }
+.b-achievements_notifier .achievement:is(.gained, .lost) .name a { color: var(--sk-ink); text-decoration: none; }
+.b-achievements_notifier .achievement .content .name .level { color: var(--sk-ink-3); font-weight: 500; }
+.b-achievements_notifier .achievement:is(.gained, .lost) .content .icon { top: auto; bottom: 8px; left: 50px; z-index: 1; width: 22px; height: 22px; margin: 0; border-radius: 50%; background: var(--ac-ink); color: var(--paint-button-ink); font-size: 12px; }
+.b-achievements_notifier .achievement:is(.gained, .lost) .content .icon::before { float: none; width: 22px; margin: 0; line-height: 22px; }
+/* The site drives a new notice in from below the page: a short drop is enough. */
+.b-achievements_notifier .achievement.appearing { margin-top: 0; opacity: 0; translate: 0 -18px; scale: .96; }
+
+/* --- Dialogs -------------------------------------------------------------- */
+.b-shade { background: var(--paint-backdrop); }
+.b-modal > .inner { padding: 22px 24px; border: 1px solid var(--sk-line); border-radius: var(--sk-r-l); background: var(--sk-surface-strong); box-shadow: var(--sk-shadow-page); }
+
+/* --- Votes and polls ------------------------------------------------------ */
+.b-footer_vote { position: relative; align-items: center; padding: 8px 14px; border-color: var(--sk-line); border-radius: 999px; background: var(--sk-surface); color: var(--sk-ink-2); }
+.b-footer_vote .vote-group .vote::before { display: inline-block; }
+.b-footer_vote .vote-group .vote.yes:is(.selected, :hover) { color: var(--sk-mint-ink); }
+.b-footer_vote .vote-group .vote.no:is(.selected, :hover) { color: var(--sk-coral-ink); }
+.b-poll .poll-variants .poll-variant.result .bar .line { border-radius: 999px; background: var(--sk-tint-2); }
+.b-poll .poll-variants .poll-variant.result .bar .bar { border-radius: inherit; background: var(--sk-grad); transform-origin: 0 50%; }
+.b-poll .poll-actions :is(.vote, .abstain) { border-radius: 999px; background: var(--sk-action); font-family: var(--sk-font); }
+.b-poll .poll-actions :is(.vote, .abstain):is([disabled], .disabled) { background: var(--sk-ink-4); opacity: .6; }
+
+/* --- Marked cards --------------------------------------------------------- */
+/* The site flashes every new comment in yellow. */
+.yellow-fade { outline: 0; background-color: var(--sk-tint); }
+.b-subposter-actions .b-subposter-action.fav-remove { border-color: var(--sk-line-strong); background: var(--sk-plum-soft); color: var(--sk-plum); }
+.b-catalog_entry.entry-ignored { opacity: .4; filter: grayscale(1); }
+
+/* The click area over folded text measured itself by the page and stuck out. */
+.b-height_shortener { position: relative; }
+.b-height_shortener .expand .placeholder { left: 0; }
