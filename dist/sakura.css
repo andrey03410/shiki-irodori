@@ -1,5 +1,5 @@
 :root{--sk-ink: #3d2c47;--sk-ink-2: #65516f;--sk-ink-3: #74607e;--sk-ink-4: #796781;--sk-plum: #8a56a3;--sk-plum-deep: #6f4188;--sk-sakura: #c96f9c;--sk-lilac: #b59bd0;--sk-grad: linear-gradient(100deg, #9b68b6 0%, #c97aa6 100%);--sk-grad-soft: linear-gradient(100deg, rgba(196, 160, 222, .32), rgba(240, 186, 214, .30));--sk-link: #7b4d94;--sk-link-hover: #b0568a;--sk-page: rgba(255, 251, 255, .80);--sk-surface: rgba(255, 255, 255, .74);--sk-surface-strong: rgba(255, 255, 255, .94);--sk-surface-sunk: rgba(244, 236, 249, .72);--sk-tint: #f4ebf9;--sk-tint-2: #ecdff4;--sk-line: rgba(117, 74, 140, .13);--sk-line-strong: rgba(117, 74, 140, .24);--sk-highlight: inset 0 1px 0 rgba(255, 255, 255, .75);--sk-mint: #4aa596;      --sk-mint-soft: #e3f3ef;   --sk-mint-ink: #2b7a6d;--sk-sky: #6f93dc;       --sk-sky-soft: #e7eefb;    --sk-sky-ink: #3e62ad;--sk-honey: #d9a243;     --sk-honey-soft: #fbf1dd;  --sk-honey-ink: #94661a;--sk-coral: #df7891;     --sk-coral-soft: #fce9ee;  --sk-coral-ink: #b04563;--sk-plum-soft: #f1e7f8; --sk-plum-ink: #74479a;--sk-watching: var(--sk-mint);--sk-completed: #9064b6;--sk-planned: var(--sk-sky);--sk-on-hold: var(--sk-honey);--sk-dropped: var(--sk-coral);--sk-r-xs: 6px;--sk-r-s: 10px;--sk-r: 14px;--sk-r-l: 20px;--sk-r-xl: 28px;--sk-shadow-1: 0 1px 2px rgba(60, 28, 80, .04), 0 4px 14px rgba(60, 28, 80, .05);--sk-shadow-2: 0 2px 6px rgba(60, 28, 80, .06), 0 14px 34px rgba(60, 28, 80, .11);--sk-shadow-page: 0 30px 80px rgba(66, 33, 86, .16), 0 2px 10px rgba(66, 33, 86, .05);--sk-ring: 0 0 0 3px rgba(160, 108, 192, .22);--sk-ease: cubic-bezier(.22, .8, .24, 1);--sk-fast: .16s;--sk-dur: .24s;--sk-slow: .4s;--sk-font: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI Variable Text", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;--sk-gap: 20px}
-:root{--sk-version: "2.2.1";--sk-measure: clamp(1320px, 82vw, 1640px);--sk-panel: linear-gradient(135deg, rgba(255,255,255,.92), rgba(252,247,255,.76));--sk-action: linear-gradient(110deg, #794691, #a34577);--sk-mist: linear-gradient(110deg, #f8effc, #fff5fa 65%, #f0edfc)}
+:root{--sk-version: "2.3.0";--sk-measure: clamp(1320px, 82vw, 1640px);--sk-panel: linear-gradient(135deg, rgba(255,255,255,.92), rgba(252,247,255,.76));--sk-action: linear-gradient(110deg, #794691, #a34577);--sk-mist: linear-gradient(110deg, #f8effc, #fff5fa 65%, #f0edfc)}
 html[data-color-mode]:root, :root{--link-color: #7b4d94;--link-hover-color: #b0568a;--link-active-color: #8a3f74;--link-border-color: rgba(123, 77, 148, .3);--link-border-hover-color: rgba(176, 86, 138, .3);--link-border-active-color: rgba(138, 63, 116, .3);--icon-color: #8a7896;--headline-color: #65516f;--headline-background-color: transparent;--headline-border-color: rgba(117, 74, 140, .13)}
 html{background: #eadcf0;scroll-padding-top: calc(var(--top-menu-height, 46px) + 16px)}
 body{background: transparent !important;color: var(--sk-ink);font-family: var(--sk-font);-webkit-font-smoothing: antialiased;-moz-osx-font-smoothing: grayscale;text-rendering: optimizeLegibility}
@@ -7,7 +7,7 @@ body::before{content: "";position: fixed;inset: 0;z-index: -1;pointer-events: no
 radial-gradient(ellipse 60% 50% at 8% 12%, rgba(255, 214, 236, .38), transparent 70%),
 radial-gradient(ellipse 55% 45% at 92% 88%, rgba(200, 214, 255, .30), transparent 70%),
 linear-gradient(180deg, rgba(246, 234, 252, .18), rgba(233, 220, 245, .26)),
-url(https://raw.githubusercontent.com/andrey03410/shiki-irodori/v2.2.1/assets/sakura-bg.jpg) center / cover no-repeat}
+url(https://raw.githubusercontent.com/andrey03410/shiki-irodori/v2.3.0/assets/sakura-bg.jpg) center / cover no-repeat}
 a, .b-link{transition: color var(--sk-fast) ease, background-color var(--sk-fast) ease, border-color var(--sk-fast) ease, box-shadow var(--sk-fast) ease, opacity var(--sk-fast) ease}
 .b-link, .b-link:visited{color: var(--sk-link)}
 .b-link:hover{color: var(--sk-link-hover)}
@@ -386,6 +386,48 @@ aside.l-menu > div:not(.block) > .block:has(> .subheadline + .b-nothing_here:las
 .tooltip .b-catalog_entry-tooltip .inner > .rating .text{padding: 0; margin: 0; color: var(--sk-ink-3); font: 500 10px/12px var(--sk-font)}
 .tooltip .b-catalog_entry-tooltip .b-add_to_list{margin-top: 12px; max-width: min(240px,calc(100% - 65px))}
 .tooltip .b-catalog_entry-tooltip .b-add_to_list form{margin: 0}
+.tooltip .entry-tooltip_container picture img{aspect-ratio: auto 2 / 3}
+.b-ajax::before{background: var(--sk-surface); border-radius: inherit}
+.l-content.b-ajax::before{content: none}
+.l-content.b-ajax{opacity: .55}
+body .resources-loader.b-ajax{border: 1px solid var(--sk-line); border-radius: var(--sk-r); background: var(--sk-surface); color: var(--sk-ink-3)}
+.toastify, .b-achievements_notifier .achievement{border: 1px solid var(--sk-line-strong);border-radius: var(--sk-r);background: var(--sk-surface-strong);color: var(--sk-ink);box-shadow: var(--sk-shadow-2), var(--sk-highlight)}
+.toastify{padding: 12px 20px 12px 18px; font-family: var(--sk-font); font-size: 14px; font-weight: 600; line-height: 1.45; box-shadow: inset 4px 0 0 var(--sk-plum), var(--sk-shadow-2)}
+.toastify.notice{background: var(--sk-surface-strong); box-shadow: inset 4px 0 0 var(--sk-mint), var(--sk-shadow-2); color: var(--sk-mint-ink)}
+.toastify.error{background: var(--sk-surface-strong); box-shadow: inset 4px 0 0 var(--sk-coral), var(--sk-shadow-2); color: var(--sk-coral-ink)}
+.b-achievements_notifier{top: calc(var(--top-menu-height, 46px) + 22px); right: 18px; width: min(380px, 100vw - 24px); min-width: 0; font-family: var(--sk-font)}
+.b-achievements_notifier .achievement{--ac-ink: var(--sk-mint-ink);--ac: var(--sk-mint);--ac-soft: var(--sk-mint-soft);align-items: center;gap: 14px;min-height: 78px;margin-bottom: 12px;padding: 12px 18px 12px 12px;line-height: 1.4;cursor: pointer}
+.b-achievements_notifier .achievement.lost{--ac-ink: var(--sk-coral-ink); --ac: var(--sk-coral); --ac-soft: var(--sk-coral-soft)}
+.b-achievements_notifier .achievement:is(.gained, .lost){border-color: var(--ac); background: linear-gradient(105deg, var(--ac-soft), var(--sk-surface-strong) 60%); color: var(--sk-ink)}
+.b-achievements_notifier .achievement::before, .b-achievements_notifier .achievement::after{position: absolute; pointer-events: none}
+.b-achievements_notifier .achievement .image{order: -1; margin: 0}
+.b-achievements_notifier .achievement .image img{display: block; width: 54px; height: 54px; max-height: none; border-radius: 50%; object-fit: cover; box-shadow: 0 0 0 2px var(--sk-surface-strong), 0 0 0 4px var(--ac)}
+.b-achievements_notifier .achievement.lost .image img{filter: grayscale(.85); opacity: .8}
+.b-achievements_notifier .achievement .content{flex: 1 1 auto; min-width: 0; margin: 0}
+.b-achievements_notifier .achievement .content .title{font-size: 12px; font-weight: 600}
+.b-achievements_notifier .achievement:is(.gained, .lost) .title a{color: var(--ac-ink)}
+.b-achievements_notifier .achievement .content .name{margin: 3px 0 0; font-size: 16px; font-weight: 700; overflow-wrap: anywhere}
+.b-achievements_notifier .achievement:is(.gained, .lost) .name a{color: var(--sk-ink); text-decoration: none}
+.b-achievements_notifier .achievement .content .name .level{color: var(--sk-ink-3); font-weight: 500}
+.b-achievements_notifier .achievement:is(.gained, .lost) .content .icon{top: auto; bottom: 8px; left: 50px; z-index: 1; width: 22px; height: 22px; margin: 0; border-radius: 50%; background: var(--ac-ink); color: #fff; font-size: 12px}
+.b-achievements_notifier .achievement:is(.gained, .lost) .content .icon::before{float: none; width: 22px; margin: 0; line-height: 22px}
+.b-achievements_notifier .achievement.appearing{margin-top: 0; opacity: 0; translate: 0 -18px; scale: .96}
+.b-shade{background: #32203b59}
+.b-modal > .inner{padding: 22px 24px; border: 1px solid var(--sk-line); border-radius: var(--sk-r-l); background: var(--sk-surface-strong); box-shadow: var(--sk-shadow-page)}
+.b-comments-notifier{background: var(--sk-action)}
+.b-footer_vote{position: relative; align-items: center; padding: 8px 14px; border-color: var(--sk-line); border-radius: 999px; background: var(--sk-surface); color: var(--sk-ink-2)}
+.b-footer_vote .vote-group .vote::before{display: inline-block}
+.b-footer_vote .vote-group .vote.yes:is(.selected, :hover){color: var(--sk-mint-ink)}
+.b-footer_vote .vote-group .vote.no:is(.selected, :hover){color: var(--sk-coral-ink)}
+.b-poll .poll-variants .poll-variant.result .bar .line{border-radius: 999px; background: var(--sk-tint-2)}
+.b-poll .poll-variants .poll-variant.result .bar .bar{border-radius: inherit; background: var(--sk-grad); transform-origin: 0 50%}
+.b-poll .poll-actions :is(.vote, .abstain){border-radius: 999px; background: var(--sk-action); font-family: var(--sk-font)}
+.b-poll .poll-actions :is(.vote, .abstain):is([disabled], .disabled){background: var(--sk-ink-4); opacity: .6}
+.yellow-fade{outline: 0; background-color: var(--sk-tint)}
+.b-subposter-action.fav-remove{color: var(--sk-plum)}
+.b-catalog_entry.entry-ignored{opacity: .4; filter: grayscale(1)}
+.b-height_shortener{position: relative}
+.b-height_shortener .expand .placeholder{left: 0}
 .p-profiles-show .profile-head,
 .p-profiles-show .profile-content .lifetime,
 .p-profiles-show .profile-content .activity,
@@ -578,7 +620,7 @@ var(--sk-surface-strong)}
 }
 .p-profiles-show .profile-head{background:
 linear-gradient(105deg, #fff4f9bd, #fffbfff7 38%, #f6f1ffed 75%, #ffeff8cf),
-url(https://raw.githubusercontent.com/andrey03410/shiki-irodori/v2.2.1/assets/sakura-bg.jpg) center 22% / cover;border-color: #fff;box-shadow: var(--sk-shadow-2), var(--sk-highlight);border-radius: var(--sk-r-xl)}
+url(https://raw.githubusercontent.com/andrey03410/shiki-irodori/v2.3.0/assets/sakura-bg.jpg) center 22% / cover;border-color: #fff;box-shadow: var(--sk-shadow-2), var(--sk-highlight);border-radius: var(--sk-r-xl)}
 .p-profiles-show .profile-head .b-stats_bar{background: #ffffffa6;border-color: #ffffffde;box-shadow: 0 3px 14px #4820580a}
 .p-profiles-show .profile-head .b-stats_bar .stat_name{font-variant-numeric: tabular-nums}
 .p-profiles-show .profile-head .c-history{background: #ffffffb8; border-color: #ffffffd9}
@@ -1049,7 +1091,7 @@ linear-gradient(120deg, rgba(241, 231, 248, .95), rgba(252, 236, 244, .8))}
 .b-db_entry .b-entry-info a.other-names:hover{background: var(--sk-tint-2)}
 .b-lang_trigger span{border-radius: var(--sk-r-xs); background: var(--sk-tint); color: var(--sk-plum)}
 .contest_winners .winner{border-radius: var(--sk-r-xs)}
-.b-db_entry-variant-list_item{display: grid;grid-template-columns: 64px minmax(0, 1fr);gap: 14px;align-items: start;margin: 0 0 10px;padding: 12px;border: 1px solid var(--sk-line);border-radius: var(--sk-r);background: var(--sk-surface);transition: border-color var(--sk-fast) ease, background-color var(--sk-fast) ease}
+.b-db_entry-variant-list_item:nth-child(n){display: grid;grid-template-columns: 64px minmax(0, 1fr);gap: 14px;align-items: start;margin: 0 0 10px;padding: 12px;border: 1px solid var(--sk-line);border-radius: var(--sk-r);background: var(--sk-surface);transition: border-color var(--sk-fast) ease, background-color var(--sk-fast) ease}
 .b-db_entry-variant-list_item::before, .b-db_entry-variant-list_item::after{content: none !important}
 .b-db_entry-variant-list_item:hover{border-color: var(--sk-line-strong); background: var(--sk-surface-strong)}
 .b-db_entry-variant-list_item > .image{float: none; width: 64px; margin: 0}
@@ -1140,6 +1182,76 @@ body .b-link_button::before, body .b-link_button::after{color: inherit !importan
 .b-db_entry .c-description :is(.c-characters,.c-works){row-gap: 16px}
 .b-db_entry-variant-list_item .info .line .value{overflow-wrap: anywhere}
 }
+.b-db_entry > .c-image .b-db_entry-poster{width: 100%}
+.b-db_entry > .c-image > .b-user_rate{width: auto; max-width: none; margin-inline: 0}
+@media (min-width: 768px){.b-db_entry > .c-image > .b-user_rate:has(.rate-show){padding: 14px 16px 8px}
+.b-db_entry > .c-image > .b-user_rate .b-add_to_list .trigger .text{font-size: 14px}
+}
+.b-db_entry > .c-image .rate-show{display: grid;grid-template-columns: minmax(0, 1fr) auto;grid-auto-flow: row dense;align-items: center;gap: 6px 10px;margin-top: 14px}
+.b-db_entry > .c-image .rate-show > *{grid-column: 1; margin: 0}
+.b-db_entry > .c-image .rate-show > .b-rate{grid-column: 1 / -1; margin-top: 8px; padding-top: 12px; border-top: 1px solid var(--sk-line)}
+.b-db_entry > .c-image .rate-show > .rate-number{display: flex;align-items: baseline;grid-column: 2;float: none;color: var(--sk-ink-4);font-size: 17px;font-variant-numeric: tabular-nums;line-height: 36px}
+.b-db_entry > .c-image .rate-number .current-episodes{color: var(--sk-plum-deep); font-size: 30px; font-weight: 800; letter-spacing: -.02em}
+.b-db_entry > .c-image .rate-number .b-separator{margin: 0 5px}
+.b-db_entry > .c-image .rate-number .item-add{display: inline-flex;align-items: center;justify-content: center;align-self: center;flex: none;width: 34px;height: 34px;margin-left: 12px;border-radius: 50%;background: var(--sk-action);color: #fff;font-size: 16px;line-height: 1;box-shadow: var(--sk-shadow-1);transition: scale var(--sk-dur) var(--sk-ease), box-shadow var(--sk-dur)}
+.b-db_entry > .c-image .rate-number .item-add::before{margin: 0; color: inherit; line-height: 1}
+.b-db_entry > .c-image .rate-number .item-add:hover{background: var(--sk-action); box-shadow: var(--sk-shadow-2); scale: 1.08}
+.b-db_entry > .c-image .rate-number .item-add:active{scale: .94}
+.b-db_entry > .c-image .rate-show .b-rate{align-items: center; gap: 2px}
+.b-db_entry > .c-image .b-rate .stars{font-size: 37px; line-height: 1.15}
+.b-db_entry > .c-image .b-rate .text-score{justify-content: center; height: 30px}
+.b-db_entry > .c-image .b-rate .text-score .score-value{font-size: 24px; line-height: 30px}
+.b-db_entry > .c-image .b-rate .text-score .score-notice{font-size: 13px; line-height: 30px}
+.b-db_entry > .c-image .b-rate .text-score:has(> .score-0)::before{content: "Ваша оценка"; font-family: var(--sk-font); color: var(--sk-ink-3); font-size: 13px; line-height: 30px}
+[data-locale="en"] .b-db_entry > .c-image .b-rate .text-score:has(> .score-0)::before{content: "Your score"}
+.b-db_entry > .c-image .b-rate .text-score > .score-0, .b-db_entry > .c-image .b-rate .text-score > .score-0 + .score-notice{display: none}
+@media (min-width: 1600px){.b-db_entry > .c-image .b-rate .stars{font-size: 44px}
+.b-db_entry > .c-image > .b-user_rate .b-add_to_list .trigger .text{font-size: 15px}
+}
+.b-db_entry .c-description > .subheadline{margin-bottom: 14px !important}
+.b-db_entry-variant-list_item > .info .name{font-size: 15px}
+.l-content .cc:has(> .c-screenshots, > .c-videos){display: grid; gap: 26px; margin-block: 26px !important}
+.l-content .cc:has(> .c-screenshots, > .c-videos)::after{content: none}
+.l-page .l-content .cc.cc > :is(.c-screenshots, .c-videos){float: none; width: auto; min-width: 0; margin: 0 !important}
+.l-content :is(.c-screenshots, .c-videos) > .cc{display: grid;margin-bottom: 0;grid-template-columns: repeat(var(--sk-strip), minmax(0, 1fr));gap: 14px}
+.l-content .c-screenshots > .cc{--sk-strip: 5}
+.l-content .c-videos > .cc{--sk-strip: 4}
+.l-content :is(.c-screenshots, .c-videos) > .cc::after{content: none}
+.l-content .c-screenshots > .cc > .c-screenshot:nth-child(-n+5),
+.l-content .c-videos > .cc > .c-video:nth-child(-n+4){display: block !important;float: none;width: auto !important;height: auto;margin: 0 !important;aspect-ratio: 16 / 9;overflow: hidden;border-radius: var(--sk-r);background: var(--sk-tint);box-shadow: 0 2px 8px rgba(60, 28, 80, .10);transition: box-shadow var(--sk-dur)}
+.l-content .c-videos > .cc > .c-video > .video-link{display: block; width: 100%; height: 100%}
+.l-content .c-screenshots > .cc > .c-screenshot > img,
+.l-content .c-videos > .cc > .c-video > .video-link img{display: block;width: 100%;max-width: none;height: 100%;margin: 0 !important;object-fit: cover;transition: scale var(--sk-slow) var(--sk-ease)}
+.l-content .c-videos > .cc > .c-video > .name{top: auto;bottom: 8px;left: 8px;max-width: calc(100% - 76px);padding: 2px 9px;overflow: hidden;border-radius: 999px;background: rgba(48, 24, 64, .6);color: #fff;font-size: 11px;line-height: 18px;text-overflow: ellipsis;text-shadow: none;white-space: nowrap}
+@media (hover: hover) and (pointer: fine){.l-content :is(.c-screenshot, .c-video):hover{box-shadow: 0 0 0 2px rgba(190, 140, 210, .55), 0 12px 26px rgba(70, 32, 92, .20)}
+.l-content .c-screenshots .c-screenshot:hover > img, .l-content .c-videos .c-video:hover img{scale: 1.06}
+}
+@media screen and (max-width: 1023px){.l-content .c-screenshots > .cc{--sk-strip: 4}
+.l-content .c-screenshots > .cc > .c-screenshot:nth-child(5){display: none !important}
+}
+@media screen and (max-width: 767px){.l-content :is(.c-screenshots, .c-videos) > .cc{--sk-strip: 2; gap: 10px}
+}
+@media (min-width: 768px){.l-content .c-characters > .cc:not(:has(> :nth-child(5))),
+.l-content .cc-similar:not(:has(> :nth-child(5))){display: grid;grid-template-columns: repeat(3, minmax(0, 1fr));gap: 16px}
+.l-content :is(.c-characters > .cc, .cc-similar):not(:has(> :nth-child(5))):has(> :nth-child(4)){grid-template-columns: repeat(4, minmax(0, 1fr))}
+.l-content :is(.c-characters > .cc, .cc-similar):not(:has(> :nth-child(5)))::after{content: none}
+.l-content :is(.c-characters > .cc, .cc-similar):not(:has(> :nth-child(5))) > .b-catalog_entry{float: none;width: auto !important;max-width: none;margin: 0 !important;padding: 12px;border: 1px solid var(--sk-line);border-radius: var(--sk-r-l);background: var(--sk-surface);box-shadow: var(--sk-shadow-1), var(--sk-highlight)}
+.l-content :is(.c-characters > .cc, .cc-similar):not(:has(> :nth-child(5))) > .b-catalog_entry > .cover{display: grid;grid-template-columns: 96px minmax(0, 1fr);grid-template-rows: auto auto 1fr;gap: 4px 16px;align-items: start}
+.l-content :is(.c-characters > .cc, .cc-similar):not(:has(> :nth-child(5))) .cover > .image-decor{grid-row: 1 / -1}
+.l-content :is(.c-characters > .cc, .cc-similar):not(:has(> :nth-child(5))) .cover > .title{display: -webkit-box;height: auto;max-height: none;margin: 6px 0 0;overflow: hidden;font-size: 16px;font-weight: 700;line-height: 1.35;white-space: normal;-webkit-box-orient: vertical;-webkit-line-clamp: 3}
+.l-content :is(.c-characters > .cc, .cc-similar):not(:has(> :nth-child(5))) .cover > .misc{display: flex; justify-content: flex-start; gap: 4px 10px; font-size: 13px}
+}
+@media (min-width: 768px) and (max-width: 1023px){.b-db_entry > .c-image .b-rate .stars{font-size: 34px}
+.l-content :is(.c-characters > .cc, .cc-similar):not(:has(> :nth-child(5))) > .b-catalog_entry > .cover{grid-template-columns: 72px minmax(0, 1fr); column-gap: 12px}
+.l-content :is(.c-characters > .cc, .cc-similar):not(:has(> :nth-child(5))) .cover > .title{font-size: 14px}
+.l-content :is(.c-characters > .cc, .cc-similar):not(:has(> :nth-child(5))) .cover > .misc{flex-wrap: wrap}
+}
+@media (min-width: 1024px){.l-content :is(.c-characters > .cc, .cc-similar):has(> :nth-child(8)):not(:has(> :nth-child(9))){display: grid;grid-template-columns: repeat(8, minmax(0, 1fr));gap: 16px}
+.l-content :is(.c-characters > .cc, .cc-similar):has(> :nth-child(8)):not(:has(> :nth-child(9)))::after{content: none}
+.l-content :is(.c-characters > .cc, .cc-similar):has(> :nth-child(8)):not(:has(> :nth-child(9))) > .b-catalog_entry{float: none; width: auto !important; margin: 0 !important}
+}
+.b-reviews_navigation .navigation-node.is-active{flex-grow: 0}
+.b-reviews_navigation .review-controls{margin-top: 14px}
 .p-animes_collection .cc-entries,
 .p-mangas_collection .cc-entries,
 .p-ranobe_collection .cc-entries,
@@ -1265,7 +1377,7 @@ body .b-link_button::before, body .b-link_button::after{color: inherit !importan
 #pages_ongoings .b-options-floated.for-headline{position: static; float: none; text-align: right}
 }
 .p-recommendations .reco{color: var(--sk-ink); max-width: 1080px}
-.p-recommendations .reco .reco-hero{background: linear-gradient(110deg, #552c79e8, #88426daf), url(https://raw.githubusercontent.com/andrey03410/shiki-irodori/v2.2.1/assets/sakura-bg.jpg) center 22% / cover;border-radius: var(--sk-r-xl);box-shadow: var(--sk-shadow-2)}
+.p-recommendations .reco .reco-hero{background: linear-gradient(110deg, #552c79e8, #88426daf), url(https://raw.githubusercontent.com/andrey03410/shiki-irodori/v2.3.0/assets/sakura-bg.jpg) center 22% / cover;border-radius: var(--sk-r-xl);box-shadow: var(--sk-shadow-2)}
 .p-recommendations .reco .reco-hero-sub{color: white; opacity: 1}
 .p-recommendations .reco :is(.reco-chip,.reco-shake,.reco-legend-item){background: var(--sk-surface-strong);border: 1px solid var(--sk-line);color: var(--sk-ink-2);box-shadow: var(--sk-shadow-1)}
 .p-recommendations .reco .reco-chip.is-active, .p-recommendations .reco .reco-badge.is-model{background: var(--sk-action);box-shadow: 0 4px 10px #833d7024;color: #fff}

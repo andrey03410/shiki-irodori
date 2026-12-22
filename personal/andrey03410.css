@@ -46,8 +46,8 @@
   }
 }
 
-/* Own messages in dialogs get a soft lilac tint */
+/* Own messages in dialogs get a soft tint of the current theme */
 .b-message[data-user_nickname="andrey03410"] {
-  border-color: rgba(144, 100, 182, .18);
-  background: rgba(241, 231, 248, .82);
+  border-color: var(--sk-line-strong);
+  background: var(--sk-plum-soft);
 }

@@ -262,8 +262,9 @@
 .b-lang_trigger span { border-radius: var(--sk-r-xs); background: var(--sk-tint); color: var(--sk-plum); }
 .contest_winners .winner { border-radius: var(--sk-r-xs); }
 
-/* Related / chronology / franchise rows */
-.b-db_entry-variant-list_item {
+/* Related / chronology / franchise rows. The site strips the padding of the
+   first row, :nth-child(n) keeps every row equal. */
+.b-db_entry-variant-list_item:nth-child(n) {
   display: grid;
   grid-template-columns: 64px minmax(0, 1fr);
   gap: 14px;
@@ -458,3 +459,207 @@ body .b-link_button::before, body .b-link_button::after { color: inherit !import
   .b-db_entry .c-description :is(.c-characters,.c-works) { row-gap: 16px; }
   .b-db_entry-variant-list_item .info .line .value { overflow-wrap: anywhere; }
 }
+
+/* --- Title page ---------------------------------------------------------- */
+/* Poster, toolbar and "my rate" share one width. */
+.b-db_entry > .c-image .b-db_entry-poster { width: 100%; }
+.b-db_entry > .c-image > .b-user_rate { width: auto; max-width: none; margin-inline: 0; }
+@media (min-width: 768px) {
+  .b-db_entry > .c-image > .b-user_rate:has(.rate-show) { padding: 14px 16px 8px; }
+  .b-db_entry > .c-image > .b-user_rate .b-add_to_list .trigger .text { font-size: 14px; }
+}
+/* Counter rows: label on the left, a large number and "+" on the right.
+   Manga has two of them, dense flow pairs every number with its label. */
+.b-db_entry > .c-image .rate-show {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-auto-flow: row dense;
+  align-items: center;
+  gap: 6px 10px;
+  margin-top: 14px;
+}
+.b-db_entry > .c-image .rate-show > * { grid-column: 1; margin: 0; }
+.b-db_entry > .c-image .rate-show > .b-rate { grid-column: 1 / -1; margin-top: 8px; padding-top: 12px; border-top: 1px solid var(--sk-line); }
+.b-db_entry > .c-image .rate-show > .rate-number {
+  display: flex;
+  align-items: baseline;
+  grid-column: 2;
+  float: none;
+  color: var(--sk-ink-4);
+  font-size: 17px;
+  font-variant-numeric: tabular-nums;
+  line-height: 36px;
+}
+.b-db_entry > .c-image .rate-number .current-episodes { color: var(--sk-plum-deep); font-size: 30px; font-weight: 800; letter-spacing: -.02em; }
+.b-db_entry > .c-image .rate-number .b-separator { margin: 0 5px; }
+.b-db_entry > .c-image .rate-number .item-add {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  align-self: center;
+  flex: none;
+  width: 34px;
+  height: 34px;
+  margin-left: 12px;
+  border-radius: 50%;
+  background: var(--sk-action);
+  color: var(--paint-button-ink);
+  font-size: 16px;
+  line-height: 1;
+  box-shadow: var(--sk-shadow-1);
+  transition: scale var(--sk-dur) var(--sk-ease), box-shadow var(--sk-dur);
+}
+.b-db_entry > .c-image .rate-number .item-add::before { margin: 0; color: inherit; line-height: 1; }
+.b-db_entry > .c-image .rate-number .item-add:hover { background: var(--sk-action); box-shadow: var(--sk-shadow-2); scale: 1.08; }
+.b-db_entry > .c-image .rate-number .item-add:active { scale: .94; }
+.b-db_entry > .c-image .rate-show .b-rate { align-items: center; gap: 2px; }
+.b-db_entry > .c-image .b-rate .stars { font-size: 37px; line-height: 1.15; }
+.b-db_entry > .c-image .b-rate .text-score { justify-content: center; height: 30px; }
+.b-db_entry > .c-image .b-rate .text-score .score-value { font-size: 24px; line-height: 30px; }
+.b-db_entry > .c-image .b-rate .text-score .score-notice { font-size: 13px; line-height: 30px; }
+/* Without a score the caption row would stay empty. */
+.b-db_entry > .c-image .b-rate .text-score:has(> .score-0)::before { content: "Ваша оценка"; font-family: var(--sk-font); color: var(--sk-ink-3); font-size: 13px; line-height: 30px; }
+[data-locale="en"] .b-db_entry > .c-image .b-rate .text-score:has(> .score-0)::before { content: "Your score"; }
+.b-db_entry > .c-image .b-rate .text-score > .score-0, .b-db_entry > .c-image .b-rate .text-score > .score-0 + .score-notice { display: none; }
+@media (min-width: 1600px) {
+  .b-db_entry > .c-image .b-rate .stars { font-size: 44px; }
+  .b-db_entry > .c-image > .b-user_rate .b-add_to_list .trigger .text { font-size: 15px; }
+}
+
+.b-db_entry .c-description > .subheadline { margin-bottom: 14px !important; }
+.b-db_entry-variant-list_item > .info .name { font-size: 15px; }
+
+/* Frames and videos: one film strip each instead of thumbnails floating in
+   wide cells. Frames come 332 px wide, five in a row keep them sharp. */
+.l-content .cc:has(> .c-screenshots, > .c-videos) { display: grid; gap: 26px; margin-block: 26px !important; }
+.l-content .cc:has(> .c-screenshots, > .c-videos)::after { content: none; }
+.l-page .l-content .cc.cc > :is(.c-screenshots, .c-videos) { float: none; width: auto; min-width: 0; margin: 0 !important; }
+.l-content :is(.c-screenshots, .c-videos) > .cc {
+  display: grid;
+  margin-bottom: 0;
+  grid-template-columns: repeat(var(--sk-strip), minmax(0, 1fr));
+  gap: 14px;
+}
+.l-content .c-screenshots > .cc { --sk-strip: 5; }
+.l-content .c-videos > .cc { --sk-strip: 4; }
+.l-content :is(.c-screenshots, .c-videos) > .cc::after { content: none; }
+.l-content .c-screenshots > .cc > .c-screenshot:nth-child(-n+5),
+.l-content .c-videos > .cc > .c-video:nth-child(-n+4) {
+  display: block !important;
+  float: none;
+  width: auto !important;
+  height: auto;
+  margin: 0 !important;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border-radius: var(--sk-r);
+  background: var(--sk-tint);
+  box-shadow: var(--paint-poster-shadow);
+  transition: box-shadow var(--sk-dur);
+}
+.l-content .c-videos > .cc > .c-video > .video-link { display: block; width: 100%; height: 100%; }
+.l-content .c-screenshots > .cc > .c-screenshot > img,
+.l-content .c-videos > .cc > .c-video > .video-link img {
+  display: block;
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  margin: 0 !important;
+  object-fit: cover;
+  transition: scale var(--sk-slow) var(--sk-ease);
+}
+.l-content .c-videos > .cc > .c-video > .name {
+  top: auto;
+  bottom: 8px;
+  left: 8px;
+  max-width: calc(100% - 76px);
+  padding: 2px 9px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: var(--paint-cover-mask);
+  color: var(--paint-poster-ink);
+  font-size: 11px;
+  line-height: 18px;
+  text-overflow: ellipsis;
+  text-shadow: none;
+  white-space: nowrap;
+}
+@media (hover: hover) and (pointer: fine) {
+  .l-content :is(.c-screenshot, .c-video):hover { box-shadow: var(--paint-poster-hover-shadow); }
+  .l-content .c-screenshots .c-screenshot:hover > img, .l-content .c-videos .c-video:hover img { scale: 1.06; }
+}
+@media screen and (max-width: 1023px) {
+  .l-content .c-screenshots > .cc { --sk-strip: 4; }
+  .l-content .c-screenshots > .cc > .c-screenshot:nth-child(5) { display: none !important; }
+}
+@media screen and (max-width: 767px) {
+  .l-content :is(.c-screenshots, .c-videos) > .cc { --sk-strip: 2; gap: 10px; }
+}
+
+/* Few characters or similar titles: wide cards fill the row, seven narrow
+   columns would leave most of it empty. */
+@media (min-width: 768px) {
+  .l-content .c-characters > .cc:not(:has(> :nth-child(5))),
+  .l-content .cc-similar:not(:has(> :nth-child(5))) {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+  }
+  .l-content :is(.c-characters > .cc, .cc-similar):not(:has(> :nth-child(5))):has(> :nth-child(4)) { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .l-content :is(.c-characters > .cc, .cc-similar):not(:has(> :nth-child(5)))::after { content: none; }
+  .l-content :is(.c-characters > .cc, .cc-similar):not(:has(> :nth-child(5))) > .b-catalog_entry {
+    float: none;
+    width: auto !important;
+    max-width: none;
+    margin: 0 !important;
+    padding: 12px;
+    border: 1px solid var(--sk-line);
+    border-radius: var(--sk-r-l);
+    background: var(--sk-surface);
+    box-shadow: var(--sk-shadow-1), var(--sk-highlight);
+  }
+  .l-content :is(.c-characters > .cc, .cc-similar):not(:has(> :nth-child(5))) > .b-catalog_entry > .cover {
+    display: grid;
+    grid-template-columns: 96px minmax(0, 1fr);
+    grid-template-rows: auto auto 1fr;
+    gap: 4px 16px;
+    align-items: start;
+  }
+  .l-content :is(.c-characters > .cc, .cc-similar):not(:has(> :nth-child(5))) .cover > .image-decor { grid-row: 1 / -1; }
+  .l-content :is(.c-characters > .cc, .cc-similar):not(:has(> :nth-child(5))) .cover > .title {
+    display: -webkit-box;
+    height: auto;
+    max-height: none;
+    margin: 6px 0 0;
+    overflow: hidden;
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 1.35;
+    white-space: normal;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 3;
+  }
+  .l-content :is(.c-characters > .cc, .cc-similar):not(:has(> :nth-child(5))) .cover > .misc { display: flex; justify-content: flex-start; gap: 4px 10px; font-size: 13px; }
+}
+
+@media (min-width: 768px) and (max-width: 1023px) {
+  .b-db_entry > .c-image .b-rate .stars { font-size: 34px; }
+  .l-content :is(.c-characters > .cc, .cc-similar):not(:has(> :nth-child(5))) > .b-catalog_entry > .cover { grid-template-columns: 72px minmax(0, 1fr); column-gap: 12px; }
+  .l-content :is(.c-characters > .cc, .cc-similar):not(:has(> :nth-child(5))) .cover > .title { font-size: 14px; }
+  .l-content :is(.c-characters > .cc, .cc-similar):not(:has(> :nth-child(5))) .cover > .misc { flex-wrap: wrap; }
+}
+
+/* Eight would leave one alone on the second row. */
+@media (min-width: 1024px) {
+  .l-content :is(.c-characters > .cc, .cc-similar):has(> :nth-child(8)):not(:has(> :nth-child(9))) {
+    display: grid;
+    grid-template-columns: repeat(8, minmax(0, 1fr));
+    gap: 16px;
+  }
+  .l-content :is(.c-characters > .cc, .cc-similar):has(> :nth-child(8)):not(:has(> :nth-child(9)))::after { content: none; }
+  .l-content :is(.c-characters > .cc, .cc-similar):has(> :nth-child(8)):not(:has(> :nth-child(9))) > .b-catalog_entry { float: none; width: auto !important; margin: 0 !important; }
+}
+
+/* Reviews: tabs keep their own width, buttons get air */
+.b-reviews_navigation .navigation-node.is-active { flex-grow: 0; }
+.b-reviews_navigation .review-controls { margin-top: 14px; }
