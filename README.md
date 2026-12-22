@@ -22,19 +22,19 @@
 Yuki:
 
 ```css
-@import url("https://raw.githubusercontent.com/andrey03410/shiki-irodori/v2.2.0/dist/yuki.css");
+@import url("https://raw.githubusercontent.com/andrey03410/shiki-irodori/v2.2.1/dist/yuki.css");
 ```
 
 Sakura:
 
 ```css
-@import url("https://raw.githubusercontent.com/andrey03410/shiki-irodori/v2.2.0/dist/sakura.css");
+@import url("https://raw.githubusercontent.com/andrey03410/shiki-irodori/v2.2.1/dist/sakura.css");
 ```
 
 Для анимированных значков франшиз добавьте ниже ещё одну строку. Это личное дополнение можно пропустить.
 
 ```css
-@import url("https://raw.githubusercontent.com/andrey03410/shiki-irodori/v2.2.0/dist/andrey03410.css");
+@import url("https://raw.githubusercontent.com/andrey03410/shiki-irodori/v2.2.1/dist/andrey03410.css");
 ```
 
 Сохраните настройки. При обновлении замените версию в ссылках и сохраните снова. [Как сайт обрабатывает стиль](.ai/map/shikimori.md).
