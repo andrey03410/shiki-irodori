@@ -2,9 +2,9 @@
 id: "01"
 title: Общее ядро и перенос Sakura
 track: tech
-stage: build
+stage: review
 branch: codex/01-theme-core
-pr:
+pr: https://github.com/andrey03410/shikimori-sakura/pull/1
 started: 2026-12-22
 merged:
 ---
@@ -17,7 +17,7 @@ merged:
 - [x] [Технические решения](tech.md)
 - [x] [План](plan.md)
 - [x] [Реализация и проверка](verify.md)
-- [ ] PR на проверке
+- [x] [PR на проверке](https://github.com/andrey03410/shikimori-sakura/pull/1)
 - [ ] Принято и влито
 
 ## Хвосты
