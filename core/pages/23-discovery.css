@@ -127,6 +127,15 @@
   color: var(--sk-ink-2);
   box-shadow: var(--sk-shadow-1);
 }
+.p-recommendations .reco .reco-login {
+  background: var(--sk-panel);
+  border: 1px solid var(--sk-line);
+  border-radius: var(--sk-r-l);
+  box-shadow: var(--sk-shadow-1);
+  color: var(--sk-ink-2);
+}
+.p-recommendations .reco .reco-login :is(h2, p) { color: inherit; }
+.p-recommendations .reco .reco-btn-primary { background: var(--sk-action); color: var(--paint-reco-active-ink); box-shadow: var(--paint-reco-shadow); }
 .p-recommendations .reco .reco-chip.is-active, .p-recommendations .reco .reco-badge.is-model {
   background: var(--sk-action);
   box-shadow: var(--paint-reco-shadow);
@@ -163,3 +172,4 @@
   .p-recommendations .reco .reco-chip { flex: none; }
   .p-recommendations .reco .reco-genres { margin-bottom: 10px; }
 }
+#dashboards_show .f-user .devise { background: none; }

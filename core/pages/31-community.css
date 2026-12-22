@@ -194,7 +194,7 @@ body .b-clubs .b-club.detailed:hover { border-color: var(--sk-line-strong); back
 .l-page .b-hot_topics-v2 > a { flex: 0 0 auto; max-width: 240px; height: 32px; background: var(--sk-mist); }
 .l-page .b-hot_topics-v2 > a:hover { background: var(--sk-tint-2); }
 .l-page .b-topic .body { overflow-wrap: anywhere; }
-.l-page .b-comment .body .b-quote, .l-page .b-topic .body .b-quote {
+.l-page .b-comment .body .b-quote, .l-page .b-topic .body .b-quote, .l-page .b-quote-v2 {
   background: var(--paint-quote);
   border-inline-start: 3px solid var(--sk-lilac);
   border-radius: 0 10px 10px 0;
