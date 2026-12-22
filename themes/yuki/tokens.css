@@ -1,0 +1,77 @@
+/* ==========================================================================
+   Shiki Irodori · Yuki {{VERSION}} — design tokens
+   Snow white + turquoise, refracting ice glass, quiet springy motion.
+   Accent names (plum, sakura, lilac) come from the core contract: here they
+   hold deep turquoise, glacier and frost.
+   ========================================================================== */
+:root {
+  /* Ink */
+  --sk-ink: #17363f;
+  --sk-ink-2: #36545d;
+  --sk-ink-3: #48656e;
+  --sk-ink-4: #4f6c75;
+
+  /* Accent: deep water → glacier */
+  --sk-plum: #0f7886;
+  --sk-plum-deep: #0d6472;
+  --sk-sakura: #3fb3c2;
+  --sk-lilac: #8fcbd6;
+  --sk-grad: linear-gradient(100deg, #0f7886 0%, #2f7fb0 100%);
+  --sk-grad-soft: linear-gradient(100deg, rgba(143, 216, 226, .36), rgba(160, 200, 240, .32));
+  --sk-link: #0b7180;
+  --sk-link-hover: #0a5a8a;
+
+  /* Surfaces */
+  --sk-page: rgba(246, 252, 254, .70);
+  --sk-surface: rgba(255, 255, 255, .72);
+  --sk-surface-strong: rgba(255, 255, 255, .92);
+  --sk-surface-sunk: rgba(228, 244, 248, .70);
+  --sk-tint: #e6f5f7;
+  --sk-tint-2: #daf0f4;
+  --sk-line: rgba(20, 98, 114, .13);
+  --sk-line-strong: rgba(20, 98, 114, .26);
+  --sk-highlight: inset 0 1px 0 #fff, inset 0 -14px 24px -22px rgba(63, 179, 194, .85);
+
+  /* Statuses keep their own hues so a list still reads at a glance. */
+  --sk-mint: #3fa37d;      --sk-mint-soft: #e1f4ec;   --sk-mint-ink: #1b7356;
+  --sk-sky: #6f9be0;       --sk-sky-soft: #e6effb;    --sk-sky-ink: #2f62ad;
+  --sk-honey: #d9a243;     --sk-honey-soft: #fbf2de;  --sk-honey-ink: #865c14;
+  --sk-coral: #df7487;     --sk-coral-soft: #fcebee;  --sk-coral-ink: #a93e55;
+  --sk-plum-soft: #daf1f4; --sk-plum-ink: #0d6472;
+
+  --sk-watching: var(--sk-mint);
+  --sk-completed: #1f8f9e;
+  --sk-planned: var(--sk-sky);
+  --sk-on-hold: var(--sk-honey);
+  --sk-dropped: var(--sk-coral);
+
+  /* Shape & depth */
+  --sk-r-xs: 8px;
+  --sk-r-s: 12px;
+  --sk-r: 16px;
+  --sk-r-l: 22px;
+  --sk-r-xl: 30px;
+  --sk-shadow-1: 0 1px 2px rgba(12, 58, 70, .04), 0 5px 16px rgba(12, 58, 70, .06);
+  --sk-shadow-2: 0 2px 6px rgba(12, 58, 70, .06), 0 16px 38px rgba(12, 58, 70, .14);
+  --sk-shadow-page: 0 30px 80px rgba(12, 62, 76, .20), 0 2px 10px rgba(12, 62, 76, .05);
+  --sk-ring: 0 0 0 3px rgba(63, 179, 194, .30);
+
+  /* Motion */
+  --sk-ease: cubic-bezier(.2, .8, .2, 1);
+  --sk-fast: .18s;
+  --sk-dur: .28s;
+  --sk-slow: .55s;
+
+  /* Type */
+  --sk-font: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI Variable Text", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --sk-gap: 20px;
+}
+
+/* Width follows the content. The header uses the same measure. */
+:root {
+  --sk-version: "{{VERSION}}";
+  --sk-measure: clamp(1320px, 82vw, 1640px);
+  --sk-panel: linear-gradient(135deg, rgba(255, 255, 255, .90), rgba(240, 250, 253, .70));
+  --sk-action: linear-gradient(110deg, #0d6f7d, #1f6fa3);
+  --sk-mist: linear-gradient(110deg, #eef9fb, #f7fdff 65%, #ebf3fc);
+}
