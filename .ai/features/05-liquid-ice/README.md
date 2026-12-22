@@ -2,11 +2,11 @@
 id: "05"
 title: Жидкий лёд
 track: product
-stage: review
+stage: merged
 branch: codex/05-liquid-ice
-pr:
+pr: https://github.com/andrey03410/shiki-irodori/pull/6
 started: 2026-12-22
-merged:
+merged: 2026-12-22
 ---
 
 # 05 · Жидкий лёд
@@ -17,5 +17,5 @@ merged:
 - [x] [Продукт](product.md)
 - [x] [Техника и план](tech.md)
 - [x] [Реализация и проверка](verify.md)
-- [ ] PR
-- [ ] Подключение профиля
+- [x] [PR 6](https://github.com/andrey03410/shiki-irodori/pull/6)
+- [x] Подключение профиля
