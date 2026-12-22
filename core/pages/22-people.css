@@ -1,0 +1,111 @@
+/* Pair the cast with the work. Multi-role credits stay grouped by the site. */
+#people_roles .l-content {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(min(420px,100%),1fr));
+  gap: 14px;
+  align-content: start;
+}
+#people_roles .l-content > :not(.c-role) { grid-column: 1/-1; }
+#people_roles .l-content > .b-options-floated { position: static; text-align: right; margin: 0; }
+#people_roles .l-content .c-role {
+  display: grid;
+  grid-template-columns: minmax(0,1fr) minmax(0,1.35fr);
+  gap: 12px;
+  margin: 0;
+  padding: 14px;
+  min-width: 0;
+  border: 1px solid var(--sk-line);
+  border-radius: var(--sk-r-l);
+  background: var(--sk-panel);
+  box-shadow: var(--sk-shadow-1);
+  transition: box-shadow var(--sk-dur), border-color var(--sk-dur);
+}
+#people_roles .c-role:is(:hover,:focus-within) { box-shadow: var(--sk-shadow-2); border-color: var(--sk-lilac); }
+#people_roles .c-role > :is(.c-characters,.c-animes) {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(min(92px,100%),1fr));
+  gap: 12px 8px;
+  align-content: start;
+  float: none;
+  width: auto !important;
+  min-width: 0;
+  margin: 0;
+}
+#people_roles .c-role > .c-animes { padding-left: 12px; border-left: 1px solid var(--sk-line); }
+#people_roles .c-role::before, #people_roles .l-content::after, #people_roles .c-role::after, #people_roles .c-role > div::after { display: none; }
+#people_roles .c-role > div > .b-catalog_entry {
+  display: block !important;
+  float: none;
+  width: 100% !important;
+  max-width: 116px;
+  min-width: 0;
+  margin: 0 !important;
+  justify-self: center;
+}
+:is(#people_index,#characters_index,#characters_seyu,#people_works) :is(.b-search-results,.l-content .cc-5,.l-content .cc-6,.l-content .cc-8):has(> .b-catalog_entry),
+.b-db_entry .c-description :is(.c-characters,.c-works) {
+  display: grid;
+  grid-template-columns: repeat(auto-fill,minmax(min(132px,100%),1fr));
+  gap: 18px 14px;
+}
+.b-db_entry .c-description :is(.c-characters,.c-works) { grid-template-columns: repeat(6,minmax(0,1fr)); }
+:is(#people_index,#characters_index,#characters_seyu,#people_works) :is(.b-search-results,.cc-5,.cc-6,.cc-8) > .b-catalog_entry,
+.b-db_entry .c-description :is(.c-characters,.c-works) > .b-catalog_entry {
+  box-sizing: border-box;
+  float: none;
+  min-width: 0;
+  width: auto !important;
+  margin: 0 !important;
+}
+:is(#people_index,#characters_index,#people_works,#characters_seyu) .l-content .b-catalog_entry,
+:is(#people_index,#characters_index) .b-search-results > .b-catalog_entry {
+  padding: 8px;
+  border: 1px solid var(--sk-line);
+  border-radius: var(--sk-r);
+  background: var(--sk-panel);
+  box-shadow: var(--sk-shadow-1);
+}
+:is(#people_roles,#people_index,#people_works,#characters_seyu) .l-content .cover .title,
+.b-db_entry .c-description .cover .title, #people_index .b-search-results .cover .title {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  line-height: 1.4;
+  height: auto;
+}
+#people_works .image-decor .collection_score { inset: 6px auto auto 6px; }
+#people_works .image-decor .text { background: var(--paint-role-mask); padding: 6px; line-height: 1.35; }
+#studios_index .l-page .block:has(> .studio) {
+  display: grid;
+  grid-template-columns: repeat(auto-fill,minmax(min(330px,100%),1fr));
+  gap: 14px;
+}
+#studios_index .l-page .block .studio {
+  display: grid;
+  grid-template-columns: minmax(0,1fr) 32%;
+  gap: 3px 12px;
+  align-content: center;
+  min-width: 0;
+  margin: 0;
+  padding: 16px;
+  border: 1px solid var(--sk-line);
+  border-radius: var(--sk-r);
+  background: var(--sk-panel);
+  box-shadow: var(--sk-shadow-1);
+}
+#studios_index .studio a:has(img) { grid-column: 2; grid-row: 1/4; align-self: center; }
+#studios_index .studio a img.logo { width: 100%; max-height: 60px; object-fit: contain; mix-blend-mode: multiply; }
+#studios_index .studio :is(.name,.years,.animes) { grid-column: 1; margin: 0; overflow-wrap: anywhere; }
+#studios_index .studio .name { font-size: 15px; font-weight: 700; }
+@media (max-width: 767px) {
+  #people_roles .l-content .c-role { grid-template-columns: minmax(0,1fr) minmax(0,1.2fr); gap: 9px; padding: 10px; }
+  #people_roles .c-role > .c-animes { padding-left: 9px; }
+  #people_roles .c-role > div > .b-catalog_entry { max-width: 100px; }
+  #people_roles .c-role > div { max-height: 320px; overflow-y: auto; }
+  .b-db_entry .c-description :is(.c-characters,.c-works) { grid-template-columns: repeat(3,minmax(0,1fr)); gap: 16px 9px; }
+  :is(#people_index,#characters_index) .l-page .b-search-results:has(> .b-catalog_entry) { grid-template-columns: repeat(3,minmax(0,1fr)); gap: 10px 6px; }
+  :is(#people_index,#characters_index) .b-search-results > .b-catalog_entry { padding: 5px; }
+  #people_roles .c-role .cover .misc { flex-wrap: wrap; }
+}

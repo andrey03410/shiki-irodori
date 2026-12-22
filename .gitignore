@@ -1,2 +1,5 @@
 __pycache__/
 .DS_Store
+
+storage/
+.claude/settings.local.json

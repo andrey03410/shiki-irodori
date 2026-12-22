@@ -1,0 +1,630 @@
+/* ==========================================================================
+   Shared components — used by both of Shikimori's frontends
+   ========================================================================== */
+
+/* --- Section titles: quiet "eyebrow" labels with an accent mark ---------- */
+.headline, .midheadline, .subheadline {
+  position: relative;
+  min-height: 0;
+  padding: 0 0 10px 18px;
+  margin-bottom: 14px;
+  border: 0;
+  border-bottom: 1px solid var(--sk-line);
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+  color: var(--sk-ink-2);
+  font-size: 12px;
+  font-weight: 750;
+  line-height: 1.5;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+}
+.headline::before, .midheadline::before, .subheadline::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: .5em;
+  width: 10px;
+  height: 3px;
+  border-radius: 3px;
+  background: var(--sk-grad);
+}
+.headline > a, .midheadline > a, .subheadline > a { color: var(--sk-ink-2); text-decoration: none; }
+.headline > a:hover, .midheadline > a:hover, .subheadline > a:hover { color: var(--sk-link-hover); }
+.headline > a::before, .midheadline > a::before, .subheadline > a::before { color: var(--sk-lilac); transition: transform var(--sk-dur) var(--sk-ease), color var(--sk-fast); }
+.subheadline > a:hover::before { color: var(--sk-sakura); transform: translateX(2px); }
+.subheadline .count, .subheadline > a .count {
+  display: inline-block;
+  margin-left: 6px;
+  padding: 1px 7px;
+  border-radius: 999px;
+  background: var(--sk-tint);
+  color: var(--sk-ink-3);
+  font-size: 10px;
+  letter-spacing: 0;
+}
+/* Old preset left coloured side-bars on a few headings */
+h2.headline.blue.m10, h2.subheadline.orange.m10, h2.subheadline.green.m10 { border-left: 0; font-size: 12px; }
+
+.b-options-floated { color: var(--sk-ink-4); font-size: 11px; }
+.b-options-floated a { color: var(--sk-ink-3); }
+.b-options-floated a:hover { color: var(--sk-link-hover); }
+/* The site marks the current option in orange; keep it in the palette */
+body .b-options-floated .selected, body .b-options-floated .link.selected { color: var(--sk-plum-deep) !important; font-weight: 650; }
+body .b-list_switchers .switcher { color: var(--sk-ink-3) !important; }
+body .b-list_switchers .switcher.selected { color: var(--sk-plum) !important; }
+
+/* --- Buttons ------------------------------------------------------------ */
+.b-button, .b-form input[type=submit], input[type=submit].b-button, .b-forums .create-topic {
+  border: 0;
+  border-radius: var(--sk-r-s);
+  background: var(--sk-grad);
+  color: var(--paint-button-ink);
+  box-shadow: var(--paint-button-shadow);
+  transition: filter var(--sk-fast) ease, box-shadow var(--sk-dur) ease, transform var(--sk-fast) ease;
+}
+.b-button:hover, .b-form input[type=submit]:hover, .b-forums .create-topic:hover {
+  filter: brightness(1.06) saturate(1.05);
+  box-shadow: var(--paint-button-hover-shadow);
+}
+.b-button:active, .b-form input[type=submit]:active { transform: translateY(1px); filter: brightness(.97); }
+.b-button.cancel, .b-button.secondary {
+  background: var(--sk-tint);
+  color: var(--sk-plum);
+  box-shadow: none;
+}
+
+/* --- Inputs ------------------------------------------------------------- */
+.l-page input[type=text], .l-page input[type=search], .l-page input[type=email],
+.l-page input[type=password], .l-page input[type=number], .l-page input[type=url],
+.l-page select, .l-page textarea, .b-shiki_editor .body .editor textarea {
+  border: 1px solid var(--sk-line-strong);
+  border-radius: var(--sk-r-s);
+  background-color: var(--paint-input);
+  color: var(--sk-ink);
+  transition: border-color var(--sk-fast) ease, box-shadow var(--sk-dur) ease, background-color var(--sk-fast) ease;
+}
+.l-page input:focus, .l-page select:focus, .l-page textarea:focus,
+.b-shiki_editor .body .editor textarea:focus {
+  border-color: var(--paint-input-focus-line);
+  background-color: var(--paint-input-focus);
+  box-shadow: var(--sk-ring);
+  outline: none;
+}
+.l-page input::placeholder, .l-page textarea::placeholder { color: var(--sk-ink-4); }
+.l-page input[type=checkbox], .l-page input[type=radio] { accent-color: var(--sk-plum); }
+.b-collection_search .field input {
+  width: 100%;
+  box-sizing: border-box;
+  height: 44px;
+  padding: 0 40px 0 16px;
+  border-radius: var(--sk-r);
+  background: var(--sk-surface-strong);
+  box-shadow: var(--sk-shadow-1);
+}
+
+/* --- Comment editor ----------------------------------------------------- */
+.b-shiki_editor {
+  padding: 14px;
+  border: 1px solid var(--sk-line);
+  border-radius: var(--sk-r-l);
+  background: var(--sk-surface);
+}
+.b-shiki_editor .editor-controls .b-tooltipped, aside.buttons .editor-controls .b-tooltipped {
+  border: 1px solid transparent;
+  border-radius: var(--sk-r-xs);
+  background: transparent;
+  color: var(--sk-ink-3);
+}
+.b-shiki_editor .editor-controls .b-tooltipped:hover, aside.buttons .editor-controls .b-tooltipped:hover {
+  border-color: var(--sk-line);
+  background: var(--sk-tint) !important;
+  color: var(--sk-plum);
+}
+
+/* --- Tags & chips ------------------------------------------------------- */
+/* Genre / kind / year tags. The site gives linked tags a blue dashed
+   underline and changes their margins on hover (the row jumps), so both
+   states are pinned to the same box. */
+body .b-tag, body .b-tag[href], body .b-tag[href]:hover, body .b-tag.active[href] {
+  display: inline-flex;
+  align-items: center;
+  box-sizing: border-box;
+  height: 24px;
+  margin: 2px 4px 2px 0;
+  padding: 0 10px;
+  border: 1px solid var(--sk-line);
+  border-radius: 999px;
+  background: var(--paint-tag);
+  color: var(--sk-ink-2);
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0;
+  line-height: 1;
+  text-decoration: none;
+  vertical-align: middle;
+  white-space: nowrap;
+  transition: background-color var(--sk-fast) ease, border-color var(--sk-fast) ease, color var(--sk-fast) ease;
+}
+body .b-tag[href]:hover, body .b-tag.active[href] { border-color: var(--paint-tag-active-line); background: var(--sk-plum-soft); color: var(--sk-plum-ink); }
+body .b-tag[href]:active { background: var(--sk-tint-2); }
+body .b-tag[href$="/9-Ecchi"], body .b-tag[href$="/r_plus"] { border-color: var(--paint-tag-danger-line); background: var(--sk-coral-soft); color: var(--sk-coral-ink); }
+body .b-tag[href$="/12-Hentai"], body .b-tag[href$="/rx"] { border-color: var(--paint-tag-danger-hover-line); background: var(--paint-tag-danger-hover); color: var(--sk-coral-ink); }
+
+/* Status chips: ongoing / released / announced, studio, relation, review mood.
+   Soft tinted pills instead of the site's saturated blocks. Colours go
+   through variables + !important so the site's hover/active rules
+   (higher specificity) cannot repaint them. */
+body .b-anime_status_tag {
+  --c-bg: var(--sk-tint-2);
+  --c-bd: transparent;
+  --c-ink: var(--sk-ink-2);
+  display: inline-flex;
+  align-items: center;
+  box-sizing: border-box;
+  height: 22px;
+  margin: 2px 4px 2px 0;
+  padding: 0 9px;
+  border: 1px solid var(--c-bd) !important;
+  border-radius: 999px;
+  background: var(--c-bg) !important;
+  color: var(--c-ink) !important;
+  font-family: inherit;
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 0;
+  line-height: 1;
+  vertical-align: middle;
+  white-space: nowrap;
+  transition: filter var(--sk-fast) ease;
+}
+body .b-anime_status_tag:is(.released, .review-positive) { --c-bg: var(--sk-mint-soft); --c-bd: var(--paint-watching-line); --c-ink: var(--sk-mint-ink); }
+body .b-anime_status_tag:is(.ongoing, .review-neutral) { --c-bg: var(--sk-sky-soft); --c-bd: var(--paint-planned-line); --c-ink: var(--sk-sky-ink); }
+body .b-anime_status_tag:is(.anons, .news) { --c-bg: var(--sk-honey-soft); --c-bd: var(--paint-hold-line); --c-ink: var(--sk-honey-ink); }
+body .b-anime_status_tag:is(.discontinued, .review-negative, .spoilers) { --c-bg: var(--sk-coral-soft); --c-bd: var(--paint-dropped-line); --c-ink: var(--sk-coral-ink); }
+body .b-anime_status_tag:is(.paused, .contest) { --c-bg: var(--sk-plum-soft); --c-bd: var(--paint-completed-line); --c-ink: var(--sk-plum-ink); }
+body .b-anime_status_tag:is(.studio, .episode, .review) { --c-bg: var(--paint-status-default); --c-bd: var(--sk-line); --c-ink: var(--sk-ink-2); }
+body a.b-anime_status_tag[href]:hover { filter: brightness(.96) saturate(1.1); }
+
+/* --- Avatars & logos ---------------------------------------------------- */
+.b-user16 img, .b-comment > .inner header img, .b-dialog > .inner header img,
+.b-message > .inner header img, .b-comments-notifier { border-radius: 50%; }
+.b-club .logo { border-radius: var(--sk-r-s); }
+.b-user.avatar img, .b-user.named_avatar img, .b-user.avatar_fixed_margin img {
+  border-radius: 50%;
+  box-shadow: var(--paint-avatar-shadow);
+  transition: box-shadow var(--sk-dur) ease;
+}
+.b-user.avatar:hover img, .b-user.named_avatar:hover img, .b-user.avatar_fixed_margin:hover img {
+  box-shadow: var(--paint-avatar-hover-shadow);
+}
+
+/* Friends / members grids: the site cuts names to the avatar width
+   ("kostyank…"). Give each person a little more room and two lines. */
+.cc:has(> .b-user.named_avatar) {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(96px, 1fr));
+  gap: 16px 10px;
+}
+.cc:has(> .b-user.named_avatar)::before, .cc:has(> .b-user.named_avatar)::after { content: none; }
+.cc > .b-user.named_avatar {
+  display: flex; flex-direction: column; align-items: center; gap: 8px;
+  float: none; width: auto !important; min-width: 0; margin: 0 !important; text-align: center;
+}
+.cc > .b-user.named_avatar .name {
+  display: -webkit-box; max-width: 100%; overflow: hidden;
+  font-size: 12.5px; font-weight: 600; line-height: 1.3; white-space: normal; overflow-wrap: anywhere;
+  text-overflow: clip; -webkit-box-orient: vertical; -webkit-line-clamp: 2;
+}
+
+/* --- Poster cards ------------------------------------------------------- */
+.b-catalog_entry .cover .image-decor,
+.b-catalog_entry .cover .image-decor img,
+.b-catalog_entry .image-cutter { border-radius: var(--sk-r-s); }
+.b-catalog_entry .cover .image-decor {
+  overflow: hidden;
+  box-shadow: var(--paint-poster-shadow);
+  transition: box-shadow var(--sk-dur) var(--sk-ease);
+}
+.b-catalog_entry .cover img { transition: transform var(--sk-slow) var(--sk-ease); }
+.b-catalog_entry .cover .title { color: var(--sk-ink); }
+.b-catalog_entry .cover:hover .title { color: var(--sk-link-hover); }
+.b-catalog_entry .cover .misc { color: var(--sk-ink-3); }
+@media (hover: hover) and (pointer: fine) {
+  .b-catalog_entry .cover:hover .image-decor { box-shadow: var(--paint-poster-hover-shadow); }
+  .b-catalog_entry .cover:hover img { transform: scale(1.04); }
+}
+/* Old preset painted heavy black shadows around posters */
+body.p-animes_collection .b-catalog_entry .cover .image-decor,
+body.p-animes .b-catalog_entry .cover .image-decor,
+body.p-animes .b-db_entry > .c-image img { box-shadow: var(--paint-poster-alt-shadow); }
+
+/* --- Comments ----------------------------------------------------------- */
+.b-comment {
+  box-sizing: border-box;
+  margin-bottom: 10px;
+  padding: 14px 16px;
+  border: 1px solid var(--sk-line);
+  border-radius: var(--sk-r);
+  background: var(--sk-surface);
+  transition: border-color var(--sk-fast) ease, background-color var(--sk-fast) ease;
+}
+.b-comment:hover { border-color: var(--sk-line-strong); background: var(--sk-surface-strong); }
+.b-comment > .inner { min-width: 0; }
+.b-comment header .name, .b-comment header a.name { color: var(--sk-plum-deep); font-weight: 650; }
+.b-comment .body { color: var(--sk-ink-2); line-height: 1.7; overflow-wrap: anywhere; }
+.b-comment .body img { max-width: 100%; border-radius: var(--sk-r-xs); }
+.b-comment time, .b-comment .time { color: var(--sk-ink-4); font-size: 11px; }
+.b-comment.b-comment.is-new, .b-comment.unprocessed { border-color: var(--paint-marker-line); }
+.b-new_marker, .b-comment .b-new_marker, .b-topic .b-new_marker, .b-new_marker.active {
+  border: 0;
+  border-radius: 999px;
+  background: var(--paint-marker);
+  color: var(--paint-marker-ink);
+}
+/* The site paints the "новое" label itself on ::before (blue block):
+   the pill lives there */
+body .b-new_marker { background: transparent !important; }
+body .b-new_marker::before {
+  display: inline-block;
+  padding: 0 8px;
+  border: 0 !important;
+  border-radius: 999px;
+  background: var(--paint-marker) !important;
+  color: var(--paint-marker-ink) !important;
+  line-height: 18px;
+  font-family: inherit;
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: .02em;
+}
+body .b-new_marker.off::before { background: transparent !important; box-shadow: inset 0 0 0 1px var(--sk-line-strong); color: var(--sk-ink-4) !important; }
+.b-comments .comments-hider, .b-comments .comments-expander, .b-comments .comments-loader,
+.collapsed, .collapsed + .spoiler .hide-expanded {
+  border: 1px dashed var(--sk-line-strong) !important;
+  border-radius: var(--sk-r-s);
+  background: var(--sk-surface-sunk) !important;
+  color: var(--sk-plum);
+  box-shadow: none;
+}
+.b-comments .comments-hider:hover, .b-comments .comments-expander:hover, .b-comments .comments-loader:hover,
+.collapsed:hover, .collapsed + .spoiler .hide-expanded:hover {
+  border-style: solid !important;
+  background: var(--sk-tint) !important;
+  box-shadow: none;
+}
+.b-quote, blockquote {
+  padding: 10px 14px;
+  border: 0 !important;
+  border-left: 3px solid var(--sk-lilac) !important;
+  border-radius: 0 var(--sk-r-s) var(--sk-r-s) 0;
+  background: var(--sk-surface-sunk);
+  color: var(--sk-ink-2);
+}
+.b-spoiler .content, .b-spoiler_block > span { border-radius: var(--sk-r-xs); }
+.b-spoiler_block > span, .b-spoiler .label { background: var(--sk-tint); color: var(--sk-plum); }
+.b-code-v2, pre { border-radius: var(--sk-r-s); }
+
+.b-offtopic_marker::before, .b-summary_marker::before { border-radius: var(--sk-r-xs); transition: background-color var(--sk-fast), color var(--sk-fast); }
+
+/* --- Lists, menus, pagination ------------------------------------------ */
+.b-block_list li, .b-menu-line a, .p-contests .match-day .match-link { border-radius: var(--sk-r-xs); transition: background-color var(--sk-fast) ease, color var(--sk-fast) ease; }
+.b-block_list li:hover, .p-contests .match-day .match-link:hover { background: var(--sk-tint); }
+.b-block_list li.selected, .p-contests .match-day .match-link.active { background: var(--sk-tint-2); }
+
+.pagination { color: var(--sk-ink-3); font-variant-numeric: tabular-nums; }
+.pagination .link { padding: 3px 9px; border-radius: var(--sk-r-xs); color: var(--sk-link); }
+.pagination .link:hover { background: var(--sk-tint); }
+.pagination .link-current { color: var(--sk-plum-deep); font-weight: 700; }
+.pagination .disabled { color: var(--sk-ink-4); }
+
+.b-postloader {
+  box-sizing: border-box;
+  max-width: 100%;
+  margin-top: 14px;
+  padding: 11px;
+  border: 1px dashed var(--sk-line-strong);
+  border-radius: var(--sk-r-s);
+  background: var(--sk-surface-sunk);
+  color: var(--sk-plum);
+  text-align: center;
+}
+.b-postloader:hover { border-style: solid; background: var(--sk-tint); }
+
+/* Segmented switchers (list / posters etc.) */
+.b-list_switchers .switcher { border-radius: var(--sk-r-xs); color: var(--sk-ink-3); transition: background-color var(--sk-fast), color var(--sk-fast); }
+.b-list_switchers .switcher:hover { color: var(--sk-plum); background: var(--sk-tint); }
+.b-list_switchers .switcher.selected { color: var(--sk-plum-deep); background: var(--sk-tint-2); }
+
+/* Subheadline toolbar: switchers as one segmented control, and the
+   options/count that the site parks before them as a pill on the same line.
+   The site reserves room with padding sized for its tiny icons, so the
+   count used to slide under the buttons. */
+.subheadline-buttons { top: auto; right: 0; z-index: 2; margin-top: -6px; }
+.subheadline-buttons .b-list_switchers {
+  display: flex;
+  gap: 2px;
+  margin: 0;
+  padding: 3px;
+  border: 1px solid var(--sk-line);
+  border-radius: var(--sk-r-s);
+  background: var(--sk-surface-strong);
+}
+.subheadline-buttons .b-list_switchers .switcher {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  width: 28px;
+  height: 24px;
+  margin: 0 !important;
+  padding: 0;
+}
+.subheadline-buttons .b-list_switchers .switcher::before { width: auto; margin: 0; font-size: 13px; line-height: 1; }
+.subheadline-buttons .b-list_switchers .switcher::after { display: none; }
+body .b-options-floated[class*="before-buttons-"] {
+  position: absolute;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  float: none;
+  height: 24px;
+  margin: -2px 0 0;
+  padding: 0 !important;
+}
+body .b-options-floated.before-buttons-1 { right: 50px; }
+body .b-options-floated.before-buttons-2 { right: 80px; }
+body .b-options-floated.before-buttons-3 { right: 110px; }
+body .b-options-floated.before-buttons-4 { right: 140px; }
+/* A lone count ("14 / 286") reads as a pill */
+body .b-options-floated[class*="before-buttons-"] > a:only-child {
+  padding: 2px 9px;
+  border-radius: 999px;
+  background: var(--sk-tint);
+  color: var(--sk-ink-2);
+  font-size: 11.5px;
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+}
+body .b-options-floated[class*="before-buttons-"] > a:only-child:hover { background: var(--sk-tint-2); color: var(--sk-plum-ink); }
+@media screen and (max-width: 767px) {
+  body .b-options-floated[class*="before-buttons-"] { position: static; justify-content: flex-end; margin: 0 0 8px !important; }
+  .subheadline-buttons { margin-top: -4px; }
+}
+
+/* --- Tooltips ----------------------------------------------------------- */
+.tooltip-inner, .b-tooltip .inner {
+  border: 1px solid var(--sk-line);
+  border-radius: var(--sk-r);
+  background: var(--paint-tooltip);
+  box-shadow: var(--sk-shadow-2);
+  color: var(--sk-ink-2);
+}
+.tooltip-inner .close { border-radius: var(--sk-r-xs); background: var(--sk-tint); }
+
+/* --- Key/value info ----------------------------------------------------- */
+.b-entry-info .line { line-height: 1.75; }
+.b-entry-info .key { color: var(--sk-ink-3); }
+.b-entry-info .value { color: var(--sk-ink-2); }
+
+/* --- Bars & charts: s0 is the biggest value, s3 the smallest ------------ */
+.l-page .bar .bar-container .bar { border-radius: 4px; background-image: none; background-color: var(--paint-chart-base); }
+.l-page .bar .bar-container .bar.s0 { background-image: var(--paint-chart-peak); }
+.l-page .bar .bar-container .bar.s1 { background-color: var(--paint-chart-high); }
+.l-page .bar .bar-container .bar.s2 { background-color: var(--paint-chart-mid); }
+.l-page .bar .bar-container .bar.s3 { background-color: var(--paint-chart-low); }
+.l-page .bar.vertical .bar-container .bar { border-radius: 5px 5px 2px 2px; }
+.l-page .bar.vertical .bar-container .bar.s0 { background-image: var(--paint-chart-vertical); }
+.l-page .bar .bar-container .bar .value { color: var(--sk-ink-2); font-weight: 650; }
+.l-page .bar .bar-container .bar.s0 .value { color: var(--paint-chart-ink); }
+.bar .x_label, .bar.vertical .line .x_label { color: var(--sk-ink-3); font-family: inherit; }
+
+/* --- Rating stars ------------------------------------------------------- */
+.b-rate .stars.score { color: var(--paint-stars); }
+.b-rate .stars.background { color: var(--paint-stars-track); }
+.b-rate .stars.hover { color: var(--sk-sakura); }
+.b-rate .text-score .score-value { color: var(--sk-plum-deep); font-weight: 750; }
+.b-rate .text-score .score-notice { color: var(--sk-ink-3); }
+
+/* --- "Add to list" dropdown -------------------------------------------- */
+/* The site caps the trigger at 180-227px while the wrapper stays full
+   width, so any frame on the wrapper looked stretched. Here the wrapper
+   is the pill and the trigger fills it; contexts cap the wrapper. */
+body .b-add_to_list {
+  --st: var(--sk-plum);
+  --st-soft: var(--sk-plum-soft);
+  --st-ink: var(--sk-plum-ink);
+  box-sizing: border-box;
+  overflow: hidden;
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  margin-bottom: 0;
+  border: 1px solid var(--sk-line-strong);
+  border-radius: var(--sk-r-s);
+  background: var(--sk-surface-strong);
+}
+body .b-add_to_list.watching, body .b-add_to_list.rewatching { --st: var(--sk-watching); --st-soft: var(--sk-mint-soft); --st-ink: var(--sk-mint-ink); }
+body .b-add_to_list.completed { --st: var(--sk-completed); --st-soft: var(--sk-plum-soft); --st-ink: var(--sk-plum-ink); }
+body .b-add_to_list.planned { --st: var(--sk-planned); --st-soft: var(--sk-sky-soft); --st-ink: var(--sk-sky-ink); }
+body .b-add_to_list.on_hold { --st: var(--sk-on-hold); --st-soft: var(--sk-honey-soft); --st-ink: var(--sk-honey-ink); }
+body .b-add_to_list.dropped { --st: var(--sk-dropped); --st-soft: var(--sk-coral-soft); --st-ink: var(--sk-coral-ink); }
+/* Not in the list yet: neutral, inviting */
+body .b-add_to_list:has(> form > .trigger .plus) { --st: var(--sk-lilac); --st-soft: var(--paint-status-soft); --st-ink: var(--sk-plum); }
+
+body .b-add_to_list .trigger, body .b-add_to_list .option {
+  box-sizing: border-box;
+  max-width: none !important;
+  padding: 0 6px 0 10px !important;
+  border: 0 !important;
+  background: transparent !important;
+  color: var(--sk-ink-2) !important;
+  font-family: inherit;
+  font-size: 13px !important;
+  font-weight: 600;
+  line-height: 32px;
+  transition: background-color var(--sk-fast) ease;
+}
+body .b-add_to_list .trigger {
+  display: flex;
+  align-items: center;
+  min-height: 30px;
+  overflow: hidden;
+  background: var(--st-soft) !important;
+  color: var(--st-ink) !important;
+  box-shadow: inset 4px 0 0 var(--st);
+  white-space: nowrap;
+}
+body .b-add_to_list .trigger > .trigger-arrow { order: 2; flex: 0 0 auto; float: none; margin-left: auto; }
+body .b-add_to_list .trigger > :not(.trigger-arrow) { flex: 1 1 auto; min-width: 0; }
+body .b-add_to_list .trigger > .text { display: flex; align-items: center; overflow: hidden; }
+body .b-add_to_list .trigger > .text .status-name { overflow: hidden; text-overflow: ellipsis; }
+body .b-add_to_list .trigger:hover { filter: brightness(.98) saturate(1.06); }
+body .b-add_to_list .edit, body .b-add_to_list .plus { color: inherit !important; }
+body .b-add_to_list .edit-trigger { display: flex; align-items: center; min-width: 0; }
+body .b-add_to_list .edit-trigger .text { overflow: hidden; min-width: 0; text-overflow: ellipsis; white-space: nowrap; }
+body .b-add_to_list .trigger-arrow { color: var(--st-ink) !important; opacity: .6; }
+body .b-add_to_list .trigger-arrow::before { width: 22px !important; margin: 0; }
+body .b-add_to_list .trigger :is(.edit, .plus)::before { width: 22px !important; margin-right: 2px; }
+body .b-add_to_list .trigger-arrow:hover { opacity: 1; }
+body .b-add_to_list .expanded-options { border-top: 1px solid var(--sk-line); }
+body .b-add_to_list .option { font-weight: 500; }
+body .b-add_to_list .option + .option { border-top: 1px solid var(--sk-line) !important; }
+body .b-add_to_list .option:hover { background: var(--sk-tint) !important; color: var(--sk-plum-ink) !important; }
+
+/* Contexts with little room: a compact pill */
+.b-db_entry-variant-list_item .b-add_to_list,
+.b-catalog_entry-tooltip .b-add_to_list,
+.c-winner .b-add_to_list { width: auto; max-width: 240px; }
+.b-db_entry-variant-list_item .b-add_to_list .trigger,
+.b-db_entry-variant-list_item .b-add_to_list .option { font-size: 12px !important; line-height: 28px; }
+.b-review-topic .review-info .user-rate .b-add_to_list { width: auto; max-width: 180px; }
+
+/* --- Stats bar (profile / lists) --------------------------------------- */
+/* Segments: completed / planned+watching+on hold / dropped.
+   Distinct hues and a hairline gap so neighbours never merge. */
+.b-stats_bar:not(.lifetime) .bar { display: flex; overflow: hidden; border-radius: 999px; background: var(--sk-tint-2); }
+.b-stats_bar:not(.lifetime) .bar > div { flex: 0 0 auto; min-width: 0; }
+.b-stats_bar:not(.lifetime) .bar > div + div { box-shadow: var(--paint-stats-divider); }
+body .b-stats_bar:not(.lifetime) .bar .first { background: var(--paint-stats-done) !important; }
+body .b-stats_bar:not(.lifetime) .bar .second { background: var(--paint-stats-pending) !important; }
+body .b-stats_bar:not(.lifetime) .bar .third { background: var(--paint-stats-dropped) !important; }
+.b-stats_bar a.title { margin: 0; padding: 0; background: none; }
+
+/* --- Sidebars: each section is its own card ------------------------------ */
+aside.l-menu > .block,
+aside.l-menu > .b-collection-filters,
+aside.l-menu > div:not(.block) > :is(.block, .b-favoured, .b-menu-links) {
+  box-sizing: border-box;
+  margin-bottom: 16px;
+  padding: 16px 16px 14px;
+  border: 1px solid var(--sk-line);
+  border-radius: var(--sk-r-l);
+  background: var(--sk-surface);
+  box-shadow: var(--sk-shadow-1), var(--sk-highlight);
+}
+aside.l-menu .subheadline { margin-bottom: 10px; padding-bottom: 8px; font-size: 11px; }
+aside.l-menu .block .block { margin-bottom: 0; }
+
+/* Nothing-to-show notes in sidebars only add noise */
+aside.l-menu > .block:has(> .subheadline + .b-nothing_here:last-child),
+aside.l-menu > div:not(.block) > .block:has(> .subheadline + .b-nothing_here:last-child) { display: none; }
+.b-nothing_here { color: var(--sk-ink-4); }
+
+/* Section marker, quieter dividers and stronger controls */
+.l-page :is(.headline,.midheadline,.subheadline)::before {
+  width: 10px;
+  height: 9px;
+  top: .32em;
+  border-radius: var(--paint-heading-shape);
+  background: var(--paint-heading-mark);
+  box-shadow: var(--paint-heading-shadow);
+}
+.l-page :is(.headline,.midheadline,.subheadline) { letter-spacing: .075em; border-bottom-color: var(--sk-line); }
+.l-page :is(.headline,.subheadline) > a { text-decoration: none; }
+.l-page .b-form input[type=submit], .l-page .b-button:not(.cancel,.secondary) {
+  min-height: 36px;
+  padding-inline: 16px;
+  background: var(--sk-action);
+  color: var(--paint-action-ink);
+  font-weight: 650;
+}
+.l-page :is(.b-link,a):focus-visible { outline-offset: 1px; }
+.l-page :is(input,textarea)::placeholder { opacity: 1; color: var(--sk-ink-3); }
+.l-page .b-catalog_entry .cover .title { transition: color var(--sk-fast); }
+.l-page .b-catalog_entry .cover:hover .title { text-decoration: none; }
+.l-page .b-catalog_entry .cover .misc { color: var(--sk-ink-3); }
+.l-page .b-list_switchers .switcher { transition: background-color .18s, box-shadow .18s; }
+.tooltip-inner .b-catalog_entry-tooltip .flexible-button .b-add_to_list { height: auto; min-height: 0; padding-bottom: 0 !important; max-width: calc(100% - 65px); }
+.l-page aside.l-menu .b-collection-filters > .block:has(.b-list) {
+  padding: 0;
+  border: none;
+  box-shadow: none;
+  background: none;
+}
+.l-menu .b-list a { overflow-wrap: anywhere; white-space: normal; }
+.l-page .b-collection-filters .c-ms-control { display: flex; align-items: center; }
+.l-page .b-collection-filters .c-ms-control:focus-within { box-shadow: var(--sk-ring); }
+.tooltip-inner .b-catalog_entry-tooltip .flexible-button .b-add_to_list form { margin: 0; }
+
+/* Composer: let Shikimori switch preview / edit visibility. */
+.l-page .b-shiki_editor {
+  box-sizing: border-box;
+  background: var(--sk-panel);
+  box-shadow: var(--sk-shadow-1);
+  padding: clamp(10px,1.3vw,18px);
+}
+.l-page .b-shiki_editor .body .editor textarea {
+  box-sizing: border-box;
+  padding: 12px 14px;
+  min-height: 106px;
+  line-height: 1.65;
+  font-family: var(--sk-font);
+}
+.l-page .b-shiki_editor .body > .preview {
+  padding: 12px 14px;
+  background: var(--sk-mist);
+  border: 1px solid var(--sk-line);
+  border-radius: 12px;
+}
+.l-page .b-shiki_editor > footer {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 10px;
+  align-items: center;
+  height: auto;
+  padding-top: 2px;
+}
+.l-page .b-shiki_editor > footer::after { content: none; }
+.l-page .b-shiki_editor > footer > :is(input[type=submit],.preview,.unpreview,.hide,.about-bb_codes) {
+  box-sizing: border-box;
+  float: none;
+  margin: 0;
+  height: auto;
+  line-height: 20px;
+}
+.l-page .b-shiki_editor > footer > :is(input[type=submit],.b-button.preview,.unpreview) {
+  padding: 10px 18px;
+  font: 650 13px/20px var(--sk-font);
+  text-align: center;
+  border: 0;
+  border-radius: 12px;
+}
+.l-page .b-shiki_editor > footer > :is(.b-button.preview,.unpreview) {
+  color: var(--sk-plum-deep);
+  background: var(--sk-tint);
+  box-shadow: inset 0 0 0 1px var(--sk-line);
+}
+.l-page .b-shiki_editor > footer > :is(.b-button.preview,.unpreview):hover { background: var(--sk-tint-2); }
+.l-page .b-shiki_editor > footer > .about-bb_codes { margin-left: auto; }
+@media (max-width: 520px) {
+  .l-page .b-shiki_editor > footer > :is(input[type=submit],.b-button.preview,.unpreview) {
+    flex: 1 1 auto;
+    padding: 11px 8px;
+    font-size: 12px;
+  }
+  .l-page .b-shiki_editor .body .editor textarea { font-size: 16px; }
+}
