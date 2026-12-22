@@ -1643,7 +1643,7 @@ html{scroll-padding-top: calc(var(--top-menu-height, 46px) + 28px)}
 .x1200 .l-page, .x1000 .l-page{margin-top: 22px}
 }
 .l-top_menu-v2 .menu-dropdown > span, .l-top_menu-v2 a.menu-icon{border-radius: 12px}
-.l-top_menu-v2 .menu-icon.trigger.mobile{background-color: transparent}
+.l-top_menu-v2 .menu-dropdown > span:not(:hover){background-color: transparent}
 .l-top_menu-v2 .menu-dropdown > .submenu{border-radius: 20px;-webkit-backdrop-filter: blur(20px) saturate(1.6);backdrop-filter: blur(20px) saturate(1.6);anchor-scope: --yk-menu;isolation: isolate}
 @media (min-width: 1025px){.l-top_menu-v2 .menu-dropdown > .submenu{margin-top: 8px; border-top: 1px solid rgba(255, 255, 255, .20)}
 .l-top_menu-v2 .menu-dropdown.active > .submenu{max-height: calc(100vh - var(--top-menu-height, 46px) - 24px)}

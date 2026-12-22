@@ -46,7 +46,8 @@
   .x1200 .l-page, .x1000 .l-page { margin-top: 22px; }
 }
 .l-top_menu-v2 .menu-dropdown > span, .l-top_menu-v2 a.menu-icon { border-radius: 12px; }
-.l-top_menu-v2 .menu-icon.trigger.mobile { background-color: transparent; }
+/* The site paints the account and phone menu buttons solid grey. */
+.l-top_menu-v2 .menu-dropdown > span:not(:hover) { background-color: transparent; }
 
 /* --- Menus --------------------------------------------------------------- */
 .l-top_menu-v2 .menu-dropdown > .submenu {
