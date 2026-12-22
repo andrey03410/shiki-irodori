@@ -2,7 +2,7 @@
 id: "02"
 title: Переименование проекта в Shiki Irodori
 track: tech
-stage: plan
+stage: build
 branch: codex/02-shiki-irodori
 pr:
 started: 2026-12-22
@@ -15,7 +15,7 @@ merged:
 
 - [x] [Бриф](brief.md)
 - [x] [Технические решения](tech.md)
-- [ ] План
+- [x] [План](plan.md)
 - [ ] Реализация и проверка
 - [ ] PR и слияние
 - [ ] Подключение профиля
