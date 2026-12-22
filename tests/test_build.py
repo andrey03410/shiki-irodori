@@ -22,6 +22,16 @@ class ThemeBuild(unittest.TestCase):
     def compile(self, **options):
         return build.compile_outputs(self.root, **options)
 
+    def test_installation_links_match_release(self):
+        version = (self.root / "VERSION").read_text().strip()
+        base = f"https://raw.githubusercontent.com/{build.REPO}/v{version}"
+        readme = (build.ROOT / "README.md").read_text(encoding="utf-8")
+        imports = re.findall(r'@import url\("([^"]+)"\);', readme)
+        self.assertIn(f"{base}/dist/sakura.css", imports)
+        self.assertIn(f"{base}/dist/andrey03410.css", imports)
+        css = self.compile()["sakura.css"]
+        self.assertIn(f"{base}/assets/sakura-bg.jpg", css)
+
     def test_isolated_build_and_override_order(self):
         outputs = self.compile()
         (self.theme / "overrides.css").write_text(".probe { color: var(--sk-ink); }")
