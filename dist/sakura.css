@@ -1193,7 +1193,8 @@ body .b-link_button::before, body .b-link_button::after{color: inherit !importan
 .b-db_entry > .c-image .rate-show > .rate-number{display: flex;align-items: baseline;grid-column: 2;float: none;color: var(--sk-ink-4);font-size: 17px;font-variant-numeric: tabular-nums;line-height: 36px}
 .b-db_entry > .c-image .rate-number .current-episodes{color: var(--sk-plum-deep); font-size: 30px; font-weight: 800; letter-spacing: -.02em}
 .b-db_entry > .c-image .rate-number .b-separator{margin: 0 5px}
-.b-db_entry > .c-image .rate-number .item-add{display: inline-flex;align-items: center;justify-content: center;align-self: center;flex: none;width: 34px;height: 34px;margin-left: 12px;border-radius: 50%;background: var(--sk-action);color: #fff;font-size: 16px;line-height: 1;box-shadow: var(--sk-shadow-1);transition: scale var(--sk-dur) var(--sk-ease), box-shadow var(--sk-dur)}
+.b-db_entry > .c-image .rate-number .item-add{display: inline-flex;align-items: center;justify-content: center;align-self: center;flex: none;width: 34px;height: 34px;margin-left: 12px;border-radius: 50%;background: var(--sk-action);color: #fff;font-size: 16px;line-height: 1;box-shadow: var(--sk-shadow-1)}
+.rate-number .item-add{transition: scale var(--sk-dur) var(--sk-ease), box-shadow var(--sk-dur)}
 .b-db_entry > .c-image .rate-number .item-add::before{margin: 0; color: inherit; line-height: 1}
 .b-db_entry > .c-image .rate-number .item-add:hover{background: var(--sk-action); box-shadow: var(--sk-shadow-2); scale: 1.08}
 .b-db_entry > .c-image .rate-number .item-add:active{scale: .94}

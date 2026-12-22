@@ -325,15 +325,17 @@ body .b-stats_bar:not(.lifetime) .bar::after {
   /* Any control: a thin ring of ice leaves it after the press. */
   body :is(.b-button, .b-link_button, .b-subposter-action, .b-add_to_list .trigger, .b-add_to_list .option, .rate-number .item-add, .switcher, .toggler,
     .profile-actions a, .reco-act, .navigation-node, .b-block_list li, .b-postloader, .comments-loader, .b-comments-notifier, .poll-actions .vote,
-    .poll-actions .abstain, .pagination .link, .order-control, .b-footer_vote .vote, .b-form input[type=submit], .menu-icon):not(:focus-visible) {
+    .poll-actions .abstain, .pagination .link, .order-control, .b-footer_vote .vote, .b-form input[type=submit], .menu-icon, .item-reply, .item-quote,
+    .item-edit, .item-ignore, .item-delete, .b-show_more, .hide-more, .comments-expander, .b-spoiler_block > :is(span, button)):not(:focus-visible) {
     outline: 2px solid transparent;
     outline-offset: 11px;
     transition: outline-offset .6s cubic-bezier(.1, .7, .3, 1), outline-color .6s ease-out, color .25s, background-color .25s, border-color .25s,
-      box-shadow .3s, opacity .25s, filter .25s, scale .42s var(--yk-spring), translate .42s var(--yk-spring);
+      box-shadow .3s, opacity .25s, filter .25s, scale .42s var(--yk-spring), translate .42s var(--yk-spring), rotate .7s var(--sk-ease);
   }
   body :is(.b-button, .b-link_button, .b-subposter-action, .b-add_to_list .trigger, .b-add_to_list .option, .rate-number .item-add, .switcher, .toggler,
     .profile-actions a, .reco-act, .navigation-node, .b-block_list li, .b-postloader, .comments-loader, .b-comments-notifier, .poll-actions .vote,
-    .poll-actions .abstain, .pagination .link, .order-control, .b-footer_vote .vote, .b-form input[type=submit], .menu-icon):active:not(:focus-visible) {
+    .poll-actions .abstain, .pagination .link, .order-control, .b-footer_vote .vote, .b-form input[type=submit], .menu-icon, .item-reply, .item-quote,
+    .item-edit, .item-ignore, .item-delete, .b-show_more, .hide-more, .comments-expander, .b-spoiler_block > :is(span, button)):active:not(:focus-visible) {
     outline-color: rgba(95, 211, 228, .9);
     outline-offset: 0px;
     transition: scale .12s, background-color .12s;
@@ -347,7 +349,6 @@ body .b-stats_bar:not(.lifetime) .bar::after {
   .c-image > .b-user_rate:has(.rate-number:hover) { --yk-counted: 1; transition: none; }
   .c-image > .b-user_rate:has(.b-add_to_list:hover) { --yk-listed: 1; transition: none; }
   .c-image .rate-number .current-episodes { transition: opacity .4s, filter .4s, translate .55s var(--yk-spring); }
-  .c-image .rate-number .item-add { transition: scale .5s var(--yk-spring), rotate .7s var(--sk-ease), box-shadow .3s; }
   .c-image .b-rate .stars.score { transition: clip-path .75s var(--sk-ease); clip-path: inset(0 0 0 0); }
   .c-image .b-rate .score-value { transition: scale .55s var(--yk-spring), opacity .3s; }
   .c-image .b-add_to_list .trigger .text { transition: opacity .4s, translate .5s var(--sk-ease); }
