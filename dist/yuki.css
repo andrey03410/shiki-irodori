@@ -412,7 +412,6 @@ body .resources-loader.b-ajax{border: 1px solid var(--sk-line); border-radius: v
 .b-achievements_notifier .achievement.appearing{margin-top: 0; opacity: 0; translate: 0 -18px; scale: .96}
 .b-shade{background: #16313959}
 .b-modal > .inner{padding: 22px 24px; border: 1px solid var(--sk-line); border-radius: var(--sk-r-l); background: var(--sk-surface-strong); box-shadow: var(--sk-shadow-page)}
-.b-comments-notifier{background: var(--sk-action)}
 .b-footer_vote{position: relative; align-items: center; padding: 8px 14px; border-color: var(--sk-line); border-radius: 999px; background: var(--sk-surface); color: var(--sk-ink-2)}
 .b-footer_vote .vote-group .vote::before{display: inline-block}
 .b-footer_vote .vote-group .vote.yes:is(.selected, :hover){color: var(--sk-mint-ink)}
@@ -422,7 +421,7 @@ body .resources-loader.b-ajax{border: 1px solid var(--sk-line); border-radius: v
 .b-poll .poll-actions :is(.vote, .abstain){border-radius: 999px; background: var(--sk-action); font-family: var(--sk-font)}
 .b-poll .poll-actions :is(.vote, .abstain):is([disabled], .disabled){background: var(--sk-ink-4); opacity: .6}
 .yellow-fade{outline: 0; background-color: var(--sk-tint)}
-.b-subposter-action.fav-remove{color: var(--sk-plum)}
+.b-subposter-actions .b-subposter-action.fav-remove{border-color: var(--sk-line-strong); background: var(--sk-plum-soft); color: var(--sk-plum)}
 .b-catalog_entry.entry-ignored{opacity: .4; filter: grayscale(1)}
 .b-height_shortener{position: relative}
 .b-height_shortener .expand .placeholder{left: 0}
@@ -1783,12 +1782,12 @@ html{scroll-padding-top: calc(var(--top-menu-height, 46px) + 28px)}
 var(--yk-star) 82% 38% / 12px, var(--yk-star) 100% 66% / 20px, var(--yk-star) 64% 99% / 16px, var(--yk-star) 24% 97% / 22px}
 .tooltip > .tooltip-inner::after{inset: 0;z-index: 2;border-radius: inherit;background: linear-gradient(115deg, transparent 38%, rgba(143, 230, 242, .5) 46%, rgba(255, 255, 255, .95) 50%, rgba(143, 230, 242, .5) 54%, transparent 62%) 130% 0 / 300% 100% no-repeat}
 .toastify, .b-achievements_notifier .achievement, .b-modal > .inner{-webkit-backdrop-filter: blur(16px) saturate(1.5);backdrop-filter: blur(16px) saturate(1.5)}
-.b-ajax::after{width: 34px; height: 34px; background: var(--yk-flake) !important}
+.b-ajax::after{width: 34px; height: 34px; transform: none; translate: -50% -50%; background: var(--yk-flake) !important}
 .ajax-loading{background: var(--yk-flake); background-size: 30px}
-:is(.c-image > .b-user_rate, .b-footer_vote, .list-posters .user_rate):not(.b-ajax)::after{content: "";position: absolute;inset: -16px;z-index: 4;background: var(--yk-burst);opacity: 0;scale: 1.12;pointer-events: none}
+:is(.c-image > .b-user_rate, .b-footer_vote, .list-posters .user_rate):not(.b-ajax)::after{content: "";translate: none;position: absolute;inset: -16px;z-index: 4;background: var(--yk-burst);opacity: 0;scale: 1.12;pointer-events: none}
 :is(.c-image > .b-user_rate, .b-footer_vote, .list-posters .user_rate).b-ajax::after{opacity: 1; scale: .72}
 .c-image > .b-user_rate.b-ajax::before{opacity: .45}
-.b-subposter-action{position: relative}
+.b-subposter-actions .b-subposter-action{position: relative}
 .b-subposter-action.fav-remove::after, .b-achievements_notifier .achievement.gained::after{content: "";position: absolute;inset: -14px;background: var(--yk-burst);opacity: 0;pointer-events: none}
 .b-achievements_notifier .achievement::before{content: "";display: block;inset: 0;border-radius: inherit;background: var(--yk-drift);opacity: .5;mask: linear-gradient(90deg, transparent 45%, #000)}
 .b-collection_search .field::after, .l-top_menu-v2 .global-search .field::after{content: "";position: absolute;inset: 1px;border-radius: 20px;background: var(--yk-drift);mask: linear-gradient(90deg, transparent 30%, #000 75%, transparent 96%);opacity: 0;pointer-events: none}
@@ -1854,8 +1853,6 @@ to{opacity: 0; scale: 1.05; translate: 0 -8px}
 25%{opacity: 1}
 to{opacity: 0; scale: 1.2}
 }
-@keyframes yuki-pop{from{opacity: 0; scale: .4}
-}
 @keyframes yuki-fall{to{background-position: 240px 192px}
 }
 @keyframes yuki-dialog{from{opacity: 0; translate: 0 18px; scale: .97; filter: blur(6px)}
@@ -1876,7 +1873,7 @@ to{opacity: 0; scale: 1.2}
 .ajax-loading{animation: yuki-breathe 1.4s ease-in-out infinite}
 :is(.c-image > .b-user_rate, .b-footer_vote, .list-posters .user_rate):not(.b-ajax)::after{transition: opacity .95s ease-in, scale .95s cubic-bezier(.1, .7, .3, 1)}
 .l-content{transition: opacity .45s ease-out}
-body :is(.b-button, .b-link_button, .b-subposter-action, .b-add_to_list .trigger, .b-add_to_list .option, .rate-number .item-add, .switcher, .toggler,
+@media (forced-colors: none){body :is(.b-button, .b-link_button, .b-subposter-action, .b-add_to_list .trigger, .b-add_to_list .option, .rate-number .item-add, .switcher, .toggler,
 .profile-actions a, .reco-act, .navigation-node, .b-block_list li, .b-postloader, .comments-loader, .b-comments-notifier, .poll-actions .vote,
 .poll-actions .abstain, .pagination .link, .order-control, .b-footer_vote .vote, .b-form input[type=submit], .menu-icon, .item-reply, .item-quote,
 .item-edit, .item-ignore, .item-delete, .b-show_more, .hide-more, .comments-expander, .b-spoiler_block > :is(span, button)):not(:focus-visible){outline: 2px solid transparent;outline-offset: 11px;transition: outline-offset .6s cubic-bezier(.1, .7, .3, 1), outline-color .6s ease-out, color .25s, background-color .25s, border-color .25s,
@@ -1885,6 +1882,7 @@ body :is(.b-button, .b-link_button, .b-subposter-action, .b-add_to_list .trigger
 .profile-actions a, .reco-act, .navigation-node, .b-block_list li, .b-postloader, .comments-loader, .b-comments-notifier, .poll-actions .vote,
 .poll-actions .abstain, .pagination .link, .order-control, .b-footer_vote .vote, .b-form input[type=submit], .menu-icon, .item-reply, .item-quote,
 .item-edit, .item-ignore, .item-delete, .b-show_more, .hide-more, .comments-expander, .b-spoiler_block > :is(span, button)):active:not(:focus-visible){outline-color: rgba(95, 211, 228, .9);outline-offset: 0px;transition: scale .12s, background-color .12s}
+}
 .c-image > .b-user_rate{--yk-rated: 0; --yk-counted: 0; --yk-listed: 0; transition: --yk-rated 0s 4s allow-discrete, --yk-counted 0s 4s allow-discrete, --yk-listed 0s 4s allow-discrete}
 .c-image > .b-user_rate:has(.b-rate:hover){--yk-rated: 1; transition: none}
 .c-image > .b-user_rate:has(.rate-number:hover){--yk-counted: 1; transition: none}
@@ -1899,10 +1897,10 @@ body :is(.b-button, .b-link_button, .b-subposter-action, .b-add_to_list .trigger
 .c-image .b-rate .score-value{scale: calc(1 - var(--yk-rated) * .7); opacity: calc(1 - var(--yk-rated))}
 .c-image .b-add_to_list .trigger .text{opacity: calc(1 - var(--yk-listed)); translate: calc(var(--yk-listed) * -8px) 0}
 }
-.b-subposter-action::before{transition: rotate .9s var(--sk-ease), scale .5s var(--yk-spring)}
+.b-subposter-action:hover::before{transition: rotate .9s var(--sk-ease), scale .5s var(--yk-spring)}
 .b-subposter-action.fav-remove::before{rotate: 144deg; scale: 1.15}
-.b-subposter-action.fav-remove:focus::after{animation: yuki-burst .95s ease-out}
-.b-footer_vote .vote::before{transition: scale .5s var(--yk-spring)}
+.b-subposter-action.fav-remove:focus:not(:focus-visible)::after{animation: yuki-burst .95s ease-out}
+.b-footer_vote:hover .vote::before{transition: scale .5s var(--yk-spring)}
 .b-footer_vote .vote.selected::before{scale: 1.25}
 :is(.b-collection_search, .global-search) .field::after{transition: opacity .5s}
 :is(.b-collection_search, .global-search) .field:focus-within::after{animation: yuki-fall 26s linear infinite}
@@ -1917,7 +1915,6 @@ body :is(.b-button, .b-link_button, .b-subposter-action, .b-add_to_list .trigger
 .yellow-fade{animation: yuki-arrive .95s var(--sk-ease)}
 .b-shade{animation: yuki-fade .3s ease-out}
 .b-modal > .inner{animation: yuki-dialog .45s var(--sk-ease)}
-.b-comments-notifier{animation: yuki-pop .5s var(--yk-spring)}
 .b-spoiler_block.is-opened > div > *, .b-reviews_navigation .content-node, .b-lang_trigger ~ div{transition: opacity .5s, translate .5s var(--sk-ease)}
 .b-poll .result .bar .bar{transition: scale .9s var(--sk-ease)}
 .b-catalog_entry.entry-ignored{transition: opacity .6s, filter .6s}
@@ -1977,7 +1974,10 @@ html:not([data-turbolinks-preview]) .l-page::after{animation: yuki-rim 1.5s .1s 
 }
 }
 }
-@media (prefers-reduced-transparency: reduce){.l-page::before, .p-profiles-show .profile-head :is(.b-stats_bar, .c-history),
+@media (prefers-reduced-transparency: reduce){.toastify, .b-achievements_notifier .achievement, .b-modal > .inner{-webkit-backdrop-filter: none; backdrop-filter: none}
+.toastify:is(.on, .notice, .error), .b-modal > .inner{background-color: #fbfeff}
+.b-achievements_notifier .achievement:is(.gained, .lost){background: linear-gradient(105deg, var(--ac-soft), #fbfeff 60%)}
+.l-page::before, .p-profiles-show .profile-head :is(.b-stats_bar, .c-history),
 .tooltip .tooltip-inner:has(.b-catalog_entry-tooltip){background: #fbfeff}
 .l-page::before, .l-page::after, .l-top_menu-v2::before, .l-top_menu-v2::after, .l-top_menu-v2 .menu-dropdown > .submenu,
 .p-profiles-show .profile-head :is(.b-stats_bar, .c-history), .tooltip .tooltip-inner:has(.b-catalog_entry-tooltip){-webkit-backdrop-filter: none;backdrop-filter: none}

@@ -55,7 +55,6 @@ body .resources-loader.b-ajax { border: 1px solid var(--sk-line); border-radius:
 /* --- Dialogs -------------------------------------------------------------- */
 .b-shade { background: var(--paint-backdrop); }
 .b-modal > .inner { padding: 22px 24px; border: 1px solid var(--sk-line); border-radius: var(--sk-r-l); background: var(--sk-surface-strong); box-shadow: var(--sk-shadow-page); }
-.b-comments-notifier { background: var(--sk-action); }
 
 /* --- Votes and polls ------------------------------------------------------ */
 .b-footer_vote { position: relative; align-items: center; padding: 8px 14px; border-color: var(--sk-line); border-radius: 999px; background: var(--sk-surface); color: var(--sk-ink-2); }
@@ -70,7 +69,7 @@ body .resources-loader.b-ajax { border: 1px solid var(--sk-line); border-radius:
 /* --- Marked cards --------------------------------------------------------- */
 /* The site flashes every new comment in yellow. */
 .yellow-fade { outline: 0; background-color: var(--sk-tint); }
-.b-subposter-action.fav-remove { color: var(--sk-plum); }
+.b-subposter-actions .b-subposter-action.fav-remove { border-color: var(--sk-line-strong); background: var(--sk-plum-soft); color: var(--sk-plum); }
 .b-catalog_entry.entry-ignored { opacity: .4; filter: grayscale(1); }
 
 /* The click area over folded text measured itself by the page and stuck out. */

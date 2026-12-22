@@ -414,7 +414,6 @@ body .resources-loader.b-ajax{border: 1px solid var(--sk-line); border-radius: v
 .b-achievements_notifier .achievement.appearing{margin-top: 0; opacity: 0; translate: 0 -18px; scale: .96}
 .b-shade{background: #32203b59}
 .b-modal > .inner{padding: 22px 24px; border: 1px solid var(--sk-line); border-radius: var(--sk-r-l); background: var(--sk-surface-strong); box-shadow: var(--sk-shadow-page)}
-.b-comments-notifier{background: var(--sk-action)}
 .b-footer_vote{position: relative; align-items: center; padding: 8px 14px; border-color: var(--sk-line); border-radius: 999px; background: var(--sk-surface); color: var(--sk-ink-2)}
 .b-footer_vote .vote-group .vote::before{display: inline-block}
 .b-footer_vote .vote-group .vote.yes:is(.selected, :hover){color: var(--sk-mint-ink)}
@@ -424,7 +423,7 @@ body .resources-loader.b-ajax{border: 1px solid var(--sk-line); border-radius: v
 .b-poll .poll-actions :is(.vote, .abstain){border-radius: 999px; background: var(--sk-action); font-family: var(--sk-font)}
 .b-poll .poll-actions :is(.vote, .abstain):is([disabled], .disabled){background: var(--sk-ink-4); opacity: .6}
 .yellow-fade{outline: 0; background-color: var(--sk-tint)}
-.b-subposter-action.fav-remove{color: var(--sk-plum)}
+.b-subposter-actions .b-subposter-action.fav-remove{border-color: var(--sk-line-strong); background: var(--sk-plum-soft); color: var(--sk-plum)}
 .b-catalog_entry.entry-ignored{opacity: .4; filter: grayscale(1)}
 .b-height_shortener{position: relative}
 .b-height_shortener .expand .placeholder{left: 0}
