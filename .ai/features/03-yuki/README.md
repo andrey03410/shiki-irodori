@@ -4,7 +4,7 @@ title: Тема Yuki
 track: tech
 stage: review
 branch: codex/03-yuki
-pr:
+pr: https://github.com/andrey03410/shiki-irodori/pull/3
 started: 2026-12-22
 merged:
 ---
@@ -17,7 +17,7 @@ merged:
 - [x] [Техника](tech.md)
 - [x] [План](plan.md)
 - [x] [Реализация и проверка](verify.md)
-- [ ] PR на проверке
+- [x] [PR №3](https://github.com/andrey03410/shiki-irodori/pull/3)
 - [ ] Принято и влито
 - [ ] Подключение профиля
 
