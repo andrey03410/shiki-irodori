@@ -4,7 +4,7 @@ title: Нагрузка на видеокарту
 track: tech
 stage: review
 branch: codex/06-gpu-load
-pr:
+pr: https://github.com/andrey03410/shiki-irodori/pull/7
 started: 2026-12-23
 merged:
 ---
@@ -16,5 +16,5 @@ merged:
 - [x] [Бриф](brief.md)
 - [x] [Техника и план](tech.md)
 - [x] [Реализация и проверка](verify.md)
-- [ ] PR
+- [x] [PR 7](https://github.com/andrey03410/shiki-irodori/pull/7)
 - [ ] Подключение профиля
