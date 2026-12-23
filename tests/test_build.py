@@ -1,3 +1,4 @@
+import base64
 import contextlib
 import io
 import re
@@ -75,6 +76,22 @@ class ThemeBuild(unittest.TestCase):
         rest += css[position:]
         self.assertGreater(position, 0)
         self.assertNotRegex(rest, r"[\s;{](?:animation|transition)(?:-[\w-]+)?\s*:")
+
+    def test_yuki_background_costs_little(self):
+        """Endless snow moves in steps, 24 a second: a smooth one redraws all the
+        glass at the refresh rate. The refraction map is baked, not computed."""
+        css = build.COMMENTS.sub("", (self.root / "themes/yuki/overrides.css").read_text(encoding="utf-8"))
+        loaders = ("yuki-spin", "yuki-breathe")
+        endless = [a for a in re.findall(r"animation:\s*([^;}]+)", css) if "infinite" in a and not a.startswith(loaders)]
+        self.assertGreater(len(endless), 4)
+        for animation in endless:
+            parts = re.search(r" (\d+)s steps\((\d+)\) infinite", animation)
+            self.assertIsNotNone(parts, animation)
+            self.assertEqual(int(parts[2]), int(parts[1]) * 24, animation)
+        images = re.findall(r"data:image/svg\+xml;base64,([\w+/=]+)", css)
+        self.assertGreater(len(images), 5)
+        for image in images:
+            self.assertNotIn(b"feTurbulence", base64.b64decode(image))
 
     def test_isolated_build_and_override_order(self):
         outputs = self.compile()
