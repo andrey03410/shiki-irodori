@@ -4,7 +4,7 @@ title: Жидкость в шкалах
 track: product
 stage: review
 branch: codex/07-liquid-bars
-pr:
+pr: https://github.com/andrey03410/shiki-irodori/pull/8
 started: 2026-12-23
 merged:
 ---
@@ -17,5 +17,5 @@ merged:
 - [x] Прототип одобрен владельцем
 - [x] [Техника](tech.md)
 - [x] [Реализация и проверка](verify.md)
-- [ ] PR
+- [x] [PR 8](https://github.com/andrey03410/shiki-irodori/pull/8)
 - [ ] Выпуск 2.5.0 и подключение профиля
