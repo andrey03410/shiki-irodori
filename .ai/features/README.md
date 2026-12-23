@@ -8,3 +8,4 @@
 - [04 · Страница тайтла и отклик на действия](04-title-page/README.md)
 - [05 · Жидкий лёд](05-liquid-ice/README.md)
 - [06 · Нагрузка на видеокарту](06-gpu-load/README.md)
+- [07 · Жидкость в шкалах](07-liquid-bars/README.md)
